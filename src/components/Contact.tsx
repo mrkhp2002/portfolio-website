@@ -39,6 +39,7 @@ export function Contact() {
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [isDeliveryError, setIsDeliveryError] = useState(false);
   const [lastSent, setLastSent] = useState<{ name: string; topic: string } | null>(
     null
   );
@@ -76,18 +77,21 @@ export function Contact() {
     const trimmedMessage = message.trim();
 
     if (trimmedName.length < 2) {
+      setIsDeliveryError(false);
       setStatus('error');
       setErrorMessage('Please enter your name so Kanchana knows who reached out.');
       return;
     }
 
     if (!EMAIL_PATTERN.test(trimmedEmail)) {
+      setIsDeliveryError(false);
       setStatus('error');
       setErrorMessage('Please enter a valid email address so Kanchana can reply.');
       return;
     }
 
     if (trimmedMessage.length < 10) {
+      setIsDeliveryError(false);
       setStatus('error');
       setErrorMessage('Please write a brief message (at least 10 characters).');
       return;
@@ -95,6 +99,7 @@ export function Contact() {
 
     setStatus('submitting');
     setErrorMessage('');
+    setIsDeliveryError(false);
 
     const result = await sendContactMessage({
       name: trimmedName,
@@ -112,6 +117,7 @@ export function Contact() {
       setMessage('');
       setHoneypot('');
     } else {
+      setIsDeliveryError(true);
       setStatus('error');
       setErrorMessage(
         result.error ||
@@ -402,7 +408,7 @@ export function Contact() {
                           <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                           <span>{errorMessage}</span>
                         </div>
-                        {message.trim().length > 0 && (
+                        {isDeliveryError && message.trim().length > 0 && (
                           <button
                             type="button"
                             onClick={handleCopyFallback}
