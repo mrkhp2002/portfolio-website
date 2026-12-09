@@ -1,38 +1,26 @@
-import { useEffect, useState } from 'react';
-import { Briefcase, Compass } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
 import {
-  profile,
-  skillsList,
-  softSkills,
-  type SkillItem,
-} from '../data/portfolio';
-import { refreshScrollSmoother } from '../lib/smoothScroll';
+  Briefcase,
+  Code2,
+  Compass,
+  Globe,
+  Layers,
+  Wrench,
+} from 'lucide-react';
+import { profile, skillGroups, type SkillGroup } from '../data/portfolio';
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
-import { LiquidSegmentedControl } from './LiquidSegmentedControl';
 
-type SkillTab = 'All' | SkillItem['category'];
-
-const tabs: SkillTab[] = [
-  'All',
-  'Project Management',
-  'Business Analysis',
-  'Technical',
-  'Tools',
-];
+const groupIcons: Record<SkillGroup['id'], typeof Briefcase> = {
+  pm: Briefcase,
+  ba: Layers,
+  tech: Code2,
+  tools: Wrench,
+  soft: Compass,
+};
 
 export function Skills() {
-  const [activeTab, setActiveTab] = useState<SkillTab>('All');
-
-  useEffect(() => {
-    refreshScrollSmoother();
-  }, [activeTab]);
-
-  const visibleSkills =
-    activeTab === 'All'
-      ? skillsList
-      : skillsList.filter((skill) => skill.category === activeTab);
+  const topGroups = skillGroups.slice(0, 2);
+  const bottomGroups = skillGroups.slice(2);
 
   return (
     <section id="skills" className="py-20 md:py-28">
@@ -40,127 +28,110 @@ export function Skills() {
         <Reveal>
           <SectionHeader
             index="04"
-            eyebrow="Capabilities"
-            title="Delivery discipline &"
-            italicWord="technical fluency."
-            subtitle="Structured project management and business analysis practices backed by full-stack software fundamentals."
+            eyebrow="Skills"
+            title="Skills &"
+            italicWord="toolkit."
+            subtitle="Core management, analysis, technical, and leadership strengths at a glance."
           />
         </Reveal>
 
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Core Disciplines Pillar */}
-          <Reveal className="lg:col-span-7">
-            <div className="flex items-center gap-2.5 mb-5">
-              <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl liquid-glass-pill text-navy">
-                <Briefcase className="w-4 h-4" />
-              </span>
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-ink tracking-[-0.02em]">
-                Core Competencies
-              </h3>
-            </div>
-
-            <div className="mb-6">
-              <LiquidSegmentedControl
-                options={tabs}
-                value={activeTab}
-                onChange={setActiveTab}
-                ariaLabel="Filter core competencies by category"
-                size="sm"
-              />
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-3.5">
-              <AnimatePresence mode="popLayout">
-                {visibleSkills.map((skill) => (
-                  <motion.div
-                    key={skill.name}
-                    layout="position"
-                    initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{
-                      duration: 0.32,
-                      ease: [0.16, 1, 0.3, 1],
-                      layout: { duration: 0.32, ease: [0.16, 1, 0.3, 1] },
-                    }}
-                    className="tech-card rounded-xl p-5 hover:-translate-y-0.5"
-                  >
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-navy font-semibold mb-1.5">
-                      {skill.category}
-                    </p>
-                    <h4 className="font-display font-bold text-[15px] text-ink leading-snug mb-2">
-                      {skill.name}
-                    </h4>
-                    <p className="text-xs text-ink-secondary leading-relaxed">
-                      {skill.description}
-                    </p>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </div>
-          </Reveal>
-
-          {/* Luminous Ice Liquid-Glass Leadership & Soft Skills Panel */}
-          <div data-lag="0.08" className="lg:col-span-5">
-            <Reveal delay={0.08}>
-              <div className="rounded-3xl liquid-glass-ice p-6 sm:p-7">
-              <div className="flex items-center gap-2.5 mb-2">
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl liquid-glass-btn-primary">
-                  <Compass className="w-4 h-4" />
-                </span>
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-ink tracking-[-0.02em]">
-                  Leadership &amp; Soft Skills
-                </h3>
-              </div>
-              <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed mb-6 pb-5 border-b border-navy/15">
-                People-first execution honed through leading university
-                branches, executive boards, and national volunteer teams.
-              </p>
-
-              <div className="space-y-4">
-                {softSkills.map((item, idx) => (
-                  <div
-                    key={item.name}
-                    className="flex items-start gap-3.5 pb-4 border-b border-navy/10 last:border-b-0 last:pb-0"
-                  >
-                    <span className="font-mono text-[11px] text-navy font-semibold mt-0.5 shrink-0">
-                      0{idx + 1}
+        {/* Top row: Project Management & Business Analysis */}
+        <div className="grid md:grid-cols-2 gap-5 mb-5">
+          {topGroups.map((group, idx) => {
+            const Icon = groupIcons[group.id];
+            return (
+              <Reveal key={group.id} delay={idx * 0.05}>
+                <div className="tech-card rounded-2xl p-6 h-full hover:-translate-y-0.5">
+                  <div className="flex items-center gap-2.5 mb-5">
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl liquid-glass-pill text-navy shrink-0">
+                      <Icon className="w-4 h-4" />
                     </span>
-                    <div>
-                      <h4 className="text-sm font-semibold text-ink mb-0.5">
-                        {item.name}
-                      </h4>
-                      <p className="text-xs text-ink-secondary leading-relaxed">
-                        {item.detail}
-                      </p>
-                    </div>
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-ink tracking-[-0.02em]">
+                      {group.title}
+                    </h3>
                   </div>
-                ))}
-              </div>
 
-              {/* Languages footer */}
-              <div className="mt-6 pt-5 border-t border-navy/15">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-3">
-                  Languages
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {profile.languages.map((lang) => (
-                    <span
-                      key={lang.name}
-                      className="inline-flex items-center gap-2 rounded-xl liquid-glass-pill px-3.5 py-1.5 text-xs"
-                    >
-                      <span className="font-semibold text-ink">{lang.name}</span>
-                      <span className="font-mono text-[10px] text-navy font-semibold">
-                        {lang.proficiency}
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full bg-stone-warm/90 border border-hairline px-3.5 py-1.5 text-xs sm:text-[13px] font-medium text-ink"
+                      >
+                        {item}
                       </span>
-                    </span>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </div>
-            </Reveal>
-          </div>
+              </Reveal>
+            );
+          })}
         </div>
+
+        {/* Bottom row: Technical, Tools, Leadership & Soft Skills */}
+        <div className="grid md:grid-cols-3 gap-5">
+          {bottomGroups.map((group, idx) => {
+            const Icon = groupIcons[group.id];
+            const isSoft = group.id === 'soft';
+            return (
+              <Reveal key={group.id} delay={idx * 0.05}>
+                <div
+                  className={`rounded-2xl p-6 h-full transition-all duration-300 hover:-translate-y-0.5 ${
+                    isSoft ? 'liquid-glass-ice' : 'tech-card'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5 mb-5">
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl liquid-glass-pill text-navy shrink-0">
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <h3 className="font-display text-lg font-bold text-ink tracking-[-0.02em]">
+                      {group.title}
+                    </h3>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className={`rounded-full px-3 py-1.5 text-xs font-medium text-ink ${
+                          isSoft
+                            ? 'bg-white/85 border border-white ring-1 ring-zinc-200/80'
+                            : 'bg-stone-warm/90 border border-hairline'
+                        }`}
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        {/* Minimal inline Languages strip */}
+        <Reveal delay={0.12} className="mt-5">
+          <div className="tech-card rounded-2xl px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-2.5">
+              <Globe className="w-4 h-4 text-ink-secondary" />
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted font-semibold">
+                Languages
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {profile.languages.map((lang) => (
+                <span
+                  key={lang.name}
+                  className="inline-flex items-center gap-2 rounded-full bg-stone-warm border border-hairline px-3.5 py-1 text-xs"
+                >
+                  <span className="font-semibold text-ink">{lang.name}</span>
+                  <span className="font-mono text-[10px] text-ink-muted">
+                    {lang.proficiency}
+                  </span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

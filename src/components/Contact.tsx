@@ -201,6 +201,7 @@ export function Contact() {
                   onChange={setTopic}
                   ariaLabel="Select inquiry topic"
                   size="sm"
+                  rounded="card"
                 />
               </div>
 

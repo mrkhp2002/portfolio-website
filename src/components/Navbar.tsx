@@ -57,7 +57,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 pt-3 px-4 sm:px-6 pointer-events-none">
+    <header className="fixed top-0 inset-x-0 z-40 pt-3 pb-3 px-4 sm:px-6 pointer-events-none bg-gradient-to-b from-paper/92 via-paper/55 to-transparent">
       <motion.div
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -67,11 +67,11 @@ export function Navbar() {
         }`}
       >
         <div className="px-4 sm:px-5 h-15 flex items-center justify-between">
-          <a href="#home" className="group flex items-center gap-2.5 text-ink">
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl liquid-glass-btn-primary font-mono text-xs font-semibold tracking-tight">
+          <a href="#home" className="group flex items-center gap-2.5 text-ink min-w-0">
+            <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl liquid-glass-btn-primary font-mono text-xs font-semibold tracking-tight shrink-0">
               KP
             </span>
-            <span className="font-display font-bold text-base sm:text-[17px] tracking-[-0.02em]">
+            <span className="font-display font-bold text-[15px] sm:text-[17px] tracking-[-0.02em] leading-tight truncate">
               Kanchana Piyasekara
             </span>
           </a>

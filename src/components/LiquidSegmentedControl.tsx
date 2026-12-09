@@ -7,6 +7,7 @@ interface LiquidSegmentedControlProps<T extends string> {
   onChange: (value: T) => void;
   ariaLabel?: string;
   size?: 'sm' | 'md';
+  rounded?: 'pill' | 'card';
   className?: string;
 }
 
@@ -23,6 +24,7 @@ export function LiquidSegmentedControl<T extends string>({
   onChange,
   ariaLabel,
   size = 'md',
+  rounded = 'pill',
   className = '',
 }: LiquidSegmentedControlProps<T>) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -70,12 +72,15 @@ export function LiquidSegmentedControl<T extends string>({
   const paddingClass =
     size === 'sm' ? 'px-3.5 py-1.5 text-xs' : 'px-4 py-1.5 text-xs';
 
+  const containerRadius = rounded === 'card' ? 'rounded-2xl' : 'rounded-full';
+  const pillRadius = rounded === 'card' ? 'rounded-xl' : 'rounded-full';
+
   return (
     <div
       ref={containerRef}
       role="tablist"
       aria-label={ariaLabel}
-      className={`relative inline-flex flex-wrap items-center gap-1 p-1.5 rounded-full liquid-glass-pill ${className}`}
+      className={`relative inline-flex flex-wrap items-center gap-1 p-1.5 ${containerRadius} liquid-glass-pill ${className}`}
     >
       {/* Smooth local-space liquid-gel active pill (immune to ScrollSmoother matrix3d) */}
       {rect && (
@@ -119,12 +124,12 @@ export function LiquidSegmentedControl<T extends string>({
               times: [0, 0.28, 0.58, 0.82, 1],
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-zinc-700/94 via-zinc-900/95 to-zinc-950/95 border border-white/25 ring-1 ring-zinc-900/80 shadow-[0_1px_1px_rgba(255,255,255,0.45)_inset,0_-1px_1px_rgba(255,255,255,0.16)_inset,0_10px_22px_-6px_rgba(24,24,27,0.45),0_3px_8px_-2px_rgba(24,24,27,0.28)]"
+            className={`relative w-full h-full ${pillRadius} overflow-hidden bg-gradient-to-b from-zinc-800/95 to-zinc-950/96 border border-white/15 ring-1 ring-zinc-900/80 shadow-[0_1px_0_rgba(255,255,255,0.22)_inset,0_6px_16px_-6px_rgba(24,24,27,0.38)]`}
           >
-            {/* Curved top liquid specular glare */}
-            <span className="pointer-events-none absolute inset-x-[8%] top-[1px] h-[52%] rounded-full bg-gradient-to-b from-white/38 via-white/12 to-transparent" />
-            {/* Bottom internal refraction bounce */}
-            <span className="pointer-events-none absolute inset-x-[16%] bottom-[1px] h-[1px] bg-gradient-to-r from-transparent via-white/38 to-transparent" />
+            {/* Clean 1px top specular glass rim (no bubble glare) */}
+            <span className="pointer-events-none absolute inset-x-[14%] top-0 h-[1px] bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+            {/* Subtle bottom rim bounce */}
+            <span className="pointer-events-none absolute inset-x-[18%] bottom-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
           </motion.div>
         </motion.div>
       )}
@@ -141,7 +146,7 @@ export function LiquidSegmentedControl<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(option)}
-            className={`relative z-10 rounded-full font-semibold transition-colors duration-300 select-none ${paddingClass} ${
+            className={`relative z-10 ${pillRadius} font-semibold transition-colors duration-300 select-none ${paddingClass} ${
               active
                 ? 'text-white'
                 : 'text-ink-secondary hover:text-ink'

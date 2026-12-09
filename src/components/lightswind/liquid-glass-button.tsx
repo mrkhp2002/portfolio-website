@@ -63,23 +63,23 @@ const variantStyles: Record<
 > = {
   glass: {
     surface:
-      'bg-gradient-to-b from-white/75 via-white/50 to-zinc-100/45 hover:from-white/90 hover:via-white/65 hover:to-zinc-100/60',
+      'bg-white/70 hover:bg-white/88',
     text: 'text-zinc-900',
     border: 'border-white/85 ring-1 ring-zinc-300/65 hover:ring-zinc-400/75',
-    glow: 'shadow-[0_1px_0_rgba(255,255,255,0.95)_inset,0_-1px_1px_rgba(255,255,255,0.75)_inset,0_6px_18px_-6px_rgba(24,24,27,0.12),0_2px_6px_-2px_rgba(24,24,27,0.06)] hover:shadow-[0_1px_0_rgba(255,255,255,1)_inset,0_-1px_2px_rgba(255,255,255,0.9)_inset,0_14px_30px_-8px_rgba(24,24,27,0.18),0_4px_12px_-3px_rgba(24,24,27,0.08)]',
-    topGlare: 'from-white/90 via-white/40 to-transparent',
-    bottomRing: 'via-white/95',
-    spotColor: 'rgba(255, 255, 255, 0.8)',
+    glow: 'shadow-[0_1px_0_rgba(255,255,255,0.95)_inset,0_4px_14px_-6px_rgba(24,24,27,0.1),0_1px_3px_rgba(24,24,27,0.05)] hover:shadow-[0_1px_0_rgba(255,255,255,1)_inset,0_10px_22px_-8px_rgba(24,24,27,0.15),0_2px_6px_-2px_rgba(24,24,27,0.06)]',
+    topGlare: 'via-white/95',
+    bottomRing: 'via-white/80',
+    spotColor: 'rgba(255, 255, 255, 0.65)',
   },
   primary: {
     surface:
-      'bg-gradient-to-b from-zinc-700/92 via-zinc-900/92 to-zinc-950/95 hover:from-zinc-700/95 hover:via-zinc-800/95 hover:to-zinc-950/95',
+      'bg-gradient-to-b from-zinc-800/95 to-zinc-950/96 hover:from-zinc-800 hover:to-zinc-900',
     text: 'text-white',
-    border: 'border-white/25 ring-1 ring-zinc-900/80',
-    glow: 'shadow-[0_1px_1px_rgba(255,255,255,0.45)_inset,0_-1px_1px_rgba(255,255,255,0.16)_inset,0_12px_26px_-8px_rgba(24,24,27,0.48),0_4px_10px_-3px_rgba(24,24,27,0.28)] hover:shadow-[0_1px_1.5px_rgba(255,255,255,0.58)_inset,0_-1px_2px_rgba(255,255,255,0.22)_inset,0_18px_34px_-8px_rgba(24,24,27,0.58),0_6px_14px_-3px_rgba(24,24,27,0.32)]',
-    topGlare: 'from-white/35 via-white/12 to-transparent',
-    bottomRing: 'via-white/35',
-    spotColor: 'rgba(255, 255, 255, 0.22)',
+    border: 'border-white/15 ring-1 ring-zinc-900/80',
+    glow: 'shadow-[0_1px_0_rgba(255,255,255,0.22)_inset,0_8px_20px_-8px_rgba(24,24,27,0.42),0_2px_6px_-2px_rgba(24,24,27,0.22)] hover:shadow-[0_1px_0_rgba(255,255,255,0.3)_inset,0_14px_28px_-8px_rgba(24,24,27,0.5),0_4px_10px_-3px_rgba(24,24,27,0.28)]',
+    topGlare: 'via-white/35',
+    bottomRing: 'via-white/20',
+    spotColor: 'rgba(255, 255, 255, 0.14)',
   },
   secondary: {
     surface:
@@ -87,7 +87,7 @@ const variantStyles: Record<
     text: 'text-zinc-800',
     border: 'border-white/80 ring-1 ring-zinc-300/70',
     glow: 'shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_6px_16px_-6px_rgba(24,24,27,0.1)] hover:shadow-[0_1px_0_rgba(255,255,255,1)_inset,0_12px_24px_-6px_rgba(24,24,27,0.16)]',
-    topGlare: 'from-white/85 via-white/35 to-transparent',
+    topGlare: 'via-white/85',
     bottomRing: 'via-white/90',
     spotColor: 'rgba(255, 255, 255, 0.72)',
   },
@@ -97,7 +97,7 @@ const variantStyles: Record<
     text: 'text-zinc-700 hover:text-zinc-950',
     border: 'border-white/90 ring-1 ring-zinc-300/65 hover:ring-zinc-400/80',
     glow: 'shadow-[0_1px_0_rgba(255,255,255,0.95)_inset,0_-1px_1px_rgba(255,255,255,0.75)_inset,0_5px_14px_-5px_rgba(24,24,27,0.12)] hover:shadow-[0_1px_0_rgba(255,255,255,1)_inset,0_10px_22px_-6px_rgba(24,24,27,0.18)]',
-    topGlare: 'from-white/90 via-white/40 to-transparent',
+    topGlare: 'via-white/95',
     bottomRing: 'via-white/95',
     spotColor: 'rgba(255, 255, 255, 0.85)',
   },
@@ -107,7 +107,7 @@ const variantStyles: Record<
     text: 'text-white',
     border: 'border-white/25 ring-1 ring-zinc-800/80',
     glow: 'shadow-[0_1px_1px_rgba(255,255,255,0.42)_inset,0_10px_24px_-8px_rgba(24,24,27,0.42)]',
-    topGlare: 'from-white/32 via-white/10 to-transparent',
+    topGlare: 'via-white/32',
     bottomRing: 'via-white/30',
     spotColor: 'rgba(255, 255, 255, 0.2)',
   },
@@ -117,7 +117,7 @@ const variantStyles: Record<
     text: 'text-white',
     border: 'border-white/30 ring-1 ring-emerald-700/60',
     glow: 'shadow-[0_1px_1px_rgba(255,255,255,0.45)_inset,0_10px_24px_-6px_rgba(16,185,129,0.42)]',
-    topGlare: 'from-white/38 via-white/12 to-transparent',
+    topGlare: 'via-white/38',
     bottomRing: 'via-white/40',
     spotColor: 'rgba(255, 255, 255, 0.25)',
   },
@@ -127,7 +127,7 @@ const variantStyles: Record<
     text: 'text-zinc-800 hover:text-zinc-950',
     border: 'border-zinc-300/85 hover:border-zinc-400',
     glow: 'shadow-[0_1px_0_rgba(255,255,255,0.85)_inset,0_4px_12px_-4px_rgba(24,24,27,0.08)]',
-    topGlare: 'from-white/75 via-white/25 to-transparent',
+    topGlare: 'via-white/75',
     bottomRing: 'via-white/80',
     spotColor: 'rgba(255, 255, 255, 0.65)',
   },
@@ -182,10 +182,10 @@ export function LiquidGlassButton(props: LiquidGlassButtonProps) {
 
   const glassOpticalLayers = (
     <>
-      {/* 1. Curved top specular glare reflection */}
+      {/* 1. Razor-thin top glass rim edge highlight (clean modern glass, no glossy bubble dome) */}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-[6%] top-[1px] h-[52%] rounded-full bg-gradient-to-b ${v.topGlare} opacity-90`}
+        className={`pointer-events-none absolute inset-x-[12%] top-0 h-[1px] bg-gradient-to-r from-transparent ${v.topGlare} to-transparent opacity-85`}
       />
 
       {/* 2. Subtle chromatic prism rim shimmer */}

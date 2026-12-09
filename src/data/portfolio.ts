@@ -59,10 +59,10 @@ export interface AwardItem {
   period: string;
 }
 
-export interface SkillItem {
-  name: string;
-  category: 'Project Management' | 'Business Analysis' | 'Technical' | 'Tools';
-  description: string;
+export interface SkillGroup {
+  id: 'pm' | 'ba' | 'tech' | 'tools' | 'soft';
+  title: string;
+  items: string[];
 }
 
 export const profile = {
@@ -393,117 +393,69 @@ export const experiences: ExperienceItem[] = [
   },
 ];
 
-export const skillsList: SkillItem[] = [
-  // Project Management
+export const skillGroups: SkillGroup[] = [
   {
-    name: 'Project Planning & Scheduling',
-    category: 'Project Management',
-    description: 'Structuring roadmaps, milestones, timelines, and delivery dependencies.',
+    id: 'pm',
+    title: 'Project Management',
+    items: [
+      'Project Planning',
+      'Project Scheduling',
+      'Task Delegation',
+      'Team Coordination',
+      'Agile & Scrum',
+      'Budget Management',
+    ],
   },
   {
-    name: 'Agile & Scrum Delivery',
-    category: 'Project Management',
-    description: 'Running 2-week sprints, backlog prioritization, and iterative releases.',
+    id: 'ba',
+    title: 'Business Analysis',
+    items: [
+      'Requirements Gathering',
+      'Requirements Analysis',
+      'Product Requirements (PRD)',
+      'Client Communication',
+      'Business Process Analysis',
+    ],
   },
   {
-    name: 'Task Delegation & Coordination',
-    category: 'Project Management',
-    description: 'Aligning cross-functional committees and engineering squads with clear ownership.',
+    id: 'tech',
+    title: 'Technical',
+    items: [
+      'React.js',
+      'TypeScript',
+      'Python',
+      'SQL',
+      'PostgreSQL',
+      'JavaScript',
+      'HTML & CSS',
+      'Git',
+    ],
   },
   {
-    name: 'Budget Management',
-    category: 'Project Management',
-    description: 'Resource allocation, cost tracking, and operational accountability.',
-  },
-  // Business Analysis
-  {
-    name: 'Requirements Gathering & PRDs',
-    category: 'Business Analysis',
-    description: 'Translating stakeholder goals into complete Product Requirements Documents.',
-  },
-  {
-    name: 'Requirements Analysis',
-    category: 'Business Analysis',
-    description: 'Decomposing user workflows, edge cases, and acceptance criteria.',
+    id: 'tools',
+    title: 'Tools',
+    items: [
+      'GitHub',
+      'Notion',
+      'Trello',
+      'Figma',
+      'Microsoft Excel',
+      'Google Workspace',
+    ],
   },
   {
-    name: 'Business Process Analysis',
-    category: 'Business Analysis',
-    description: 'Current-state process mapping, bottleneck diagnosis, and KPI design.',
-  },
-  {
-    name: 'Client & Stakeholder Communication',
-    category: 'Business Analysis',
-    description: 'Bridging university, industry, and technical teams with structured reporting.',
-  },
-  // Technical
-  {
-    name: 'React.js & JavaScript',
-    category: 'Technical',
-    description: 'Building responsive SPAs, interactive analytics dashboards, and modern UIs.',
-  },
-  {
-    name: 'Python & FastAPI',
-    category: 'Technical',
-    description: 'Backend APIs, automation scripting, and data/media pipeline integration.',
-  },
-  {
-    name: 'SQL & PostgreSQL',
-    category: 'Technical',
-    description: 'Relational database schemas, integrity constraints, and performance querying.',
-  },
-  {
-    name: 'HTML5, CSS3 & Git',
-    category: 'Technical',
-    description: 'Semantic web fundamentals, Tailwind CSS, and team Git branching workflows.',
-  },
-  // Tools
-  {
-    name: 'Notion & Trello',
-    category: 'Tools',
-    description: 'Sprint boards, PRD documentation hubs, and cross-team operational trackers.',
-  },
-  {
-    name: 'Microsoft Excel & Google Workspace',
-    category: 'Tools',
-    description: 'KPI performance dashboards, SLA trackers, and stakeholder reporting suites.',
-  },
-  {
-    name: 'GitHub',
-    category: 'Tools',
-    description: 'Branch governance, pull-request reviews, issue tracking, and release workflows.',
-  },
-  {
-    name: 'Figma',
-    category: 'Tools',
-    description: 'UI wireframing, interactive prototypes, and collaborative design handoffs.',
-  },
-];
-
-export const softSkills = [
-  {
-    name: 'Leadership & Governance',
-    detail: 'Guiding executive committees, setting strategic priorities, and mentoring junior officers.',
-  },
-  {
-    name: 'Stakeholder Management',
-    detail: 'Aligning faculty administration, national bodies, and industry partners on shared outcomes.',
-  },
-  {
-    name: 'Cross-Functional Communication',
-    detail: 'Translating cleanly between business requirements, designers, writers, and engineers.',
-  },
-  {
-    name: 'Problem-Solving & Decision-Making',
-    detail: 'Resolving operational and technical blockers systematically under tight timelines.',
-  },
-  {
-    name: 'Conflict Resolution & Adaptability',
-    detail: 'Maintaining clarity, cohesion, and momentum across fast-moving volunteer and tech teams.',
-  },
-  {
-    name: 'Time & Priority Management',
-    detail: 'Balancing honors coursework, executive leadership, and active software delivery.',
+    id: 'soft',
+    title: 'Leadership & Soft Skills',
+    items: [
+      'Leadership',
+      'Stakeholder Management',
+      'Cross-Functional Communication',
+      'Problem-Solving',
+      'Decision-Making',
+      'Conflict Resolution',
+      'Time Management',
+      'Adaptability',
+    ],
   },
 ];
 
