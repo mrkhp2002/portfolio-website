@@ -1,11 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { profile, projects, type ProjectItem } from '../data/portfolio';
+import { refreshScrollSmoother } from '../lib/smoothScroll';
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
 import { ProjectDrawer } from './ProjectDrawer';
 import { ProjectVisual } from './ProjectVisual';
+import { LiquidGlassButton } from '@/components/lightswind/liquid-glass-button';
+import { LiquidSegmentedControl } from './LiquidSegmentedControl';
 
 type FilterStatus = 'All' | 'Completed' | 'In Progress';
 
@@ -14,6 +17,10 @@ export function Projects() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
+
+  useEffect(() => {
+    refreshScrollSmoother();
+  }, [filter]);
 
   const filtered =
     filter === 'All'
@@ -36,49 +43,27 @@ export function Projects() {
           />
         </Reveal>
 
-        {/* Liquid glass filter bar with sliding active pill */}
+        {/* Liquid-gel filter bar + GitHub shortcut */}
         <Reveal className="flex flex-wrap items-center justify-between gap-4 mb-9">
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl liquid-glass-pill">
-            {(['All', 'Completed', 'In Progress'] as const).map((tab) => {
-              const active = filter === tab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => setFilter(tab)}
-                  className={`relative rounded-xl px-4 py-1.5 text-xs font-semibold transition-colors ${
-                    active
-                      ? 'text-white'
-                      : 'text-ink-secondary hover:text-navy'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="projectsFilterPill"
-                      transition={{
-                        type: 'spring',
-                        stiffness: 380,
-                        damping: 30,
-                      }}
-                      className="absolute inset-0 rounded-xl liquid-glass-btn-primary -z-0"
-                    />
-                  )}
-                  <span className="relative z-10">{tab}</span>
-                </button>
-              );
-            })}
-          </div>
+          <LiquidSegmentedControl
+            options={['All', 'Completed', 'In Progress'] as const}
+            value={filter}
+            onChange={setFilter}
+            ariaLabel="Filter projects by status"
+          />
 
-          <a
+          <LiquidGlassButton
+            variant="glass"
+            size="sm"
             href={profile.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl liquid-glass-btn px-3.5 py-2 font-mono text-xs text-ink-secondary hover:text-navy"
+            icon={<Github className="w-3.5 h-3.5" />}
+            className="font-mono"
           >
-            <Github className="w-3.5 h-3.5" />
             <span>github.com/{profile.githubHandle}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+          </LiquidGlassButton>
         </Reveal>
 
         {/* Smoothly animated project cards grid */}
@@ -118,14 +103,14 @@ export function Projects() {
                           className={`inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-lg font-semibold backdrop-blur-md border ${
                             project.status === 'Completed'
                               ? 'bg-white/85 text-emerald-700 border-emerald-200/80'
-                              : 'bg-white/85 text-navy border-blue-200/80'
+                              : 'bg-white/85 text-navy border-navy/20'
                           }`}
                         >
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
                               project.status === 'Completed'
                                 ? 'bg-emerald-500'
-                                : 'bg-blue-500 animate-pulse'
+                                : 'bg-navy animate-pulse'
                             }`}
                           />
                           {project.status}
@@ -174,28 +159,32 @@ export function Projects() {
                       <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </button>
 
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-2">
                       {project.githubUrl && (
-                        <a
+                        <LiquidGlassButton
+                          variant="glass"
+                          size="sm"
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg liquid-glass-btn px-2.5 py-1 font-mono text-[11px] text-ink-secondary hover:text-ink"
+                          icon={<Github className="w-3.5 h-3.5" />}
+                          className="font-mono text-[11px] px-3 py-1"
                         >
-                          <Github className="w-3.5 h-3.5" />
-                          <span>Code</span>
-                        </a>
+                          Code
+                        </LiquidGlassButton>
                       )}
                       {project.liveUrl && (
-                        <a
+                        <LiquidGlassButton
+                          variant="primary"
+                          size="sm"
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg liquid-glass-btn px-2.5 py-1 font-mono text-[11px] text-navy font-semibold"
+                          icon={<ExternalLink className="w-3.5 h-3.5" />}
+                          className="font-mono text-[11px] px-3 py-1"
                         >
-                          <ExternalLink className="w-3.5 h-3.5" />
-                          <span>Live Demo</span>
-                        </a>
+                          Live Demo
+                        </LiquidGlassButton>
                       )}
                     </div>
                   </div>

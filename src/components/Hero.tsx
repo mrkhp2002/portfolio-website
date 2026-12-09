@@ -1,7 +1,7 @@
-import { useRef } from 'react';
 import { ArrowRight, Download, Github, Linkedin, MapPin } from 'lucide-react';
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { profile } from '../data/portfolio';
+import { LiquidGlassButton } from '@/components/lightswind/liquid-glass-button';
 
 const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
@@ -26,42 +26,24 @@ const heroItem = {
 };
 
 export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 26,
-    mass: 0.35,
-  });
-
-  const orbRightY = useTransform(smoothProgress, [0, 1], [0, 75]);
-  const orbLeftY = useTransform(smoothProgress, [0, 1], [0, -55]);
-  const portraitY = useTransform(smoothProgress, [0, 1], [0, -34]);
-  const portraitScale = useTransform(smoothProgress, [0, 1], [1, 0.975]);
-
   return (
     <section
-      ref={sectionRef}
       id="home"
-      className="relative overflow-hidden pt-10 pb-20 md:pt-16 md:pb-28"
+      className="relative overflow-hidden pt-8 pb-20 md:pt-14 md:pb-28"
     >
-      {/* Precision blueprint grid + scroll-linked parallax light orbs */}
+      {/* Precision blueprint grid + ScrollSmoother clamped parallax ambient orbs */}
       <div
         className="pointer-events-none absolute inset-0 tech-grid [mask-image:linear-gradient(to_bottom,black_20%,transparent_90%)]"
         aria-hidden="true"
       />
-      <motion.div
-        style={{ y: orbRightY }}
-        className="pointer-events-none absolute -top-24 right-1/4 w-[560px] h-[380px] rounded-full bg-sky-400/15 blur-3xl will-change-transform"
+      <div
+        data-speed="clamp(0.84)"
+        className="pointer-events-none absolute -top-24 right-1/4 w-[560px] h-[380px] rounded-full theme-orb-1 blur-3xl will-change-transform"
         aria-hidden="true"
       />
-      <motion.div
-        style={{ y: orbLeftY }}
-        className="pointer-events-none absolute top-28 -left-24 w-[420px] h-[340px] rounded-full bg-indigo-400/12 blur-3xl will-change-transform"
+      <div
+        data-speed="clamp(1.16)"
+        className="pointer-events-none absolute top-28 -left-24 w-[420px] h-[340px] rounded-full theme-orb-2 blur-3xl will-change-transform"
         aria-hidden="true"
       />
 
@@ -120,42 +102,44 @@ export function Hero() {
               variants={heroItem}
               className="flex flex-wrap items-center gap-3 mb-10"
             >
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl liquid-glass-btn-primary px-5 py-3 text-sm font-semibold"
-              >
+              <LiquidGlassButton variant="primary" size="lg" href="#projects">
                 <span>Explore Projects</span>
                 <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
+              </LiquidGlassButton>
+              <LiquidGlassButton
+                variant="glass"
+                size="lg"
                 href={profile.cvPath}
                 download={profile.cvDownloadName}
-                className="inline-flex items-center gap-2 rounded-xl liquid-glass-btn px-5 py-3 text-sm font-semibold text-ink hover:text-navy"
+                icon={<Download className="w-4 h-4" />}
               >
-                <Download className="w-4 h-4 text-navy" />
-                <span>Download CV</span>
-              </a>
+                Download CV
+              </LiquidGlassButton>
               <div className="flex items-center gap-2 sm:ml-1">
-                <a
+                <LiquidGlassButton
+                  variant="glass"
+                  size="md"
                   href={profile.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="inline-flex items-center gap-1.5 rounded-xl liquid-glass-btn px-3.5 py-3 text-xs font-semibold text-ink-secondary hover:text-navy"
+                  icon={<Linkedin className="w-4 h-4" />}
+                  className="text-xs"
                 >
-                  <Linkedin className="w-4 h-4" />
-                  <span>LinkedIn</span>
-                </a>
-                <a
+                  LinkedIn
+                </LiquidGlassButton>
+                <LiquidGlassButton
+                  variant="glass"
+                  size="md"
                   href={profile.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="inline-flex items-center gap-1.5 rounded-xl liquid-glass-btn px-3.5 py-3 text-xs font-semibold text-ink-secondary hover:text-ink"
+                  icon={<Github className="w-4 h-4" />}
+                  className="text-xs"
                 >
-                  <Github className="w-4 h-4" />
-                  <span>GitHub</span>
-                </a>
+                  GitHub
+                </LiquidGlassButton>
               </div>
             </motion.div>
 
@@ -191,55 +175,55 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Scroll-Parallax Liquid Glass Portrait Frame */}
-          <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.97, filter: 'blur(5px)' }}
-            animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-            transition={{ duration: 0.78, delay: 0.16, ease: easeOutExpo }}
-            style={{ y: portraitY, scale: portraitScale }}
-            className="lg:col-span-5 will-change-transform"
-          >
-            <div className="relative max-w-md mx-auto lg:ml-auto">
-              <div
-                className="hidden sm:block absolute -inset-3 rounded-3xl bg-gradient-to-br from-sky-300/25 via-blue-400/15 to-indigo-300/25 blur-2xl"
-                aria-hidden="true"
-              />
-              <figure className="relative rounded-3xl liquid-glass-nav p-3">
-                <div className="flex items-center justify-between px-2.5 pb-2.5 pt-0.5">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-slate-300/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-slate-300/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-blue-500/80" />
+          {/* Clamped ScrollSmoother Parallax Portrait Frame */}
+          <div data-speed="clamp(1.06)" className="lg:col-span-5 will-change-transform">
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.97, filter: 'blur(5px)' }}
+              animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+              transition={{ duration: 0.78, delay: 0.16, ease: easeOutExpo }}
+            >
+              <div className="relative max-w-md mx-auto lg:ml-auto">
+                <div
+                  className="hidden sm:block absolute -inset-3 rounded-3xl theme-orb-1 blur-2xl"
+                  aria-hidden="true"
+                />
+                <figure className="relative rounded-3xl liquid-glass-nav p-3">
+                  <div className="flex items-center justify-between px-2.5 pb-2.5 pt-0.5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-slate-300/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-slate-300/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-navy/85" />
+                    </div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+                      profile // kanchana.dev
+                    </span>
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
-                    profile // kanchana.dev
-                  </span>
-                </div>
 
-                <div className="overflow-hidden rounded-2xl aspect-[4/4.3] bg-stone-warm border border-white/80 shadow-inner">
-                  <img
-                    src={profile.profilePhoto}
-                    alt="Portrait of Kanchana Piyasekara"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-
-                <figcaption className="flex items-center justify-between px-2.5 pt-3.5 pb-1">
-                  <div>
-                    <p className="text-sm font-semibold text-ink tracking-tight">
-                      Kanchana Piyasekara
-                    </p>
-                    <p className="font-mono text-[11px] text-ink-muted">
-                      Project Management &amp; CIS
-                    </p>
+                  <div className="overflow-hidden rounded-2xl aspect-[4/4.3] bg-stone-warm border border-white/80 shadow-inner">
+                    <img
+                      src={profile.profilePhoto}
+                      alt="Portrait of Kanchana Piyasekara"
+                      className="w-full h-full object-cover object-top"
+                    />
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-lg bg-amber-soft border border-navy/15 text-navy font-semibold">
-                    SUSL · CIS
-                  </span>
-                </figcaption>
-              </figure>
-            </div>
-          </motion.div>
+
+                  <figcaption className="flex items-center justify-between px-2.5 pt-3.5 pb-1">
+                    <div>
+                      <p className="text-sm font-semibold text-ink tracking-tight">
+                        Kanchana Piyasekara
+                      </p>
+                      <p className="font-mono text-[11px] text-ink-muted">
+                        Project Management &amp; CIS
+                      </p>
+                    </div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-lg bg-amber-soft border border-navy/15 text-navy font-semibold">
+                      SUSL · CIS
+                    </span>
+                  </figcaption>
+                </figure>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>

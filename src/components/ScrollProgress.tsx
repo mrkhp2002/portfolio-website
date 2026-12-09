@@ -1,21 +1,42 @@
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import { gsap } from '../lib/smoothScroll';
 
 export function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 26,
-    restDelta: 0.001,
-  });
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const barEl = barRef.current;
+    if (!barEl) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        barEl,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#smooth-content',
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.2,
+          },
+        }
+      );
+    });
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <div
       className="fixed top-0 inset-x-0 z-50 h-[3px] pointer-events-none bg-transparent"
       aria-hidden="true"
     >
-      <motion.div
-        style={{ scaleX }}
-        className="h-full origin-left bg-gradient-to-r from-sky-400 via-blue-600 to-indigo-600 shadow-[0_0_12px_rgba(37,99,235,0.65)]"
+      <div
+        ref={barRef}
+        style={{ transform: 'scaleX(0)' }}
+        className="h-full origin-left theme-gradient-bar shadow-[0_0_12px_rgba(var(--t-accent-rgb),0.55)] will-change-transform"
       />
     </div>
   );

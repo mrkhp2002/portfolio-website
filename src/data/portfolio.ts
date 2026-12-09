@@ -25,14 +25,20 @@ export interface ExperienceRole {
   highlights: string[];
 }
 
+export interface ExperienceSlide {
+  src: string;
+  alt: string;
+  caption: string;
+  positionClass?: string;
+}
+
 export interface ExperienceItem {
   id: string;
   organization: string;
   category: string;
   orgLink?: string;
   orgLinkLabel?: string;
-  image: string;
-  imageAlt: string;
+  images: ExperienceSlide[];
   roles: ExperienceRole[];
 }
 
@@ -57,15 +63,6 @@ export interface SkillItem {
   name: string;
   category: 'Project Management' | 'Business Analysis' | 'Technical' | 'Tools';
   description: string;
-}
-
-export interface VisualFrame {
-  id: string;
-  src: string;
-  title: string;
-  context: string;
-  category: string;
-  aspect: 'wide' | 'portrait' | 'standard';
 }
 
 export const profile = {
@@ -115,16 +112,22 @@ export const profile = {
       kind: 'github' as const,
     },
     {
+      label: 'Instagram',
+      handle: '@ar._khp',
+      href: 'https://www.instagram.com/ar._khp?cnvx=cms3eDV5Y3B1cHRy',
+      kind: 'instagram' as const,
+    },
+    {
+      label: 'Facebook',
+      handle: 'mr.khp.fb',
+      href: 'https://www.facebook.com/mr.khp.fb?mibextid=ZbWKwL',
+      kind: 'facebook' as const,
+    },
+    {
       label: 'YouTube',
       handle: '@kanchanapiyasekara',
       href: 'https://youtube.com/@kanchanapiyasekara',
       kind: 'youtube' as const,
-    },
-    {
-      label: 'Instagram',
-      handle: '@mr._khp',
-      href: 'https://www.instagram.com/mr._khp/',
-      kind: 'instagram' as const,
     },
   ],
 };
@@ -277,8 +280,26 @@ export const experiences: ExperienceItem[] = [
     category: 'Executive Governance & Technology Leadership',
     orgLink: 'https://www.linkedin.com/company/89689555/',
     orgLinkLabel: 'View on LinkedIn',
-    image: '/images/work-ieee-bg.jpg',
-    imageAlt: 'IEEE Advancing Technology for Humanity banner',
+    images: [
+      {
+        src: '/images/leadership/ee1.jpg',
+        alt: 'Kanchana Piyasekara addressing the IEEE Student Branch SUSL Annual General Meeting 2026',
+        caption: 'AGM 2026 · Keynote Address',
+        positionClass: 'object-[center_32%]',
+      },
+      {
+        src: '/images/leadership/ee2.jpg',
+        alt: 'Kanchana Piyasekara receiving Certificate of Appreciation at IEEE SUSL AGM 2026',
+        caption: 'AGM 2026 · Certificate of Appreciation',
+        positionClass: 'object-[center_22%]',
+      },
+      {
+        src: '/images/leadership/ee3.jpg',
+        alt: 'IEEE Student Branch of Sabaragamuwa University of Sri Lanka AGM 2026 group photo',
+        caption: 'AGM 2026 · Executive Committee & Members',
+        positionClass: 'object-[center_64%]',
+      },
+    ],
     roles: [
       {
         title: 'Chairperson',
@@ -298,8 +319,26 @@ export const experiences: ExperienceItem[] = [
     category: 'Executive Committee & Membership Strategy',
     orgLink: 'https://www.linkedin.com/company/rotaract-club-of-sabaragamuwa-university-of-sri-lanka/posts/',
     orgLinkLabel: 'View on LinkedIn',
-    image: '/images/about-bg.jpg',
-    imageAlt: 'University student community gathering at Sabaragamuwa University of Sri Lanka',
+    images: [
+      {
+        src: '/images/leadership/rtc1.jpg',
+        alt: 'Kanchana Piyasekara receiving board appointment at Rotaract SUSL INCEPTION 26',
+        caption: 'INCEPTION ’26 · Board Appointment',
+        positionClass: 'object-[center_22%]',
+      },
+      {
+        src: '/images/leadership/rtc2.jpg',
+        alt: 'Kanchana Piyasekara seated with Rotaract SUSL officers during INCEPTION 26',
+        caption: 'INCEPTION ’26 · Executive Committee',
+        positionClass: 'object-[center_20%]',
+      },
+      {
+        src: '/images/leadership/rtc3.jpg',
+        alt: 'Formal portrait of Kanchana Piyasekara at Rotaract Club of SUSL INCEPTION 26',
+        caption: 'INCEPTION ’26 · Director of Membership',
+        positionClass: 'object-[center_18%]',
+      },
+    ],
     roles: [
       {
         title: 'Director of Membership Development',
@@ -319,8 +358,26 @@ export const experiences: ExperienceItem[] = [
     category: 'National Volunteer Operations',
     orgLink: 'https://www.linkedin.com/company/66216564/?skipRedirect=true',
     orgLinkLabel: 'View on LinkedIn',
-    image: '/images/work-sasnaka-bg.jpg',
-    imageAlt: 'Sasnaka Sansada engraved brass plaque framed with lotus blossoms',
+    images: [
+      {
+        src: '/images/leadership/ss1.jpg',
+        alt: 'Sasnaka Sansada Foundation Annual General Meeting 2024/25 at New Arts Theatre, University of Colombo',
+        caption: 'AGM 2024/25 · University of Colombo',
+        positionClass: 'object-[center_66%]',
+      },
+      {
+        src: '/images/leadership/ss2.jpg',
+        alt: 'Main stage presentation at Sasnaka Sansada Foundation Annual General Meeting 2024/25',
+        caption: 'AGM 2024/25 · Main Stage Coverage',
+        positionClass: 'object-center',
+      },
+      {
+        src: '/images/leadership/ss3.jpg',
+        alt: 'Sasnaka Sansada Foundation leadership and media team at Annual General Meeting 2025/26',
+        caption: 'AGM 2025/26 · Team & Division Leads',
+        positionClass: 'object-[center_58%]',
+      },
+    ],
     roles: [
       {
         title: 'Co-Head, Photography Division',
@@ -508,48 +565,5 @@ export const awards: AwardItem[] = [
     title: 'IX’25 Designathon',
     issuer: 'IEEE Student Branch of IIT · Participant',
     period: '2025',
-  },
-];
-
-export const visualFrames: VisualFrame[] = [
-  {
-    id: 'khp-editorial',
-    src: '/images/work-khp-bg.jpg',
-    title: 'Woodland Editorial Direction',
-    context: 'Creative Photography & Visual Direction',
-    category: 'Editorial',
-    aspect: 'wide',
-  },
-  {
-    id: 'sasnaka-ceremony',
-    src: '/images/work-sasnaka-bg.jpg',
-    title: 'Sasnaka Sansada Ceremonial Detail',
-    context: 'Sasnaka Sansada Foundation · Photography Division',
-    category: 'Documentary',
-    aspect: 'standard',
-  },
-  {
-    id: 'susl-community',
-    src: '/images/about-bg.jpg',
-    title: 'Sabaragamuwa University Cohort Gathering',
-    context: 'Campus Community & Student Leadership',
-    category: 'Community',
-    aspect: 'wide',
-  },
-  {
-    id: 'sb-cultural',
-    src: '/images/work-sb-bg.jpg',
-    title: 'Campus Cultural Festival Coverage',
-    context: 'University Media & Event Documentation',
-    category: 'Events',
-    aspect: 'standard',
-  },
-  {
-    id: 'public-speaking',
-    src: '/images/about-photo.jpg',
-    title: 'Student Session & Community Facilitation',
-    context: 'Stakeholder & Cohort Coordination',
-    category: 'Leadership',
-    aspect: 'portrait',
   },
 ];

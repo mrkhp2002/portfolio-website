@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import {
   X,
   CheckCircle2,
@@ -12,6 +13,8 @@ import {
 import { AnimatePresence, motion } from 'framer-motion';
 import type { ProjectItem } from '../data/portfolio';
 import { ProjectVisual } from './ProjectVisual';
+import { LiquidGlassButton } from '@/components/lightswind/liquid-glass-button';
+import { setScrollPaused } from '../lib/smoothScroll';
 
 interface ProjectDrawerProps {
   project: ProjectItem | null;
@@ -25,14 +28,18 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
       if (e.key === 'Escape') onClose();
     };
     document.body.style.overflow = 'hidden';
+    setScrollPaused(true);
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
+      setScrollPaused(false);
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [project, onClose]);
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {project && (
         <div
@@ -105,26 +112,28 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 {(project.githubUrl || project.liveUrl) && (
                   <div className="flex flex-wrap gap-3 mt-5">
                     {project.liveUrl && (
-                      <a
+                      <LiquidGlassButton
+                        variant="primary"
+                        size="sm"
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-xl liquid-glass-btn-primary px-4 py-2.5 text-xs font-semibold"
+                        icon={<ExternalLink className="w-3.5 h-3.5" />}
                       >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        <span>Open Live Demo</span>
-                      </a>
+                        Open Live Demo
+                      </LiquidGlassButton>
                     )}
                     {project.githubUrl && (
-                      <a
+                      <LiquidGlassButton
+                        variant="glass"
+                        size="sm"
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-xl liquid-glass-btn px-4 py-2.5 text-xs font-semibold text-ink"
+                        icon={<Github className="w-3.5 h-3.5" />}
                       >
-                        <Github className="w-3.5 h-3.5" />
-                        <span>View Source on GitHub</span>
-                      </a>
+                        View Source on GitHub
+                      </LiquidGlassButton>
                     )}
                   </div>
                 )}
@@ -215,6 +224,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

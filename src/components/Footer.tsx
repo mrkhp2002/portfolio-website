@@ -1,14 +1,31 @@
-import { ArrowUp, Github, Linkedin } from 'lucide-react';
+import {
+  ArrowUp,
+  Facebook,
+  Github,
+  Instagram,
+  Linkedin,
+  Mail,
+  Youtube,
+} from 'lucide-react';
 import { profile } from '../data/portfolio';
+import { LiquidGlassButton } from '@/components/lightswind/liquid-glass-button';
+
+const socialIcons = {
+  linkedin: Linkedin,
+  github: Github,
+  instagram: Instagram,
+  facebook: Facebook,
+  youtube: Youtube,
+} as const;
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="bg-white/75 backdrop-blur-md border-t border-hairline py-10">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3 text-center sm:text-left">
-          <span className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-xl liquid-glass-btn-primary font-mono text-xs font-semibold">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="flex items-center gap-3 text-center md:text-left">
+          <span className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-full liquid-glass-btn-primary font-mono text-xs font-semibold">
             KP
           </span>
           <div>
@@ -21,32 +38,42 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <a
-            href={profile.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="w-9 h-9 rounded-xl liquid-glass-btn flex items-center justify-center text-ink-secondary hover:text-navy"
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {profile.socials.map((social) => {
+            const Icon = socialIcons[social.kind];
+            return (
+              <LiquidGlassButton
+                key={social.label}
+                variant="icon"
+                size="icon"
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                title={`${social.label} (${social.handle})`}
+              >
+                <Icon className="w-4 h-4" />
+              </LiquidGlassButton>
+            );
+          })}
+          <LiquidGlassButton
+            variant="icon"
+            size="icon"
+            href={`mailto:${profile.email}`}
+            aria-label="Email"
+            title={profile.email}
           >
-            <Linkedin className="w-4 h-4" />
-          </a>
-          <a
-            href={profile.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="w-9 h-9 rounded-xl liquid-glass-btn flex items-center justify-center text-ink-secondary hover:text-ink"
-          >
-            <Github className="w-4 h-4" />
-          </a>
-          <a
+            <Mail className="w-4 h-4" />
+          </LiquidGlassButton>
+          <LiquidGlassButton
+            variant="glass"
+            size="sm"
             href="#home"
-            className="inline-flex items-center gap-1.5 rounded-xl liquid-glass-btn px-3.5 py-2 text-xs font-semibold text-ink-secondary hover:text-navy"
+            className="ml-1"
           >
             <span>Top</span>
             <ArrowUp className="w-3.5 h-3.5" />
-          </a>
+          </LiquidGlassButton>
         </div>
       </div>
     </footer>

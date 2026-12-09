@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Briefcase, Compass } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -7,8 +7,10 @@ import {
   softSkills,
   type SkillItem,
 } from '../data/portfolio';
+import { refreshScrollSmoother } from '../lib/smoothScroll';
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
+import { LiquidSegmentedControl } from './LiquidSegmentedControl';
 
 type SkillTab = 'All' | SkillItem['category'];
 
@@ -22,6 +24,10 @@ const tabs: SkillTab[] = [
 
 export function Skills() {
   const [activeTab, setActiveTab] = useState<SkillTab>('All');
+
+  useEffect(() => {
+    refreshScrollSmoother();
+  }, [activeTab]);
 
   const visibleSkills =
     activeTab === 'All'
@@ -53,35 +59,14 @@ export function Skills() {
               </h3>
             </div>
 
-            <div className="inline-flex flex-wrap gap-1 p-1 rounded-2xl liquid-glass-pill mb-6">
-              {tabs.map((tab) => {
-                const active = activeTab === tab;
-                return (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => setActiveTab(tab)}
-                    className={`relative rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                      active
-                        ? 'text-white'
-                        : 'text-ink-secondary hover:text-navy'
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="skillsFilterPill"
-                        transition={{
-                          type: 'spring',
-                          stiffness: 380,
-                          damping: 30,
-                        }}
-                        className="absolute inset-0 rounded-xl liquid-glass-btn-primary -z-0"
-                      />
-                    )}
-                    <span className="relative z-10">{tab}</span>
-                  </button>
-                );
-              })}
+            <div className="mb-6">
+              <LiquidSegmentedControl
+                options={tabs}
+                value={activeTab}
+                onChange={setActiveTab}
+                ariaLabel="Filter core competencies by category"
+                size="sm"
+              />
             </div>
 
             <div className="grid sm:grid-cols-2 gap-3.5">
@@ -116,8 +101,9 @@ export function Skills() {
           </Reveal>
 
           {/* Luminous Ice Liquid-Glass Leadership & Soft Skills Panel */}
-          <Reveal delay={0.08} className="lg:col-span-5">
-            <div className="rounded-3xl liquid-glass-ice p-6 sm:p-7">
+          <div data-lag="0.08" className="lg:col-span-5">
+            <Reveal delay={0.08}>
+              <div className="rounded-3xl liquid-glass-ice p-6 sm:p-7">
               <div className="flex items-center gap-2.5 mb-2">
                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl liquid-glass-btn-primary">
                   <Compass className="w-4 h-4" />
@@ -126,7 +112,7 @@ export function Skills() {
                   Leadership &amp; Soft Skills
                 </h3>
               </div>
-              <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed mb-6 pb-5 border-b border-blue-200/60">
+              <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed mb-6 pb-5 border-b border-navy/15">
                 People-first execution honed through leading university
                 branches, executive boards, and national volunteer teams.
               </p>
@@ -135,7 +121,7 @@ export function Skills() {
                 {softSkills.map((item, idx) => (
                   <div
                     key={item.name}
-                    className="flex items-start gap-3.5 pb-4 border-b border-blue-200/45 last:border-b-0 last:pb-0"
+                    className="flex items-start gap-3.5 pb-4 border-b border-navy/10 last:border-b-0 last:pb-0"
                   >
                     <span className="font-mono text-[11px] text-navy font-semibold mt-0.5 shrink-0">
                       0{idx + 1}
@@ -153,7 +139,7 @@ export function Skills() {
               </div>
 
               {/* Languages footer */}
-              <div className="mt-6 pt-5 border-t border-blue-200/60">
+              <div className="mt-6 pt-5 border-t border-navy/15">
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-3">
                   Languages
                 </p>
@@ -172,7 +158,8 @@ export function Skills() {
                 </div>
               </div>
             </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

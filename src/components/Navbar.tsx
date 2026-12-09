@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { profile } from '../data/portfolio';
+import { LiquidGlassButton } from '@/components/lightswind/liquid-glass-button';
 
 const navLinks = [
   { id: 'about', href: '#about', label: 'About' },
@@ -9,7 +10,6 @@ const navLinks = [
   { id: 'projects', href: '#projects', label: 'Projects' },
   { id: 'skills', href: '#skills', label: 'Skills' },
   { id: 'education', href: '#education', label: 'Education' },
-  { id: 'gallery', href: '#gallery', label: 'Visuals' },
   { id: 'contact', href: '#contact', label: 'Contact' },
 ];
 
@@ -57,7 +57,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 pt-3 px-4 sm:px-6 pointer-events-none">
+    <header className="fixed top-0 inset-x-0 z-40 pt-3 px-4 sm:px-6 pointer-events-none">
       <motion.div
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -95,35 +95,39 @@ export function Navbar() {
                       layoutId="activeNavPill"
                       transition={{
                         type: 'spring',
-                        stiffness: 380,
-                        damping: 32,
+                        stiffness: 230,
+                        damping: 22,
+                        mass: 1.05,
                       }}
-                      className="absolute inset-0 rounded-xl bg-blue-50/90 border border-blue-200/70 shadow-2xs -z-10"
+                      className="absolute inset-0 rounded-full bg-amber-soft border border-navy/15 shadow-2xs -z-10"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
                 </a>
               );
             })}
-            <a
+            <LiquidGlassButton
+              variant="primary"
+              size="sm"
               href={profile.cvPath}
               download={profile.cvDownloadName}
-              className="ml-2.5 inline-flex items-center gap-1.5 rounded-xl liquid-glass-btn-primary px-4 py-2 text-xs font-semibold"
+              icon={<Download className="w-3.5 h-3.5" />}
+              className="ml-2.5"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span>Resume</span>
-            </a>
+              Resume
+            </LiquidGlassButton>
           </nav>
 
-          <button
-            type="button"
+          <LiquidGlassButton
+            variant="icon"
+            size="icon"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl liquid-glass-btn text-ink"
+            className="lg:hidden"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
+          </LiquidGlassButton>
         </div>
 
         <AnimatePresence>
@@ -145,7 +149,7 @@ export function Navbar() {
                       onClick={() => setMobileOpen(false)}
                       className={`px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                         isActive
-                          ? 'bg-blue-50/90 text-navy font-semibold'
+                          ? 'bg-amber-soft text-navy font-semibold'
                           : 'text-ink-secondary hover:text-navy hover:bg-white/75'
                       }`}
                     >
@@ -153,15 +157,18 @@ export function Navbar() {
                     </a>
                   );
                 })}
-                <a
+                <LiquidGlassButton
+                  variant="primary"
+                  size="md"
+                  fullWidth
                   href={profile.cvPath}
                   download={profile.cvDownloadName}
                   onClick={() => setMobileOpen(false)}
-                  className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl liquid-glass-btn-primary px-4 py-2.5 text-sm font-semibold"
+                  icon={<Download className="w-4 h-4" />}
+                  className="mt-2"
                 >
-                  <Download className="w-4 h-4" />
-                  <span>Download Resume (PDF)</span>
-                </a>
+                  Download Resume (PDF)
+                </LiquidGlassButton>
               </nav>
             </motion.div>
           )}

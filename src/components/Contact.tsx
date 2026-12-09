@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react';
-import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Check,
@@ -13,6 +12,8 @@ import {
 import { profile } from '../data/portfolio';
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
+import { LiquidGlassButton } from '@/components/lightswind/liquid-glass-button';
+import { LiquidSegmentedControl } from './LiquidSegmentedControl';
 
 const topics = [
   'Internship / Role',
@@ -67,12 +68,12 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="py-20 md:py-28 bg-stone-warm/70 border-t border-hairline"
+      className="py-20 md:py-28"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <Reveal>
           <SectionHeader
-            index="07"
+            index="06"
             eyebrow="Contact"
             title="Let’s collaborate on"
             italicWord="your next initiative."
@@ -143,27 +144,32 @@ export function Contact() {
               </div>
 
               <div className="pt-4 border-t border-hairline space-y-3">
-                <a
+                <LiquidGlassButton
+                  variant="primary"
+                  size="lg"
+                  fullWidth
                   href={profile.cvPath}
                   download={profile.cvDownloadName}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl liquid-glass-btn-primary px-5 py-3 text-sm font-semibold"
+                  icon={<Download className="w-4 h-4" />}
                 >
-                  <Download className="w-4 h-4" />
-                  <span>Download Full CV (PDF)</span>
-                </a>
+                  Download Full CV (PDF)
+                </LiquidGlassButton>
 
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   {profile.socials.map((social) => (
-                    <a
+                    <LiquidGlassButton
                       key={social.label}
+                      variant="glass"
+                      size="sm"
+                      fullWidth
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-between gap-1.5 rounded-xl liquid-glass-btn px-3.5 py-2 text-xs font-semibold text-ink-secondary hover:text-navy"
+                      className="justify-between px-3.5 py-2"
                     >
                       <span className="truncate">{social.label}</span>
                       <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                    </a>
+                    </LiquidGlassButton>
                   ))}
                 </div>
               </div>
@@ -189,36 +195,13 @@ export function Contact() {
                 <label className="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2.5">
                   Topic
                 </label>
-                <div className="flex flex-wrap gap-2">
-                  {topics.map((item) => {
-                    const active = topic === item;
-                    return (
-                      <button
-                        key={item}
-                        type="button"
-                        onClick={() => setTopic(item)}
-                        className={`relative rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                          active
-                            ? 'text-white'
-                            : 'liquid-glass-btn text-ink-secondary hover:text-navy'
-                        }`}
-                      >
-                        {active && (
-                          <motion.span
-                            layoutId="contactTopicPill"
-                            transition={{
-                              type: 'spring',
-                              stiffness: 380,
-                              damping: 30,
-                            }}
-                            className="absolute inset-0 rounded-xl liquid-glass-btn-primary -z-0"
-                          />
-                        )}
-                        <span className="relative z-10">{item}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                <LiquidSegmentedControl
+                  options={topics}
+                  value={topic}
+                  onChange={setTopic}
+                  ariaLabel="Select inquiry topic"
+                  size="sm"
+                />
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">
@@ -277,31 +260,30 @@ export function Contact() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
+                <LiquidGlassButton
+                  variant="primary"
+                  size="lg"
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-xl liquid-glass-btn-primary px-6 py-3 text-sm font-semibold"
+                  icon={<Send className="w-4 h-4" />}
                 >
-                  <Send className="w-4 h-4" />
-                  <span>Open in Email App</span>
-                </button>
-                <button
+                  Open in Email App
+                </LiquidGlassButton>
+                <LiquidGlassButton
+                  variant="glass"
+                  size="lg"
                   type="button"
                   onClick={handleCopyDraft}
                   disabled={!message.trim()}
-                  className="inline-flex items-center gap-2 rounded-xl liquid-glass-btn px-5 py-3 text-sm font-semibold text-ink-secondary hover:text-ink disabled:opacity-45 disabled:cursor-not-allowed"
-                >
-                  {copiedDraft ? (
-                    <>
+                  icon={
+                    copiedDraft ? (
                       <Check className="w-4 h-4 text-emerald-live" />
-                      <span>Draft Copied</span>
-                    </>
-                  ) : (
-                    <>
+                    ) : (
                       <Copy className="w-4 h-4" />
-                      <span>Copy Draft</span>
-                    </>
-                  )}
-                </button>
+                    )
+                  }
+                >
+                  {copiedDraft ? 'Draft Copied' : 'Copy Draft'}
+                </LiquidGlassButton>
               </div>
             </form>
           </Reveal>

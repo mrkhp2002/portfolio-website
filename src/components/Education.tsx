@@ -1,21 +1,47 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Award, GraduationCap } from 'lucide-react';
-import { motion, useScroll, useSpring } from 'framer-motion';
 import { awards, educationHistory } from '../data/portfolio';
+import { gsap } from '../lib/smoothScroll';
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
 
 export function Education() {
   const timelineRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start 78%', 'end 62%'],
-  });
-  const lineScaleY = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 26,
-    restDelta: 0.001,
-  });
+  const railRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const timelineEl = timelineRef.current;
+    const railEl = railRef.current;
+    if (!timelineEl || !railEl) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (prefersReducedMotion) {
+      gsap.set(railEl, { scaleY: 1 });
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        railEl,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: timelineEl,
+            start: 'top 76%',
+            end: 'bottom 58%',
+            scrub: 0.4,
+          },
+        }
+      );
+    }, timelineEl);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
@@ -34,14 +60,14 @@ export function Education() {
         </Reveal>
 
         <div ref={timelineRef} className="max-w-4xl mx-auto relative">
-          {/* Base hairline rail + scroll-drawn luminous cobalt rail */}
+          {/* Base hairline rail + GSAP ScrollTrigger-drawn progress rail */}
           <div
             className="hidden sm:block absolute left-9 top-6 bottom-6 w-[2px] rounded-full bg-hairline overflow-hidden"
             aria-hidden="true"
           >
-            <motion.div
-              style={{ scaleY: lineScaleY }}
-              className="w-full h-full origin-top bg-gradient-to-b from-sky-400 via-blue-600 to-indigo-600"
+            <div
+              ref={railRef}
+              className="w-full h-full origin-top theme-gradient-bar-v"
             />
           </div>
 
@@ -117,9 +143,10 @@ export function Education() {
             </h3>
           </div>
           <div className="grid sm:grid-cols-3 gap-4">
-            {awards.map((award) => (
+            {awards.map((award, idx) => (
               <div
                 key={award.title}
+                data-lag={(0.04 + idx * 0.04).toFixed(2)}
                 className="tech-card rounded-xl p-5 flex flex-col justify-between hover:-translate-y-0.5"
               >
                 <div>

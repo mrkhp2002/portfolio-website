@@ -20,26 +20,28 @@ export function About() {
         </Reveal>
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <Reveal className="lg:col-span-5">
-            <figure className="rounded-3xl liquid-glass-nav p-2.5">
-              <div className="overflow-hidden rounded-2xl aspect-[4/4.5] bg-stone-warm border border-white/80">
-                <img
-                  src={profile.aboutPhoto}
-                  alt="Kanchana Piyasekara speaking at a student and community event"
-                  className="w-full h-full object-cover object-top"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption className="flex items-center justify-between px-2.5 pt-3 pb-1">
-                <span className="text-xs font-semibold text-ink">
-                  Community &amp; Faculty Engagement
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-                  SUSL · Outreach
-                </span>
-              </figcaption>
-            </figure>
-          </Reveal>
+          <div data-speed="0.96" className="lg:col-span-5">
+            <Reveal>
+              <figure className="rounded-3xl liquid-glass-nav p-2.5">
+                <div className="overflow-hidden rounded-2xl aspect-[4/4.5] bg-stone-warm border border-white/80">
+                  <img
+                    src={profile.aboutPhoto}
+                    alt="Kanchana Piyasekara speaking at a student and community event"
+                    className="w-full h-full object-cover object-top"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className="flex items-center justify-between px-2.5 pt-3 pb-1">
+                  <span className="text-xs font-semibold text-ink">
+                    Community &amp; Faculty Engagement
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                    SUSL · Outreach
+                  </span>
+                </figcaption>
+              </figure>
+            </Reveal>
+          </div>
 
           <Reveal delay={0.08} className="lg:col-span-7 flex flex-col justify-between">
             <div className="space-y-5">
@@ -51,11 +53,12 @@ export function About() {
               </p>
             </div>
 
-            {/* Bento KPI metrics */}
+            {/* Bento KPI metrics with subtle staggered ScrollSmoother lag */}
             <div className="mt-9 pt-8 border-t border-hairline grid grid-cols-2 gap-4">
-              {impactMetrics.map((metric) => (
+              {impactMetrics.map((metric, idx) => (
                 <div
                   key={metric.label}
+                  data-lag={(0.04 + idx * 0.04).toFixed(2)}
                   className="tech-card rounded-xl p-5 transition-all duration-200"
                 >
                   <p className="font-display text-3xl sm:text-4xl font-bold tabular-nums tech-gradient-text leading-none mb-2">
