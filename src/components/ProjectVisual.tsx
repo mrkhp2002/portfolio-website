@@ -1,8 +1,36 @@
 interface ProjectVisualProps {
   projectId: string;
+  previewImage?: string;
+  title?: string;
 }
 
-export function ProjectVisual({ projectId }: ProjectVisualProps) {
+export function ProjectVisual({
+  projectId,
+  previewImage,
+  title,
+}: ProjectVisualProps) {
+  if (previewImage) {
+    return (
+      <div className="w-full h-full theme-visual-canvas px-4 pt-13 pb-0 flex flex-col justify-end relative overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-45"
+          style={{
+            backgroundImage:
+              'radial-gradient(rgba(var(--t-accent-rgb), 0.14) 1px, transparent 1px)',
+            backgroundSize: '18px 18px',
+          }}
+        />
+        <div className="relative z-10 w-full h-full rounded-t-xl overflow-hidden bg-white border border-b-0 border-zinc-200/90 shadow-[0_-4px_24px_-6px_rgba(24,24,27,0.12)] transition-transform duration-500 ease-out group-hover:-translate-y-1">
+          <img
+            src={previewImage}
+            alt={title ? `${title} live preview` : 'Project live preview'}
+            loading="lazy"
+            className="w-full h-full object-cover object-top"
+          />
+        </div>
+      </div>
+    );
+  }
   if (projectId === 'internship-application-tracker') {
     return (
       <div className="w-full h-full theme-visual-canvas p-5 sm:p-6 flex flex-col justify-end relative overflow-hidden">

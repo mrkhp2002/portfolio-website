@@ -90,7 +90,15 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
 
             <div className="px-6 sm:px-8 pt-6">
               <div className="overflow-hidden rounded-2xl border border-hairline aspect-[16/9] bg-stone-warm">
-                <ProjectVisual projectId={project.id} />
+                {project.previewImage ? (
+                  <img
+                    src={project.previewImage}
+                    alt={`${project.title} live preview`}
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <ProjectVisual projectId={project.id} />
+                )}
               </div>
             </div>
 

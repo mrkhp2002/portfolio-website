@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react';
 import {
-  ArrowUpRight,
   Check,
   Copy,
   Download,
@@ -143,7 +142,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-hairline space-y-3">
+              <div className="pt-4 border-t border-hairline">
                 <LiquidGlassButton
                   variant="primary"
                   size="lg"
@@ -154,24 +153,6 @@ export function Contact() {
                 >
                   Download Full CV (PDF)
                 </LiquidGlassButton>
-
-                <div className="grid grid-cols-2 gap-2 pt-1">
-                  {profile.socials.map((social) => (
-                    <LiquidGlassButton
-                      key={social.label}
-                      variant="glass"
-                      size="sm"
-                      fullWidth
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="justify-between px-3.5 py-2"
-                    >
-                      <span className="truncate">{social.label}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                    </LiquidGlassButton>
-                  ))}
-                </div>
               </div>
             </div>
           </Reveal>

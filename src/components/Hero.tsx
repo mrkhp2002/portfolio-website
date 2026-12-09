@@ -1,7 +1,8 @@
-import { ArrowRight, Download, Github, Linkedin, MapPin } from 'lucide-react';
+import { ArrowRight, Download, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { profile } from '../data/portfolio';
 import { LiquidGlassButton } from '@/components/lightswind/liquid-glass-button';
+import { GitHubBrandIcon, LinkedInBrandIcon } from './BrandIcons';
 
 const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
@@ -150,9 +151,9 @@ export function Hero() {
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
                   title="LinkedIn"
-                  className="w-11 h-11"
+                  className="w-11 h-11 hover:ring-[#0A66C2]/45"
                 >
-                  <Linkedin className="w-4 h-4" />
+                  <LinkedInBrandIcon className="w-[18px] h-[18px]" />
                 </LiquidGlassButton>
                 <LiquidGlassButton
                   variant="icon"
@@ -162,9 +163,9 @@ export function Hero() {
                   rel="noopener noreferrer"
                   aria-label="GitHub"
                   title="GitHub"
-                  className="w-11 h-11"
+                  className="w-11 h-11 hover:ring-zinc-900/45"
                 >
-                  <Github className="w-4 h-4" />
+                  <GitHubBrandIcon className="w-[18px] h-[18px]" />
                 </LiquidGlassButton>
               </div>
             </motion.div>

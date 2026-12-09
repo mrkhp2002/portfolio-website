@@ -1,15 +1,69 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { experiences, type ExperienceSlide } from '../data/portfolio';
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
 import { LiquidGlassButton } from '@/components/lightswind/liquid-glass-button';
+import { LinkedInBrandIcon } from './BrandIcons';
+
+interface BrandAccent {
+  topBarStyle: string;
+  tintStyle: string;
+  labelColor: string;
+  periodBg: string;
+  periodText: string;
+  borderColor: string;
+  dotColor: string;
+  hoverRing: string;
+}
+
+const brandThemes: Record<string, BrandAccent> = {
+  // Official IEEE Blue (#00629B) + expanded cyan (#00B5E2)
+  'ieee-susl': {
+    topBarStyle: 'linear-gradient(90deg, #00629B 0%, #00B5E2 100%)',
+    tintStyle:
+      'radial-gradient(circle at 100% 0%, rgba(0, 98, 155, 0.06), transparent 55%)',
+    labelColor: '#00629B',
+    periodBg: 'rgba(0, 98, 155, 0.08)',
+    periodText: '#00629B',
+    borderColor: 'rgba(0, 98, 155, 0.45)',
+    dotColor: '#00629B',
+    hoverRing: 'hover:ring-[#00629B]/35',
+  },
+  // Official Rotaract Cranberry (#D41367)
+  'rotaract-susl': {
+    topBarStyle: 'linear-gradient(90deg, #D41367 0%, #E85492 100%)',
+    tintStyle:
+      'radial-gradient(circle at 100% 0%, rgba(212, 19, 103, 0.055), transparent 55%)',
+    labelColor: '#C0105D',
+    periodBg: 'rgba(212, 19, 103, 0.08)',
+    periodText: '#B80F58',
+    borderColor: 'rgba(212, 19, 103, 0.42)',
+    dotColor: '#D41367',
+    hoverRing: 'hover:ring-[#D41367]/35',
+  },
+  // Official Sasnaka Sansada Royal Blue + Sky Blue
+  'sasnaka-sansada': {
+    topBarStyle: 'linear-gradient(90deg, #1B5AA6 0%, #38BDF8 100%)',
+    tintStyle:
+      'radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.08), transparent 55%)',
+    labelColor: '#1B5AA6',
+    periodBg: 'rgba(27, 90, 166, 0.08)',
+    periodText: '#1B5AA6',
+    borderColor: 'rgba(27, 90, 166, 0.42)',
+    dotColor: '#1B5AA6',
+    hoverRing: 'hover:ring-[#1B5AA6]/35',
+  },
+};
+
+const defaultAccent: BrandAccent = brandThemes['ieee-susl'];
 
 interface ExperienceSlideshowProps {
   slides: ExperienceSlide[];
   category: string;
   intervalMs: number;
+  activeDotColor: string;
 }
 
 const slideVariants = {
@@ -34,6 +88,7 @@ function ExperienceSlideshow({
   slides,
   category,
   intervalMs,
+  activeDotColor,
 }: ExperienceSlideshowProps) {
   const [[index, direction], setSlide] = useState<[number, number]>([0, 1]);
   const [paused, setPaused] = useState(false);
@@ -128,14 +183,18 @@ function ExperienceSlideshow({
         </>
       )}
 
-      {/* Bottom floating liquid-glass caption & dot indicators */}
-      <div className="absolute bottom-3 inset-x-3 z-10 flex items-center justify-between gap-3 rounded-xl bg-white/82 backdrop-blur-md border border-white/90 px-3.5 py-2 shadow-xs">
+      {/* Bottom floating liquid-glass caption & brand-accent dot indicators */}
+      <div className="absolute bottom-3 inset-x-3 z-10 flex items-center justify-between gap-3 rounded-xl bg-white/85 backdrop-blur-md border border-white/90 px-3.5 py-2 shadow-xs">
         <p className="font-mono text-[10px] text-ink font-medium truncate">
           {active.caption}
         </p>
 
         {slides.length > 1 && (
-          <div className="flex items-center gap-1.5 shrink-0" role="tablist" aria-label="Slide indicators">
+          <div
+            className="flex items-center gap-1.5 shrink-0"
+            role="tablist"
+            aria-label="Slide indicators"
+          >
             {slides.map((slide, sIdx) => {
               const isCurrent = sIdx === index;
               return (
@@ -146,10 +205,9 @@ function ExperienceSlideshow({
                   aria-selected={isCurrent}
                   aria-label={`View photo ${sIdx + 1}: ${slide.caption}`}
                   onClick={() => goTo(sIdx, sIdx > index ? 1 : -1)}
+                  style={isCurrent ? { backgroundColor: activeDotColor } : undefined}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
-                    isCurrent
-                      ? 'w-5 bg-navy'
-                      : 'w-1.5 bg-ink/25 hover:bg-ink/50'
+                    isCurrent ? 'w-5' : 'w-1.5 bg-ink/25 hover:bg-ink/50'
                   }`}
                 />
               );
@@ -176,85 +234,116 @@ export function Experience() {
         </Reveal>
 
         <div className="space-y-7">
-          {experiences.map((exp, idx) => (
-            <div key={exp.id} data-lag="0.06">
-              <Reveal delay={idx * 0.05}>
-                <article className="group tech-card rounded-2xl overflow-hidden transition-all duration-300">
-                <div className="grid lg:grid-cols-12">
-                  {/* Smooth sliding leadership gallery */}
-                  <ExperienceSlideshow
-                    slides={exp.images}
-                    category={exp.category}
-                    intervalMs={4500 + idx * 700}
-                  />
+          {experiences.map((exp, idx) => {
+            const accent = brandThemes[exp.id] ?? defaultAccent;
+            return (
+              <div key={exp.id} data-lag="0.06">
+                <Reveal delay={idx * 0.05}>
+                  <article
+                    className={`group relative tech-card rounded-2xl overflow-hidden transition-all duration-300 ${accent.hoverRing}`}
+                  >
+                    {/* Subtle 2.5px official organization brand accent bar */}
+                    <div
+                      aria-hidden="true"
+                      style={{ background: accent.topBarStyle }}
+                      className="absolute inset-x-0 top-0 z-20 h-[3px] opacity-85"
+                    />
 
-                  {/* Content column */}
-                  <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
-                    <div>
-                      <div className="flex flex-wrap items-start justify-between gap-3 pb-5 mb-5 border-b border-hairline">
+                    <div className="grid lg:grid-cols-12">
+                      {/* Smooth sliding leadership gallery */}
+                      <ExperienceSlideshow
+                        slides={exp.images}
+                        category={exp.category}
+                        intervalMs={4500 + idx * 700}
+                        activeDotColor={accent.dotColor}
+                      />
+
+                      {/* Content column with whisper-soft brand corner tint */}
+                      <div
+                        style={{ backgroundImage: accent.tintStyle }}
+                        className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between"
+                      >
                         <div>
-                          <span className="font-mono text-[11px] font-semibold text-navy">
-                            0{idx + 1} // ROLE
-                          </span>
-                          <h3 className="font-display text-xl sm:text-2xl font-bold text-ink tracking-[-0.02em] mt-1">
-                            {exp.organization}
-                          </h3>
-                        </div>
-                        {exp.orgLink && (
-                          <LiquidGlassButton
-                            variant="glass"
-                            size="sm"
-                            href={exp.orgLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <span>{exp.orgLinkLabel ?? 'Visit Organization'}</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </LiquidGlassButton>
-                        )}
-                      </div>
-
-                      <div className="space-y-5">
-                        {exp.roles.map((role) => (
-                          <div
-                            key={role.title}
-                            className="relative pl-4 border-l-2 border-hairline group-hover:border-navy transition-colors"
-                          >
-                            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                              <h4 className="text-base font-semibold text-ink">
-                                {role.title}
-                              </h4>
-                              <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-warm text-ink-secondary font-medium">
-                                {role.period}
+                          <div className="flex items-start justify-between gap-4 pb-5 mb-5 border-b border-hairline">
+                            <div className="min-w-0">
+                              <span
+                                style={{ color: accent.labelColor }}
+                                className="font-mono text-[11px] font-semibold"
+                              >
+                                0{idx + 1} // ROLE
                               </span>
+                              <h3 className="font-display text-xl sm:text-2xl font-bold text-ink tracking-[-0.02em] mt-1">
+                                {exp.organization}
+                              </h3>
                             </div>
-                            <p className="text-sm text-ink-secondary leading-relaxed mb-3">
-                              {role.description}
-                            </p>
-                            <ul className="space-y-2">
-                              {role.highlights.map((item) => (
-                                <li
-                                  key={item}
-                                  className="flex items-start gap-2.5 text-sm text-ink-secondary"
-                                >
-                                  <span
-                                    className="mt-2 h-1.5 w-1.5 rounded-full bg-navy/75 shrink-0"
-                                    aria-hidden="true"
-                                  />
-                                  <span>{item}</span>
-                                </li>
-                              ))}
-                            </ul>
+                            {exp.orgLink && (
+                              <LiquidGlassButton
+                                variant="icon"
+                                size="icon"
+                                href={exp.orgLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${exp.organization} on LinkedIn`}
+                                title={exp.orgLinkLabel ?? 'View on LinkedIn'}
+                                className="shrink-0 mt-1 hover:ring-[#0A66C2]/45"
+                              >
+                                <LinkedInBrandIcon className="w-[17px] h-[17px]" />
+                              </LiquidGlassButton>
+                            )}
                           </div>
-                        ))}
+
+                          <div className="space-y-5">
+                            {exp.roles.map((role) => (
+                              <div
+                                key={role.title}
+                                style={{ borderLeftColor: accent.borderColor }}
+                                className="relative pl-4 border-l-2 transition-colors"
+                              >
+                                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                  <h4 className="text-base font-semibold text-ink">
+                                    {role.title}
+                                  </h4>
+                                  <span
+                                    style={{
+                                      backgroundColor: accent.periodBg,
+                                      color: accent.periodText,
+                                    }}
+                                    className="font-mono text-[11px] px-2.5 py-0.5 rounded-md font-semibold"
+                                  >
+                                    {role.period}
+                                  </span>
+                                </div>
+                                <p className="text-sm text-ink-secondary leading-relaxed mb-3">
+                                  {role.description}
+                                </p>
+                                <ul className="space-y-2">
+                                  {role.highlights.map((item) => (
+                                    <li
+                                      key={item}
+                                      className="flex items-start gap-2.5 text-sm text-ink-secondary"
+                                    >
+                                      <span
+                                        style={{
+                                          backgroundColor: accent.dotColor,
+                                        }}
+                                        className="mt-2 h-1.5 w-1.5 rounded-full opacity-75 shrink-0"
+                                        aria-hidden="true"
+                                      />
+                                      <span>{item}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </div>
-              </article>
-              </Reveal>
-            </div>
-          ))}
+                  </article>
+                </Reveal>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

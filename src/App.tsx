@@ -18,6 +18,19 @@ import { Footer } from './components/Footer';
 
 export default function App() {
   useLayoutEffect(() => {
+    // Always start cleanly at the Hero section on load / refresh (desktop & mobile)
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      window.history.replaceState(
+        null,
+        '',
+        window.location.pathname + window.location.search
+      );
+    }
+    window.scrollTo(0, 0);
+
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
@@ -35,6 +48,8 @@ export default function App() {
       ignoreMobileResize: true,
     });
 
+    smoother.scrollTop(0);
+
     // Keep ScrollTrigger / ScrollSmoother height synchronized when content height changes
     const contentEl = document.getElementById('smooth-content');
     let resizeTimeout: number | undefined;
@@ -51,14 +66,6 @@ export default function App() {
       resizeObserver.observe(contentEl);
     }
 
-    // Handle initial hash navigation on page load
-    if (window.location.hash) {
-      const hash = window.location.hash;
-      window.setTimeout(() => {
-        scrollToTarget(hash);
-      }, 80);
-    }
-
     return () => {
       window.clearTimeout(resizeTimeout);
       resizeObserver?.disconnect();
@@ -66,7 +73,7 @@ export default function App() {
     };
   }, []);
 
-  // Route same-page anchor links smoothly through ScrollSmoother
+  // Route same-page anchor links smoothly through ScrollSmoother without locking a hash in the URL
   useEffect(() => {
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
@@ -77,7 +84,6 @@ export default function App() {
       if (href === '#' || href === '#home' || document.querySelector(href)) {
         e.preventDefault();
         scrollToTarget(href);
-        window.history.replaceState(null, '', href === '#' ? '#home' : href);
       }
     };
 

@@ -14,6 +14,7 @@ export interface ProjectItem {
   stack: string[];
   highlights: string[];
   image: string;
+  previewImage?: string;
   githubUrl?: string;
   liveUrl?: string;
 }
@@ -42,6 +43,12 @@ export interface ExperienceItem {
   roles: ExperienceRole[];
 }
 
+export interface EducationLink {
+  label: string;
+  href: string;
+  kind: 'linkedin' | 'facebook';
+}
+
 export interface EducationItem {
   institution: string;
   credential: string;
@@ -51,6 +58,7 @@ export interface EducationItem {
   highlight?: string;
   logo?: string;
   current?: boolean;
+  links?: EducationLink[];
 }
 
 export interface AwardItem {
@@ -80,7 +88,7 @@ export const profile = {
     'From chairing the IEEE Student Branch at Sabaragamuwa University of Sri Lanka and directing membership strategy at Rotaract SUSL, to shipping full-stack applications and authoring complete Product Requirements Documents, I bring Agile discipline, stakeholder alignment, and hands-on engineering fluency to fast-moving initiatives.',
   email: 'kanchanaz2002@gmail.com',
   phone: '+94 77 652 8717',
-  location: 'Colombo, Sri Lanka · Sabaragamuwa University of Sri Lanka',
+  location: 'Colombo, Sri Lanka',
   shortLocation: 'Colombo, Sri Lanka',
   availability:
     'Seeking a Project Management or Business Analysis internship — open to structured delivery roles, product collaborations, and technology leadership opportunities.',
@@ -171,6 +179,7 @@ export const projects: ProjectItem[] = [
       'Deterministic Zod schema validation, Firebase security specification, and Vercel deployment',
     ],
     image: '/images/work-ieee-bg.jpg',
+    previewImage: '/images/projects/internship-tracker-live.jpg',
     githubUrl: 'https://github.com/mrkhp2002/Internship-Application-Tracker',
     liveUrl: 'https://internship-application-tracker-steel.vercel.app',
   },
@@ -470,6 +479,13 @@ export const educationHistory: EducationItem[] = [
     highlight: 'Current GPA: 3.5',
     logo: '/images/susl-logo.jpg',
     current: true,
+    links: [
+      {
+        label: 'LinkedIn',
+        href: 'https://www.linkedin.com/school/sabaragamuwa-university/posts/',
+        kind: 'linkedin',
+      },
+    ],
   },
   {
     institution: 'Kegalu Vidyalaya',
@@ -480,6 +496,13 @@ export const educationHistory: EducationItem[] = [
       'Specialized in Combined Mathematics, Physics, and Chemistry—building the analytical discipline and quantitative problem-solving foundation supporting my computing and business analytics work.',
     highlight: 'Results: B, B, C',
     logo: '/images/kv-school.jpg',
+    links: [
+      {
+        label: 'LinkedIn',
+        href: 'https://www.linkedin.com/school/kvofficial/posts/',
+        kind: 'linkedin',
+      },
+    ],
   },
   {
     institution: 'Royal College Ruwanwella',
@@ -490,6 +513,13 @@ export const educationHistory: EducationItem[] = [
       'Completed Ordinary Level education while actively contributing to school leadership and co-curricular life as a Member of the Prefects Board and Member of the Western Band.',
     highlight: 'Prefects Board · Western Band',
     logo: '/images/rcc-school.jpg',
+    links: [
+      {
+        label: 'Facebook',
+        href: 'https://www.facebook.com/ruwanwellaroyalcollege',
+        kind: 'facebook',
+      },
+    ],
   },
   {
     institution: 'N.M. Perera Central College',
@@ -499,6 +529,13 @@ export const educationHistory: EducationItem[] = [
     description:
       'Completed early primary education, establishing strong academic fundamentals and curiosity in science, technology, and school activities.',
     logo: '/images/nm-school.jpg',
+    links: [
+      {
+        label: 'Facebook',
+        href: 'https://www.facebook.com/nm.pereracentralcollege',
+        kind: 'facebook',
+      },
+    ],
   },
 ];
 

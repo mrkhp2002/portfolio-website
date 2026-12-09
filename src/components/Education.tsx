@@ -4,6 +4,8 @@ import { awards, educationHistory } from '../data/portfolio';
 import { gsap } from '../lib/smoothScroll';
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
+import { LiquidGlassButton } from '@/components/lightswind/liquid-glass-button';
+import { FacebookBrandIcon, LinkedInBrandIcon } from './BrandIcons';
 
 export function Education() {
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -125,6 +127,36 @@ export function Education() {
                     <p className="text-sm text-ink-secondary leading-relaxed">
                       {item.description}
                     </p>
+
+                    {item.links && item.links.length > 0 && (
+                      <div className="mt-4 pt-3.5 border-t border-hairline/70 flex flex-wrap items-center gap-2">
+                        {item.links.map((link) => {
+                          const Icon =
+                            link.kind === 'linkedin'
+                              ? LinkedInBrandIcon
+                              : FacebookBrandIcon;
+                          const hoverRing =
+                            link.kind === 'linkedin'
+                              ? 'hover:ring-[#0A66C2]/45'
+                              : 'hover:ring-[#1877F2]/45';
+                          return (
+                            <LiquidGlassButton
+                              key={link.href}
+                              variant="icon"
+                              size="icon"
+                              href={link.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${item.institution} on ${link.label}`}
+                              title={`${item.institution} on ${link.label}`}
+                              className={hoverRing}
+                            >
+                              <Icon className="w-[17px] h-[17px]" />
+                            </LiquidGlassButton>
+                          );
+                        })}
+                      </div>
+                    )}
                   </article>
                 </div>
               </Reveal>

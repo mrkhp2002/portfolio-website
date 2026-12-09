@@ -92,8 +92,12 @@ export function Projects() {
                   >
                     {/* Airy Frosted Glass Product UI Cover */}
                     <div className="relative w-full aspect-[16/9] overflow-hidden border-b border-hairline/80">
-                      <div className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.03]">
-                        <ProjectVisual projectId={project.id} />
+                      <div className="w-full h-full">
+                        <ProjectVisual
+                          projectId={project.id}
+                          previewImage={project.previewImage}
+                          title={project.title}
+                        />
                       </div>
                       <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 z-20">
                         <span className="font-mono text-[10px] liquid-glass-pill text-ink px-2.5 py-1 rounded-lg font-medium">

@@ -1,21 +1,14 @@
-import {
-  ArrowUp,
-  Facebook,
-  Github,
-  Instagram,
-  Linkedin,
-  Mail,
-  Youtube,
-} from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { profile } from '../data/portfolio';
 import { LiquidGlassButton } from '@/components/lightswind/liquid-glass-button';
+import { EmailBrandIcon, socialBrandIcons } from './BrandIcons';
 
-const socialIcons = {
-  linkedin: Linkedin,
-  github: Github,
-  instagram: Instagram,
-  facebook: Facebook,
-  youtube: Youtube,
+const hoverRingByKind = {
+  linkedin: 'hover:ring-[#0A66C2]/45',
+  github: 'hover:ring-zinc-900/45',
+  instagram: 'hover:ring-[#D6249F]/45',
+  facebook: 'hover:ring-[#1877F2]/45',
+  youtube: 'hover:ring-[#FF0000]/45',
 } as const;
 
 export function Footer() {
@@ -40,7 +33,7 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center justify-center gap-2">
           {profile.socials.map((social) => {
-            const Icon = socialIcons[social.kind];
+            const Icon = socialBrandIcons[social.kind];
             return (
               <LiquidGlassButton
                 key={social.label}
@@ -51,8 +44,9 @@ export function Footer() {
                 rel="noopener noreferrer"
                 aria-label={social.label}
                 title={`${social.label} (${social.handle})`}
+                className={hoverRingByKind[social.kind]}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-[17px] h-[17px]" />
               </LiquidGlassButton>
             );
           })}
@@ -62,8 +56,9 @@ export function Footer() {
             href={`mailto:${profile.email}`}
             aria-label="Email"
             title={profile.email}
+            className="hover:ring-[#EA4335]/45"
           >
-            <Mail className="w-4 h-4" />
+            <EmailBrandIcon className="w-[18px] h-[18px]" />
           </LiquidGlassButton>
           <LiquidGlassButton
             variant="glass"
