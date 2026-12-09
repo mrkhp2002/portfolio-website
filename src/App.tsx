@@ -6,6 +6,7 @@ import {
   scrollToTarget,
 } from './lib/smoothScroll';
 import { ScrollProgress } from './components/ScrollProgress';
+import { TopScrollDragEdge } from './components/TopScrollDragEdge';
 import { Preloader } from './components/Preloader';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -103,6 +104,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       {/* Fixed elements live OUTSIDE #smooth-wrapper per GSAP ScrollSmoother architecture */}
       <ScrollProgress />
+      <TopScrollDragEdge />
       <Navbar ready={revealed} />
 
       <div id="smooth-wrapper" className="bg-paper text-ink">

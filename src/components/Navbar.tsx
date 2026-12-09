@@ -83,7 +83,7 @@ export function Navbar({ ready = true }: { ready?: boolean }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setMobileOpen(false)}
-            className="lg:hidden fixed inset-0 z-30 bg-zinc-950/[0.04]"
+            className="lg:hidden fixed inset-0 z-[35] bg-zinc-950/[0.04]"
           />
         )}
       </AnimatePresence>
@@ -98,12 +98,18 @@ export function Navbar({ ready = true }: { ready?: boolean }) {
           onMouseLeave={handleMouseLeave}
           className="relative pointer-events-auto max-w-6xl mx-auto rounded-[22px]"
         >
-          {/* Dedicated sibling Liquid Glass backdrop layer (avoids nested backdrop-filter dropouts on mobile Chrome) */}
+          {/* Dedicated unclipped Liquid Glass backdrop layer (no overflow-hidden so Android Chrome preserves backdrop-filter) */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 rounded-[inherit] overflow-hidden liquid-glass-navbar-surface ${
+            className={`pointer-events-none absolute inset-0 rounded-[inherit] liquid-glass-navbar-surface ${
               scrolled || mobileOpen ? 'liquid-glass-navbar-elevated' : ''
             }`}
+          />
+
+          {/* Separate clipped optical specular rim & sheen layer */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[inherit] overflow-hidden"
           >
             {/* Subtle diagonal crystal refraction sheen */}
             <span
