@@ -3,7 +3,6 @@ import { profile } from '../data/portfolio';
 export interface ContactPayload {
   name: string;
   email: string;
-  topic: string;
   message: string;
   honeypot?: string;
 }
@@ -32,9 +31,8 @@ export async function sendContactMessage(
 
   const name = payload.name.trim();
   const email = payload.email.trim();
-  const topic = payload.topic.trim();
   const message = payload.message.trim();
-  const subject = `[Portfolio] ${topic} — ${name}`;
+  const subject = `[Portfolio] New message from ${name}`;
 
   const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim();
 
@@ -53,7 +51,6 @@ export async function sendContactMessage(
           replyto: email,
           name,
           email,
-          topic,
           message,
         }),
       });
@@ -96,7 +93,6 @@ export async function sendContactMessage(
       body: JSON.stringify({
         name,
         email,
-        topic,
         message,
         _subject: subject,
         _replyto: email,

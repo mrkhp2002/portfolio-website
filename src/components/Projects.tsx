@@ -33,41 +33,45 @@ export function Projects() {
       className="py-20 md:py-28 bg-stone-warm/60 border-y border-hairline"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <Reveal>
-          <SectionHeader
-            index="03"
-            eyebrow="Selected Projects"
-            title="Products, analytics &"
-            italicWord="technical delivery."
-            subtitle="Software engineering builds, AI-assisted platforms, and IT service management analytics—open any card for the full case study."
-          />
-        </Reveal>
+        <div data-lag="0.06">
+          <Reveal>
+            <SectionHeader
+              index="03"
+              eyebrow="Selected Projects"
+              title="Products, analytics &"
+              italicWord="technical delivery."
+              subtitle="Software engineering builds, AI-assisted platforms, and IT service management analytics—open any card for the full case study."
+            />
+          </Reveal>
+        </div>
 
         {/* Liquid-gel filter bar + GitHub shortcut */}
-        <Reveal className="flex flex-wrap items-center justify-between gap-4 mb-9">
-          <LiquidSegmentedControl
-            options={['All', 'Completed', 'In Progress'] as const}
-            value={filter}
-            onChange={setFilter}
-            ariaLabel="Filter projects by status"
-          />
+        <div data-lag="0.10">
+          <Reveal className="flex flex-wrap items-center justify-between gap-4 mb-9">
+            <LiquidSegmentedControl
+              options={['All', 'Completed', 'In Progress'] as const}
+              value={filter}
+              onChange={setFilter}
+              ariaLabel="Filter projects by status"
+            />
 
-          <LiquidGlassButton
-            variant="glass"
-            size="sm"
-            href={profile.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            icon={<Github className="w-3.5 h-3.5" />}
-            className="font-mono"
-          >
-            <span>github.com/{profile.githubHandle}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </LiquidGlassButton>
-        </Reveal>
+            <LiquidGlassButton
+              variant="glass"
+              size="sm"
+              href={profile.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              icon={<Github className="w-3.5 h-3.5" />}
+              className="font-mono"
+            >
+              <span>github.com/{profile.githubHandle}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </LiquidGlassButton>
+          </Reveal>
+        </div>
 
         {/* Smoothly animated project cards grid */}
-        <div className="grid md:grid-cols-2 gap-6">
+        <div data-lag="0.14" className="grid md:grid-cols-2 gap-6">
           <AnimatePresence mode="popLayout">
             {filtered.map((project, idx) => (
               <motion.div

@@ -83,7 +83,7 @@ export function Navbar({ ready = true }: { ready?: boolean }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setMobileOpen(false)}
-            className="lg:hidden fixed inset-0 z-[35] bg-zinc-950/[0.04]"
+            className="lg:hidden fixed inset-0 z-[35] liquid-glass-mobile-scrim"
           />
         )}
       </AnimatePresence>
@@ -102,7 +102,11 @@ export function Navbar({ ready = true }: { ready?: boolean }) {
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-0 rounded-[inherit] liquid-glass-navbar-surface ${
-              scrolled || mobileOpen ? 'liquid-glass-navbar-elevated' : ''
+              mobileOpen
+                ? 'liquid-glass-navbar-mobile-open'
+                : scrolled
+                  ? 'liquid-glass-navbar-elevated'
+                  : ''
             }`}
           />
 

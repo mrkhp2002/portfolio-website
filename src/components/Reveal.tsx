@@ -11,16 +11,16 @@ interface RevealProps {
 export function Reveal({
   children,
   delay = 0,
-  y = 26,
+  y = 32,
   className = '',
 }: RevealProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y, scale: 0.985, filter: 'blur(4px)' }}
       whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{
-        duration: 0.65,
+        duration: 0.82,
         delay,
         ease: [0.16, 1, 0.3, 1],
       }}

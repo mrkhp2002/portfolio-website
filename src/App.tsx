@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import {
+  SCROLL_SPEED,
   ScrollSmoother,
   ScrollTrigger,
   scrollToTarget,
@@ -51,9 +52,11 @@ export default function App() {
     const smoother = ScrollSmoother.create({
       wrapper: '#smooth-wrapper',
       content: '#smooth-content',
-      smooth: 1.15,
+      smooth: 1.9,
+      speed: SCROLL_SPEED,
       effects: true,
-      smoothTouch: 0.1,
+      effectsPadding: 140,
+      smoothTouch: 0.42,
       ignoreMobileResize: true,
     });
 

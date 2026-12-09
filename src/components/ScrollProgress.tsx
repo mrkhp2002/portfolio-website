@@ -19,7 +19,7 @@ export function ScrollProgress() {
             trigger: '#smooth-content',
             start: 'top top',
             end: 'bottom bottom',
-            scrub: 0.2,
+            scrub: 0.35,
           },
         }
       );

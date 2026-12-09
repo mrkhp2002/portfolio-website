@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { experiences, type ExperienceSlide } from '../data/portfolio';
 import { Reveal } from './Reveal';
@@ -59,161 +58,283 @@ const brandThemes: Record<string, BrandAccent> = {
 
 const defaultAccent: BrandAccent = brandThemes['ieee-susl'];
 
+const SLIDE_DURATION_MS = 440;
+
 interface ExperienceSlideshowProps {
   slides: ExperienceSlide[];
-  category: string;
   intervalMs: number;
-  activeDotColor: string;
 }
 
-const slideVariants = {
-  enter: (direction: number) => ({
-    x: direction > 0 ? '14%' : '-14%',
-    opacity: 0,
-    scale: 1.03,
-  }),
-  center: {
-    x: '0%',
-    opacity: 1,
-    scale: 1,
-  },
-  exit: (direction: number) => ({
-    x: direction > 0 ? '-14%' : '14%',
-    opacity: 0,
-    scale: 0.99,
-  }),
-};
+interface DragState {
+  pointerId: number;
+  startX: number;
+  startY: number;
+  lastX: number;
+  lastTime: number;
+  velocityX: number;
+  locked: 'none' | 'horizontal' | 'vertical';
+}
 
-function ExperienceSlideshow({
-  slides,
-  category,
-  intervalMs,
-  activeDotColor,
-}: ExperienceSlideshowProps) {
-  const [[index, direction], setSlide] = useState<[number, number]>([0, 1]);
-  const [paused, setPaused] = useState(false);
+function ExperienceSlideshow({ slides, intervalMs }: ExperienceSlideshowProps) {
+  const total = slides.length;
+  const [index, setIndex] = useState(0);
+  const [dragPx, setDragPx] = useState(0);
+  const [targetStep, setTargetStep] = useState<-1 | 0 | 1>(0);
+  const [animating, setAnimating] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [autoResetKey, setAutoResetKey] = useState(0);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<DragState | null>(null);
+  const commitTimerRef = useRef<number | null>(null);
+  const pendingStepRef = useRef<-1 | 0 | 1>(0);
+
+  const flushPendingCommit = useCallback(() => {
+    if (commitTimerRef.current !== null) {
+      window.clearTimeout(commitTimerRef.current);
+      commitTimerRef.current = null;
+    }
+    const pending = pendingStepRef.current;
+    if (pending !== 0) {
+      pendingStepRef.current = 0;
+      setAnimating(false);
+      setTargetStep(0);
+      setIndex((prev) => (prev + pending + total) % total);
+    }
+  }, [total]);
+
+  const commitSlide = useCallback(
+    (delta: -1 | 1) => {
+      if (total <= 1) return;
+      flushPendingCommit();
+      pendingStepRef.current = delta;
+      setDragPx(0);
+      setAnimating(true);
+      setTargetStep(delta);
+
+      commitTimerRef.current = window.setTimeout(() => {
+        commitTimerRef.current = null;
+        pendingStepRef.current = 0;
+        setAnimating(false);
+        setTargetStep(0);
+        setIndex((prev) => (prev + delta + total) % total);
+      }, SLIDE_DURATION_MS);
+    },
+    [flushPendingCommit, total]
+  );
+
+  // Seamless infinite auto-slide (pauses on hover, drag, or reduced motion)
+  useEffect(() => {
+    if (total <= 1 || hovered || isDragging) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const timer = window.setInterval(() => {
+      commitSlide(1);
+    }, intervalMs);
+
+    return () => window.clearInterval(timer);
+  }, [total, hovered, isDragging, intervalMs, autoResetKey, commitSlide]);
 
   useEffect(() => {
-    if (slides.length <= 1 || paused) return;
-    const timer = window.setInterval(() => {
-      setSlide(([prev]) => [(prev + 1) % slides.length, 1]);
-    }, intervalMs);
-    return () => window.clearInterval(timer);
-  }, [slides.length, paused, intervalMs]);
+    return () => {
+      if (commitTimerRef.current !== null) {
+        window.clearTimeout(commitTimerRef.current);
+      }
+    };
+  }, []);
 
-  const goTo = (nextIndex: number, nextDirection: number) => {
-    setSlide([nextIndex, nextDirection]);
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (total <= 1) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+    flushPendingCommit();
+
+    const now = performance.now();
+    dragRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      lastX: e.clientX,
+      lastTime: now,
+      velocityX: 0,
+      locked: 'none',
+    };
   };
 
-  const step = (delta: number) => {
-    setSlide(([prev]) => [
-      (prev + delta + slides.length) % slides.length,
-      delta,
-    ]);
+  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== e.pointerId) return;
+
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+
+    if (drag.locked === 'none') {
+      if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) {
+        drag.locked = 'vertical';
+        return;
+      }
+      if (Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy)) {
+        drag.locked = 'horizontal';
+        setIsDragging(true);
+        setAnimating(false);
+        setTargetStep(0);
+        try {
+          containerRef.current?.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore capture errors on synthetic events
+        }
+      } else {
+        return;
+      }
+    }
+
+    if (drag.locked !== 'horizontal') return;
+
+    const now = performance.now();
+    const dt = Math.max(1, now - drag.lastTime);
+    drag.velocityX = (e.clientX - drag.lastX) / dt;
+    drag.lastX = e.clientX;
+    drag.lastTime = now;
+
+    const width = containerRef.current?.clientWidth || 360;
+    const clampedDx = Math.max(-width * 0.98, Math.min(width * 0.98, dx));
+    setDragPx(clampedDx);
   };
 
-  const active = slides[index] ?? slides[0];
+  const finishDrag = (e: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== e.pointerId) return;
+
+    const wasHorizontal = drag.locked === 'horizontal';
+    const dx = e.clientX - drag.startX;
+    const vx = drag.velocityX;
+    dragRef.current = null;
+    setIsDragging(false);
+
+    if (!wasHorizontal) return;
+
+    try {
+      if (containerRef.current?.hasPointerCapture(e.pointerId)) {
+        containerRef.current.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // Ignore release errors
+    }
+
+    const width = containerRef.current?.clientWidth || 360;
+    const threshold = Math.min(64, width * 0.16);
+
+    setAutoResetKey((k) => k + 1);
+
+    if (dx < -threshold || vx < -0.35) {
+      commitSlide(1);
+    } else if (dx > threshold || vx > 0.35) {
+      commitSlide(-1);
+    } else {
+      // Elastic snap back to current photo
+      setAnimating(true);
+      setTargetStep(0);
+      setDragPx(0);
+      commitTimerRef.current = window.setTimeout(() => {
+        commitTimerRef.current = null;
+        setAnimating(false);
+      }, 340);
+    }
+  };
+
+  const prevSlide = slides[(index - 1 + total) % total];
+  const currSlide = slides[index] ?? slides[0];
+  const nextSlide = slides[(index + 1) % total];
+  const displayCaption =
+    slides[(index + targetStep + total) % total]?.caption ?? currSlide.caption;
+
+  // Base resting offset is -100% (center slot of [prev, curr, next])
+  const trackTransform =
+    targetStep === 1
+      ? 'translate3d(-200%, 0, 0)'
+      : targetStep === -1
+        ? 'translate3d(0%, 0, 0)'
+        : `translate3d(calc(-100% + ${dragPx}px), 0, 0)`;
 
   return (
     <div
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      className="lg:col-span-5 relative overflow-hidden bg-stone-warm min-h-[280px] sm:min-h-[320px] lg:min-h-full select-none"
+      ref={containerRef}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Organization photo gallery — drag or swipe left and right"
+      tabIndex={0}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={finishDrag}
+      onPointerCancel={finishDrag}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setAutoResetKey((k) => k + 1);
+          commitSlide(1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setAutoResetKey((k) => k + 1);
+          commitSlide(-1);
+        }
+      }}
+      className={`lg:col-span-5 relative overflow-hidden bg-stone-warm min-h-[280px] sm:min-h-[320px] lg:min-h-full select-none touch-pan-y focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-navy/40 ${
+        total > 1 ? 'cursor-grab active:cursor-grabbing' : ''
+      }`}
     >
-      <AnimatePresence initial={false} custom={direction} mode="popLayout">
-        <motion.img
-          key={active.src}
-          src={active.src}
-          alt={active.alt}
-          custom={direction}
-          variants={slideVariants}
-          initial="enter"
-          animate="center"
-          exit="exit"
-          transition={{
-            x: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
-            opacity: { duration: 0.45, ease: 'easeOut' },
-            scale: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
-          }}
-          className={`absolute inset-0 w-full h-full object-cover ${
-            active.positionClass ?? 'object-center'
-          }`}
-        />
-      </AnimatePresence>
-
-      {/* Subtle ambient depth vignette for crisp glass control legibility */}
+      {/* Seamless 3-slot infinite horizontal slide track */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-slate-900/10"
+        style={{
+          transform: trackTransform,
+          transition: animating
+            ? `transform ${SLIDE_DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`
+            : 'none',
+        }}
+        className="absolute inset-0 flex h-full w-full will-change-transform"
+      >
+        {[
+          { slot: 'prev', slide: prevSlide },
+          { slot: 'curr', slide: currSlide },
+          { slot: 'next', slide: nextSlide },
+        ].map(({ slot, slide }) => (
+          <div key={slot} className="relative h-full w-full shrink-0">
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              draggable={false}
+              className={`h-full w-full object-cover pointer-events-none ${
+                slide.positionClass ?? 'object-center'
+              }`}
+            />
+          </div>
+        ))}
+      </div>
+
+      {/* Subtle bottom vignette for clean photo title contrast */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/38 via-slate-950/10 to-transparent"
         aria-hidden="true"
       />
 
-      {/* Top category glass pill */}
-      <span className="absolute top-3.5 left-3.5 z-10 font-mono text-[10px] uppercase tracking-[0.13em] liquid-glass-pill text-ink px-3 py-1 rounded-lg font-semibold max-w-[calc(100%-5rem)] truncate">
-        {category}
-      </span>
-
-      {/* Top-right slide counter */}
-      {slides.length > 1 && (
-        <span className="absolute top-3.5 right-3.5 z-10 font-mono text-[10px] liquid-glass-pill text-ink px-2.5 py-1 rounded-lg font-semibold tabular-nums">
-          0{index + 1} / 0{slides.length}
-        </span>
-      )}
-
-      {/* Prev / Next Liquid Glass arrows */}
-      {slides.length > 1 && (
-        <>
-          <LiquidGlassButton
-            variant="icon"
-            size="icon"
-            onClick={() => step(-1)}
-            aria-label="Previous photo"
-            className="!absolute left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </LiquidGlassButton>
-          <LiquidGlassButton
-            variant="icon"
-            size="icon"
-            onClick={() => step(1)}
-            aria-label="Next photo"
-            className="!absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </LiquidGlassButton>
-        </>
-      )}
-
-      {/* Bottom floating liquid-glass caption & brand-accent dot indicators */}
-      <div className="absolute bottom-3 inset-x-3 z-10 flex items-center justify-between gap-3 rounded-xl bg-white/85 backdrop-blur-md border border-white/90 px-3.5 py-2 shadow-xs">
-        <p className="font-mono text-[10px] text-ink font-medium truncate">
-          {active.caption}
-        </p>
-
-        {slides.length > 1 && (
-          <div
-            className="flex items-center gap-1.5 shrink-0"
-            role="tablist"
-            aria-label="Slide indicators"
-          >
-            {slides.map((slide, sIdx) => {
-              const isCurrent = sIdx === index;
-              return (
-                <button
-                  key={slide.src}
-                  type="button"
-                  role="tab"
-                  aria-selected={isCurrent}
-                  aria-label={`View photo ${sIdx + 1}: ${slide.caption}`}
-                  onClick={() => goTo(sIdx, sIdx > index ? 1 : -1)}
-                  style={isCurrent ? { backgroundColor: activeDotColor } : undefined}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    isCurrent ? 'w-5' : 'w-1.5 bg-ink/25 hover:bg-ink/50'
-                  }`}
-                />
-              );
-            })}
-          </div>
-        )}
+      {/* Minimal floating Liquid Glass photo title only */}
+      <div className="pointer-events-none absolute bottom-3 inset-x-3 z-10 flex items-center">
+        <div className="max-w-full rounded-xl bg-white/84 backdrop-blur-md border border-white/90 px-3.5 py-2 shadow-xs">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.p
+              key={displayCaption}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+              className="font-mono text-[10px] text-ink font-medium truncate"
+            >
+              {displayCaption}
+            </motion.p>
+          </AnimatePresence>
+        </div>
       </div>
     </div>
   );
@@ -223,21 +344,23 @@ export function Experience() {
   return (
     <section id="experience" className="py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <Reveal>
-          <SectionHeader
-            index="02"
-            eyebrow="Leadership & Experience"
-            title="Executive governance &"
-            italicWord="team delivery."
-            subtitle="Leading cross-functional student branches, membership strategy boards, and national volunteer media operations."
-          />
-        </Reveal>
+        <div data-lag="0.06">
+          <Reveal>
+            <SectionHeader
+              index="02"
+              eyebrow="Leadership & Experience"
+              title="Executive governance &"
+              italicWord="team delivery."
+              subtitle="Leading cross-functional student branches, membership strategy boards, and national volunteer media operations."
+            />
+          </Reveal>
+        </div>
 
         <div className="space-y-7">
           {experiences.map((exp, idx) => {
             const accent = brandThemes[exp.id] ?? defaultAccent;
             return (
-              <div key={exp.id} data-lag="0.06">
+              <div key={exp.id} data-lag={(0.12 + idx * 0.04).toFixed(2)}>
                 <Reveal delay={idx * 0.05}>
                   <article
                     className={`group relative tech-card rounded-2xl overflow-hidden transition-all duration-300 ${accent.hoverRing}`}
@@ -250,12 +373,10 @@ export function Experience() {
                     />
 
                     <div className="grid lg:grid-cols-12">
-                      {/* Smooth sliding leadership gallery */}
+                      {/* Smooth infinite touch/drag leadership gallery */}
                       <ExperienceSlideshow
                         slides={exp.images}
-                        category={exp.category}
                         intervalMs={4500 + idx * 700}
-                        activeDotColor={accent.dotColor}
                       />
 
                       {/* Content column with whisper-soft brand corner tint */}

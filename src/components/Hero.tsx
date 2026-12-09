@@ -1,17 +1,34 @@
+import { useEffect, useRef } from 'react';
 import { ArrowRight, Download, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { createTimeline, stagger } from 'animejs';
 import { profile } from '../data/portfolio';
 import { LiquidGlassButton } from '@/components/lightswind/liquid-glass-button';
 import { GitHubBrandIcon, LinkedInBrandIcon } from './BrandIcons';
 
 const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
+const FIRST_NAME = 'Kanchana';
+const LAST_NAME = 'Piyasekara';
+
+// Per-letter graphite -> titanium-silver ramp matching .tech-gradient-text
+// (background-clip: text does not paint through inline-block animated letter spans)
+function lastNameLetterColor(index: number, total: number): string {
+  const t = total <= 1 ? 0 : index / (total - 1);
+  const from = [0x18, 0x18, 0x1b];
+  const to = [0x52, 0x52, 0x5b];
+  const [r, g, b] = from.map((start, i) =>
+    Math.round(start + (to[i] - start) * t)
+  );
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
 const heroStagger = {
   hidden: {},
   show: {
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.04,
+      staggerChildren: 0.09,
+      delayChildren: 0.12,
     },
   },
 };
@@ -22,11 +39,112 @@ const heroItem = {
     opacity: 1,
     y: 0,
     filter: 'blur(0px)',
-    transition: { duration: 0.6, ease: easeOutExpo },
+    transition: { duration: 0.64, ease: easeOutExpo },
   },
 };
 
 export function Hero({ ready = true }: { ready?: boolean }) {
+  const nameRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    const heading = nameRef.current;
+    if (!heading || !ready) return;
+
+    const firstLetters = heading.querySelectorAll<HTMLElement>(
+      '[data-hero-line="first"]'
+    );
+    const lastLetters = heading.querySelectorAll<HTMLElement>(
+      '[data-hero-line="last"]'
+    );
+    const dot = heading.querySelector<HTMLElement>('[data-hero-dot]');
+    const allChars = heading.querySelectorAll<HTMLElement>('[data-hero-char]');
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (prefersReducedMotion) {
+      allChars.forEach((el) => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+        el.style.filter = 'none';
+      });
+      return;
+    }
+
+    const tl = createTimeline({
+      defaults: { ease: 'outExpo' },
+      onComplete: () => {
+        allChars.forEach((el) => {
+          el.style.opacity = '1';
+          el.style.transform = '';
+          el.style.filter = '';
+        });
+      },
+    });
+
+    // Beat 1: Masked 3D letter-by-letter rise for "Kanchana"
+    tl.add(
+      firstLetters,
+      {
+        translateY: ['118%', '0%'],
+        rotateX: [-34, 0],
+        opacity: [0, 1],
+        filter: ['blur(6px)', 'blur(0px)'],
+        duration: 860,
+        delay: stagger(38),
+      },
+      220
+    );
+
+    // Beat 2: Overlapping masked 3D rise for "Piyasekara"
+    tl.add(
+      lastLetters,
+      {
+        translateY: ['118%', '0%'],
+        rotateX: [-34, 0],
+        opacity: [0, 1],
+        filter: ['blur(6px)', 'blur(0px)'],
+        duration: 920,
+        delay: stagger(36),
+      },
+      380
+    );
+
+    // Beat 3: Signature elastic pop on the period "."
+    if (dot) {
+      tl.add(
+        dot,
+        {
+          scale: [0, 1],
+          translateY: ['30%', '0%'],
+          opacity: [0, 1],
+          duration: 620,
+          ease: 'outBack(2.4)',
+        },
+        840
+      );
+    }
+
+    // Beat 4: Subtle one-time metallic ripple wave across the landed letters
+    tl.add(
+      allChars,
+      {
+        translateY: [0, -3, 0],
+        duration: 460,
+        delay: stagger(22),
+        ease: 'inOutSine',
+      },
+      1180
+    );
+
+    return () => {
+      tl.revert();
+    };
+  }, [ready]);
+
+  const lastTotal = LAST_NAME.length + 1;
+
   return (
     <section
       id="home"
@@ -105,15 +223,64 @@ export function Hero({ ready = true }: { ready?: boolean }) {
               <span>Open to PM &amp; BA Internships</span>
             </motion.div>
 
-            {/* Sculptural, unmistakable name */}
-            <motion.h1
-              variants={heroItem}
-              className="font-display text-[2.65rem] sm:text-6xl lg:text-[4.65rem] font-bold text-ink leading-[0.98] tracking-[-0.04em] mb-4 lg:mb-6"
+            {/* Sculptural, kinetic Anime.js animated name */}
+            <h1
+              ref={nameRef}
+              aria-label={`${FIRST_NAME} ${LAST_NAME}.`}
+              className="font-display text-[2.65rem] sm:text-6xl lg:text-[4.65rem] font-bold text-ink leading-[0.98] tracking-[-0.04em] mb-4 lg:mb-6 [perspective:700px]"
             >
-              Kanchana
-              <br />
-              <span className="tech-gradient-text">Piyasekara.</span>
-            </motion.h1>
+              <span
+                aria-hidden="true"
+                className="block overflow-hidden pb-[0.14em] -mb-[0.14em]"
+              >
+                {FIRST_NAME.split('').map((char, idx) => (
+                  <span
+                    key={`first-${idx}`}
+                    data-hero-char
+                    data-hero-line="first"
+                    style={{
+                      opacity: 0,
+                      transform: 'translateY(118%) rotateX(-34deg)',
+                    }}
+                    className="inline-block origin-bottom will-change-transform"
+                  >
+                    {char}
+                  </span>
+                ))}
+              </span>
+              <span
+                aria-hidden="true"
+                className="block overflow-hidden pb-[0.16em] -mb-[0.16em]"
+              >
+                {LAST_NAME.split('').map((char, idx) => (
+                  <span
+                    key={`last-${idx}`}
+                    data-hero-char
+                    data-hero-line="last"
+                    style={{
+                      opacity: 0,
+                      transform: 'translateY(118%) rotateX(-34deg)',
+                      color: lastNameLetterColor(idx, lastTotal),
+                    }}
+                    className="inline-block origin-bottom will-change-transform"
+                  >
+                    {char}
+                  </span>
+                ))}
+                <span
+                  data-hero-char
+                  data-hero-dot
+                  style={{
+                    opacity: 0,
+                    transform: 'scale(0) translateY(30%)',
+                    color: lastNameLetterColor(lastTotal - 1, lastTotal),
+                  }}
+                  className="inline-block origin-bottom will-change-transform"
+                >
+                  .
+                </span>
+              </span>
+            </h1>
 
             {/* Clean two-line identity — zero filler paragraph */}
             <motion.div

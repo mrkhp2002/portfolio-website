@@ -157,6 +157,33 @@
     0 4px 14px -4px rgba(24, 24, 27, 0.08);
 }
 
+/* Deeply frosted Liquid Glass surface when the mobile navigation dropdown is expanded */
+.liquid-glass-navbar-mobile-open {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    rgba(244, 244, 248, 0.48) 100%
+  );
+  -webkit-backdrop-filter: blur(38px) saturate(220%);
+  backdrop-filter: blur(38px) saturate(220%);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 1px 0 1px rgba(255, 255, 255, 0.68),
+    inset -1px 0 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1.5px 2px rgba(24, 24, 27, 0.08),
+    0 0 0 0.5px rgba(24, 24, 27, 0.12),
+    0 24px 56px -16px rgba(24, 24, 27, 0.22),
+    0 6px 18px -6px rgba(24, 24, 27, 0.1);
+}
+
+.liquid-glass-mobile-scrim {
+  background: rgba(24, 24, 27, 0.06);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
 /* ====== PROGRESSIVE TOP SCROLL-DRAG CANOPY ====== */
 .top-drag-blur-1,
 .top-drag-blur-2,

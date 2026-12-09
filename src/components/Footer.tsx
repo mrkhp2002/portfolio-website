@@ -16,7 +16,10 @@ export function Footer() {
 
   return (
     <footer className="bg-white/75 backdrop-blur-md border-t border-hairline py-10">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div
+        data-lag="0.08"
+        className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6"
+      >
         <div className="flex items-center gap-3 text-center md:text-left">
           <span className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-full liquid-glass-btn-primary font-mono text-xs font-semibold">
             KP
