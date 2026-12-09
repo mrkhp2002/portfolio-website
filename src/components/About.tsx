@@ -10,9 +10,9 @@ export function About() {
           <SectionHeader
             index="01"
             eyebrow="About"
-            title="Technical rigor paired with"
-            italicWord="editorial clarity."
-            subtitle="Balancing software development, photography direction, and student leadership across Sri Lanka."
+            title="Technical fluency paired with"
+            italicWord="structured execution."
+            subtitle="Translating complex business requirements into accountable plans across engineering teams and student organizations."
           />
         </Reveal>
 

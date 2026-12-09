@@ -2,17 +2,20 @@ export interface ProjectItem {
   id: string;
   index: string;
   title: string;
-  year: string;
-  status: 'Completed' | 'Upcoming';
+  period: string;
+  status: 'Completed' | 'In Progress';
   client: string;
   role: string;
   category: string;
   summary: string;
   description: string;
-  uiUxApproach: string;
+  approachTitle: string;
+  approachBody: string;
   stack: string[];
   highlights: string[];
   image: string;
+  githubUrl?: string;
+  liveUrl?: string;
 }
 
 export interface ExperienceRole {
@@ -44,10 +47,15 @@ export interface EducationItem {
   current?: boolean;
 }
 
-export interface TechnicalSkill {
+export interface AwardItem {
+  title: string;
+  issuer: string;
+  period: string;
+}
+
+export interface SkillItem {
   name: string;
-  category: 'Frontend' | 'Backend' | 'Design';
-  level: 'Expert' | 'Advanced' | 'Intermediate' | 'Foundational';
+  category: 'Project Management' | 'Business Analysis' | 'Technical' | 'Tools';
   description: string;
 }
 
@@ -63,139 +71,240 @@ export interface VisualFrame {
 export const profile = {
   name: 'Kanchana Piyasekara',
   shortName: 'Kanchana P.',
-  roleLine: 'Computing & Information Systems Undergraduate · Visual Storyteller',
-  tagline: 'Bridging computing systems and visual storytelling.',
+  headline: 'Project Management & Business Analysis · Computing & IS Undergraduate',
+  eyebrow: 'BSc. (Hons) Computing & Information Systems · SUSL',
+  heroTitleStart: 'Driving structured delivery across',
+  heroTitleItalic: 'technology & teams.',
   heroIntro:
-    'BSc (Hons) Computing & Information Systems undergraduate at Sabaragamuwa University of Sri Lanka, founder of KHP Photography, and media lead across national student and community organizations.',
+    'Results-driven Computing & Information Systems undergraduate combining technical fluency with executive leadership across IEEE SUSL, Rotaract, and national volunteer organizations. Seeking a Project Management or Business Analysis internship.',
   aboutLead:
-    'I work at the intersection of software, visual media, and team leadership—building clean digital experiences while directing photography and content strategy for academic, corporate, and national community initiatives.',
+    'I bridge technical architecture and business clarity—guiding cross-functional teams, managing project lifecycles, and turning complex requirements into structured, accountable deliverables.',
   aboutBody:
-    'Through leadership roles at KHP Photography, Sasnaka Sansada Foundation, the IEEE Student Branch of SUSL, and Sundara Belihuloya Media Crew, I pair technical fluency with clear visual communication. Whether architecting a web application or coordinating multi-photographer coverage for large-scale events, I focus on detail, purposeful design, and measurable impact.',
+    'From chairing the IEEE Student Branch at Sabaragamuwa University of Sri Lanka and directing membership strategy at Rotaract SUSL, to shipping full-stack applications and authoring complete Product Requirements Documents, I bring Agile discipline, stakeholder alignment, and hands-on engineering fluency to fast-moving initiatives.',
   email: 'kanchanaz2002@gmail.com',
-  phone: '+94 77 658 2717',
-  location: 'Sabaragamuwa University of Sri Lanka · Yatiyanthota',
-  availability: 'Open to software internships, creative collaborations & media inquiries',
+  phone: '+94 77 652 8717',
+  location: 'Colombo, Sri Lanka · Sabaragamuwa University of Sri Lanka',
+  shortLocation: 'Colombo, Sri Lanka',
+  availability:
+    'Seeking a Project Management or Business Analysis internship — open to structured delivery roles, product collaborations, and technology leadership opportunities.',
   cvPath: '/CV.pdf',
   cvDownloadName: 'Kanchana_Piyasekara_CV.pdf',
-  languages: ['English', 'Sinhala'],
+  websiteUrl: 'https://kanchana-piyasekara.vercel.app',
+  githubUrl: 'https://github.com/mrkhp2002',
+  githubHandle: 'mrkhp2002',
+  linkedinUrl: 'https://www.linkedin.com/in/kanchana15',
+  linkedinHandle: 'kanchana15',
+  languages: [
+    { name: 'Sinhala', proficiency: 'Native' },
+    { name: 'English', proficiency: 'Fluent' },
+  ],
   profilePhoto: '/images/profile-photo.jpg',
   aboutPhoto: '/images/about-photo.jpg',
   communityPhoto: '/images/about-bg.jpg',
   socials: [
     {
-      label: 'Sasnaka Sansada',
-      href: 'https://www.linkedin.com/company/sasnaka/posts/?feedView=all',
+      label: 'LinkedIn',
+      handle: 'in/kanchana15',
+      href: 'https://www.linkedin.com/in/kanchana15',
       kind: 'linkedin' as const,
     },
     {
-      label: 'Sundara Belihuloya Media',
-      href: 'https://www.facebook.com/share/177kLXS5wz/',
-      kind: 'facebook' as const,
+      label: 'GitHub',
+      handle: '@mrkhp2002',
+      href: 'https://github.com/mrkhp2002',
+      kind: 'github' as const,
     },
     {
-      label: 'Email',
-      href: 'mailto:kanchanaz2002@gmail.com',
-      kind: 'email' as const,
+      label: 'YouTube',
+      handle: '@kanchanapiyasekara',
+      href: 'https://youtube.com/@kanchanapiyasekara',
+      kind: 'youtube' as const,
+    },
+    {
+      label: 'Instagram',
+      handle: '@mr._khp',
+      href: 'https://www.instagram.com/mr._khp/',
+      kind: 'instagram' as const,
     },
   ],
 };
 
 export const impactMetrics = [
-  { value: '25+', label: 'Corporate & Community Events Covered' },
-  { value: '04', label: 'Active Leadership & Media Roles' },
-  { value: '03', label: 'Software & Web Initiatives' },
-  { value: '02', label: 'Languages · English & Sinhala' },
+  { value: '20+', label: 'Events & Programs Coordinated' },
+  { value: '04', label: 'Flagship Software & Analytics Projects' },
+  { value: '03', label: 'Executive & National Leadership Roles' },
+  { value: '03', label: 'Awards, Hackathons & Designathons' },
 ];
 
 export const projects: ProjectItem[] = [
   {
-    id: 'khp-studios',
+    id: 'internship-application-tracker',
     index: '01',
-    title: 'KHP Studios Website',
-    year: '2024',
+    title: 'Internship Application Tracker',
+    period: 'Dec 2026',
     status: 'Completed',
-    client: 'KHP Photography',
-    role: 'Founder & Full-Stack Developer',
-    category: 'Web Application & Brand',
+    client: 'Open-Source Product · GitHub',
+    role: 'Creator & Full-Stack Engineer',
+    category: 'Pipeline Automation & AI ATS',
     summary:
-      'A custom photography studio platform featuring a curated high-resolution gallery, service packages, and streamlined client booking workflow.',
+      'Operationalizes candidate pipeline tracking into an automated relational system—replacing loose spreadsheets with deterministic structures, Kanban workflows, and AI-driven ATS optimization.',
     description:
-      'Designed and built from the ground up for KHP Photography to showcase event and portrait portfolios and convert inquiries into bookings. The architecture combines a responsive React frontend with a Node.js backend to manage client submissions and scheduling.',
-    uiUxApproach:
-      'Minimalist, image-first editorial design that keeps full visual focus on photography. Engineered with lazy-loaded media galleries for fast mobile browsing and a low-friction multi-step inquiry flow.',
-    stack: ['React', 'Node.js', 'Tailwind CSS', 'REST API'],
-    highlights: [
-      'High-resolution lazy-loaded event & portrait showcase',
-      'Structured client inquiry and event booking workflow',
-      'Brand-aligned typography and mobile-first responsiveness',
+      'Designed and built an end-to-end application management platform powered by React 19, TypeScript, Express, and Firebase. Integrates Gemini AI and server-side PDF parsing to evaluate resume-to-role ATS fit while tracking application lifecycles, deadlines, and conversion analytics.',
+    approachTitle: 'System & Product Architecture',
+    approachBody:
+      'Replaces error-prone spreadsheets with strict Zod-validated schemas, drag-and-drop Kanban pipelines (@dnd-kit), TanStack relational tables, Firebase security rules, and visual pipeline analytics (Recharts).',
+    stack: [
+      'React 19',
+      'TypeScript',
+      'Express',
+      'Firebase',
+      'Gemini AI',
+      'Tailwind CSS',
+      'Recharts',
     ],
-    image: '/images/work-khp-bg.jpg',
-  },
-  {
-    id: 'portfolio-website',
-    index: '02',
-    title: 'Editorial Portfolio Platform',
-    year: '2025',
-    status: 'Completed',
-    client: 'Personal Project',
-    role: 'Designer & Frontend Engineer',
-    category: 'Design System & Web',
-    summary:
-      'An editorial light-mode portfolio uniting software engineering case studies, leadership history, and visual storytelling under one cohesive design system.',
-    description:
-      'Built with React, TypeScript, Vite, and Tailwind CSS to present both technical depth and creative photography work cleanly. Structured around a modular data layer so case studies, roles, and gallery work remain effortless to evolve.',
-    uiUxApproach:
-      'Warm museum-paper palette paired with serif/sans typographic contrast, generous whitespace, clear section rhythm, and accessible interactive drawers without heavy visual clutter.',
-    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion'],
     highlights: [
-      'Modular TypeScript data architecture & Vercel SPA deployment',
-      'Interactive case-study drawer and full-screen photo lightbox',
-      'Direct local asset optimization and one-click CV download',
-    ],
-    image: '/images/about-bg.jpg',
-  },
-  {
-    id: 'aquaflow-db',
-    index: '03',
-    title: 'AquaFlow DB',
-    year: '2026',
-    status: 'Upcoming',
-    client: 'National Water Board (Conceptual)',
-    role: 'Lead Full-Stack Developer',
-    category: 'Information Systems',
-    summary:
-      'An integrated water utility platform unifying project databases, public bill payment portals, and offline-first field meter reading.',
-    description:
-      'A conceptual enterprise information system designed to digitize end-to-end operations for a national water authority—connecting centralized PostgreSQL project records, citizen billing portals, and mobile data capture for field meter readers.',
-    uiUxApproach:
-      'Tailored around three distinct user journeys: a high-clarity administrative dashboard for analysts, a transparent payment experience for the public, and a resilient offline-first interface for field technicians.',
-    stack: ['TypeScript', 'React', 'PostgreSQL', 'Node.js', 'UI/UX Systems'],
-    highlights: [
-      'Unified relational schema for projects, billing, and meter telemetry',
-      'Three role-specific interfaces: Admin, Public Portal, and Field App',
-      'Offline-first workflow design for low-connectivity field regions',
+      'Automated candidate pipeline with drag-and-drop Kanban stages and sortable relational tables',
+      'AI-driven ATS optimization with PDF resume ingestion (unpdf) and Google GenAI feedback',
+      'Deterministic Zod schema validation, Firebase security specification, and Vercel deployment',
     ],
     image: '/images/work-ieee-bg.jpg',
+    githubUrl: 'https://github.com/mrkhp2002/Internship-Application-Tracker',
+    liveUrl: 'https://internship-application-tracker-steel.vercel.app',
+  },
+  {
+    id: 'volleyreel',
+    index: '02',
+    title: 'VolleyReel — AI Volleyball Analytics',
+    period: 'Feb 2026 – Aug 2026',
+    status: 'Completed',
+    client: '15-Week Academic Capstone (Group Project)',
+    role: 'Frontend Lead & Core Setup Architect',
+    category: 'AI Sports Analytics & Web Platform',
+    summary:
+      'AI-assisted volleyball highlight and analytics platform combining audio-signal event detection (whistles & energy peaks) with human-in-the-loop review and tournament dashboards.',
+    description:
+      'Led complete React frontend engineering and core project setup for a 4-member Scrum capstone team. Established the repository structure, Git branching strategy, FastAPI backend scaffolding, PostgreSQL schema configuration, and Tournament Analytics & Reporting module.',
+    approachTitle: 'Delivery & Agile Execution',
+    approachBody:
+      'Delivered across 2-week Scrum sprints with parallel module branches (`dev_match_upload`, `dev_team_management`, `dev_highlight_analytics`, `dev_tournament_reporting`) integrated via pull-request reviews into a unified SPA + FastAPI architecture.',
+    stack: [
+      'React.js',
+      'FastAPI',
+      'Python',
+      'PostgreSQL',
+      'FFmpeg',
+      'OpenCV',
+      'Librosa',
+    ],
+    highlights: [
+      'Led complete React.js frontend implementation and Tournament Analytics & Reporting module',
+      'Integrated client workflows with FastAPI backend, audio/video AI pipeline, and PostgreSQL',
+      'Authored team Git workflow, sprint cadence, and initial repository/API architecture',
+    ],
+    image: '/images/work-sb-bg.jpg',
+    githubUrl: 'https://github.com/mrkhp2002/volleyreel',
+    liveUrl: 'https://vollyreels.vercel.app',
+  },
+  {
+    id: 'social-media-hub',
+    index: '03',
+    title: 'Social Media Post Share Hub',
+    period: 'Oct 2026 – Ongoing',
+    status: 'In Progress',
+    client: 'Independent Portfolio Project · Cloud Deployment',
+    role: 'Technical Project Manager',
+    category: 'Content Operations & SaaS Architecture',
+    summary:
+      'Automated multi-platform content operations platform streamlining collaboration between designers, writers, and PR coordinators with role-based publishing workflows.',
+    description:
+      'Defined product strategy and authored the complete Product Requirements Document (PRD), establishing relational database schemas and role-based approval pipelines. Managed end-to-end technical execution and cloud provisioning using an AI-orchestrated engineering workflow.',
+    approachTitle: 'Technical Product Management',
+    approachBody:
+      'Translated content-team bottlenecks into clear functional specifications, RBAC state machines, and a scalable monorepo architecture using Next.js, NestJS, PostgreSQL, and Redis queues for scheduled cross-platform publishing.',
+    stack: [
+      'Next.js',
+      'NestJS',
+      'PostgreSQL',
+      'Redis',
+      'Product Strategy (PRD)',
+      'Cloud Ops',
+    ],
+    highlights: [
+      'Authored full Product Requirements Document (PRD), database schemas, and RBAC workflows',
+      'Orchestrated AI-assisted development (Antigravity) across a full-stack monorepo',
+      'Provisioned cloud infrastructure for automated multi-platform publishing pipelines',
+    ],
+    image: '/images/work-khp-bg.jpg',
+    githubUrl: 'https://github.com/mrkhp2002/social-media-hub',
+  },
+  {
+    id: 'itsm-performance-dashboard',
+    index: '04',
+    title: 'IT Service Ticket Management & KPI Dashboard',
+    period: 'Jul 2026 – Sep 2026',
+    status: 'Completed',
+    client: 'IEEE Elevate · PM & Business Analytics',
+    role: 'Project Manager & Business Analyst',
+    category: 'ITSM & Business Analytics',
+    summary:
+      'Structured IT service management framework and analytics dashboard built to illuminate ticket volume, SLA compliance, resolution velocity, recurring incidents, and technician workload.',
+    description:
+      'Conceptualized and structured a data-driven ITSM solution under IEEE Elevate to diagnose operational bottlenecks across IT support teams. Produced formal project governance artifacts alongside standardized reporting templates for management visibility.',
+    approachTitle: 'Business Analysis & Governance Artifacts',
+    approachBody:
+      'Combined current-state process mapping with stakeholder analysis to define actionable SLAs, clear escalation accountability, and standardized ticket logging for repeatable performance analysis.',
+    stack: [
+      'Project Charter',
+      'Stakeholder Register',
+      'Process Mapping',
+      'KPI Framework',
+      'Microsoft Excel',
+      'ITSM',
+    ],
+    highlights: [
+      'Developed full Project Charter, Stakeholder Register, and current-state process map',
+      'Established SLA compliance KPI framework and technician workload visibility metrics',
+      'Built standardized ticket tracking template powering recurring issue analysis',
+    ],
+    image: '/images/about-bg.jpg',
   },
 ];
 
 export const experiences: ExperienceItem[] = [
   {
-    id: 'khp-photography',
-    organization: 'KHP Photography',
-    category: 'Creative Studio & Entrepreneurship',
-    image: '/images/work-khp-bg.jpg',
-    imageAlt: 'Editorial portrait session photographed under KHP Photography',
+    id: 'ieee-susl',
+    organization: 'IEEE Student Branch — Sabaragamuwa University of Sri Lanka',
+    category: 'Executive Governance & Technology Leadership',
+    image: '/images/work-ieee-bg.jpg',
+    imageAlt: 'IEEE Advancing Technology for Humanity banner',
     roles: [
       {
-        title: 'Founder & Lead Photographer',
-        period: '2022 — Present',
+        title: 'Chairperson',
+        period: 'Nov 2025 — Present',
         description:
-          'Founded and operate a client-focused photography and visual content studio covering corporate, academic, and community events across Sri Lanka.',
+          'Lead the executive committee and cross-functional student teams, setting strategic priorities, overseeing branch governance, and guiding annual operations.',
         highlights: [
-          'Directed end-to-end creative workflows across 20+ corporate, academic, and community events.',
-          'Lead client consultations, on-location art direction, and post-production delivery.',
-          'Built consistent visual identities that help organizations document and elevate flagship milestones.',
+          'Delegate responsibilities across organizing committees, establish accountability milestones, and mentor junior officers to ensure consistent execution.',
+          'Serve as primary liaison with university administration, IEEE Sri Lanka Section leadership, and external industry partners to align initiatives with stakeholder expectations.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'rotaract-susl',
+    organization: 'Rotaract Club of Sabaragamuwa University of Sri Lanka',
+    category: 'Executive Committee & Membership Strategy',
+    image: '/images/about-bg.jpg',
+    imageAlt: 'University student community gathering at Sabaragamuwa University of Sri Lanka',
+    roles: [
+      {
+        title: 'Director of Membership Development',
+        period: 'Jul 2026 — Present',
+        description:
+          'Serve on the Executive Committee and Board of Directors, shaping club-wide recruitment, onboarding, and member retention strategies.',
+        highlights: [
+          'Direct and support a network of batch representatives to drive cross-faculty engagement, strengthen internal communication, and sustain active volunteer participation.',
+          'Standardized membership tracking and reporting processes to give club leadership clear visibility into growth and engagement trends.',
         ],
       },
     ],
@@ -203,210 +312,178 @@ export const experiences: ExperienceItem[] = [
   {
     id: 'sasnaka-sansada',
     organization: 'Sasnaka Sansada Foundation',
-    category: 'National Volunteer Organization',
+    category: 'National Volunteer Operations',
     orgLink: 'https://www.linkedin.com/company/sasnaka/posts/?feedView=all',
-    orgLinkLabel: 'View on LinkedIn',
+    orgLinkLabel: 'View Organization',
     image: '/images/work-sasnaka-bg.jpg',
     imageAlt: 'Sasnaka Sansada engraved brass plaque framed with lotus blossoms',
     roles: [
       {
-        title: 'Co-Head, Photography Division · Profiling & Corporate Affairs Pillar',
-        period: '2022 — Present',
+        title: 'Co-Head, Photography Division',
+        period: 'Apr 2025 — Present',
         description:
-          'Co-lead strategic planning and execution for photographic documentation across the foundation’s large-scale national programs.',
+          'Co-lead a volunteer media and photography division, overseeing team scheduling, workload allocation, and quality standards across national-level volunteer operations.',
         highlights: [
-          'Oversee event photography, visual documentation, and brand-aligned promotional media.',
-          'Coordinate and mentor volunteer photographers while managing coverage schedules and briefs.',
-        ],
-      },
-      {
-        title: 'Volunteer Educator · Ganitha Saviya Project',
-        period: 'Jan 2024 — Present',
-        description:
-          'Teach GCE O/L mathematics to students in underserved communities to bridge educational opportunity gaps.',
-        highlights: [
-          'Develop accessible lesson plans and supplementary problem-solving materials for national exam readiness.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'ieee-susl',
-    organization: 'IEEE Student Branch of SUSL',
-    category: 'Technical Community & Leadership',
-    image: '/images/work-ieee-bg.jpg',
-    imageAlt: 'IEEE Advancing Technology for Humanity banner',
-    roles: [
-      {
-        title: 'Committee Member & Faculty Coordinator (22/23 Batch)',
-        period: 'Sep 2024 — Present',
-        description:
-          'Act as the primary liaison between the IEEE executive committee and computing undergraduates at Sabaragamuwa University of Sri Lanka.',
-        highlights: [
-          'Increased student engagement across technical workshops, volunteering drives, and branch events.',
-          'Recruited, coordinated, and motivated batchmates to participate actively in IEEE initiatives.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'sundara-belihuloya',
-    organization: 'Sundara Belihuloya Media Crew',
-    category: 'University Media & Production',
-    orgLink: 'https://www.facebook.com/share/177kLXS5wz/',
-    orgLinkLabel: 'View Media Crew Page',
-    image: '/images/work-sb-bg.jpg',
-    imageAlt: 'Sundara Belihuloya Media Crew cultural festival coverage collage',
-    roles: [
-      {
-        title: 'Photographer & Batch Coordinator',
-        period: 'Jul 2025 — Present',
-        description:
-          'Lead media coordination for the 22/23 batch while serving as a lead event photographer capturing university life.',
-        highlights: [
-          'Aligned team content calendars with major academic conferences and cultural festivals.',
-          'Photographed 5+ flagship campus events for official university publications, social media, and archives.',
+          'Mentor volunteer team members and collaborate with division and project leads to align media deliverables with organizational goals.',
+          'Resolve on-ground logistical challenges across multi-location national volunteer programs.',
         ],
       },
     ],
   },
 ];
 
-export const technicalSkills: TechnicalSkill[] = [
+export const skillsList: SkillItem[] = [
+  // Project Management
   {
-    name: 'JavaScript (ES6+)',
-    category: 'Frontend',
-    level: 'Expert',
-    description: 'Asynchronous patterns, modular architecture, and modern browser APIs.',
+    name: 'Project Planning & Scheduling',
+    category: 'Project Management',
+    description: 'Structuring roadmaps, milestones, timelines, and delivery dependencies.',
   },
   {
-    name: 'React & Next.js',
-    category: 'Frontend',
-    level: 'Advanced',
-    description: 'Component-driven interfaces, state architecture, and performant SPAs.',
+    name: 'Agile & Scrum Delivery',
+    category: 'Project Management',
+    description: 'Running 2-week sprints, backlog prioritization, and iterative releases.',
   },
   {
-    name: 'TypeScript',
-    category: 'Frontend',
-    level: 'Advanced',
-    description: 'Type-safe domain models and maintainable large-scale frontend codebases.',
+    name: 'Task Delegation & Coordination',
+    category: 'Project Management',
+    description: 'Aligning cross-functional committees and engineering squads with clear ownership.',
   },
   {
-    name: 'HTML5 & CSS3',
-    category: 'Frontend',
-    level: 'Expert',
-    description: 'Semantic, accessible markup and responsive CSS Grid / Flexbox layouts.',
+    name: 'Budget Management',
+    category: 'Project Management',
+    description: 'Resource allocation, cost tracking, and operational accountability.',
+  },
+  // Business Analysis
+  {
+    name: 'Requirements Gathering & PRDs',
+    category: 'Business Analysis',
+    description: 'Translating stakeholder goals into complete Product Requirements Documents.',
   },
   {
-    name: 'Tailwind CSS',
-    category: 'Frontend',
-    level: 'Expert',
-    description: 'Systematic design tokens and rapid editorial UI engineering.',
+    name: 'Requirements Analysis',
+    category: 'Business Analysis',
+    description: 'Decomposing user workflows, edge cases, and acceptance criteria.',
   },
   {
-    name: 'Node.js & Express',
-    category: 'Backend',
-    level: 'Intermediate',
-    description: 'RESTful API design, server workflows, and full-stack integrations.',
+    name: 'Business Process Analysis',
+    category: 'Business Analysis',
+    description: 'Current-state process mapping, bottleneck diagnosis, and KPI design.',
   },
   {
-    name: 'Python',
-    category: 'Backend',
-    level: 'Intermediate',
-    description: 'Automation scripting, data handling, and lightweight Flask services.',
+    name: 'Client & Stakeholder Communication',
+    category: 'Business Analysis',
+    description: 'Bridging university, industry, and technical teams with structured reporting.',
+  },
+  // Technical
+  {
+    name: 'React.js & JavaScript',
+    category: 'Technical',
+    description: 'Building responsive SPAs, interactive analytics dashboards, and modern UIs.',
   },
   {
-    name: 'PostgreSQL / SQL',
-    category: 'Backend',
-    level: 'Intermediate',
-    description: 'Relational schema design, normalization, and analytical querying.',
+    name: 'Python & FastAPI',
+    category: 'Technical',
+    description: 'Backend APIs, automation scripting, and data/media pipeline integration.',
   },
   {
-    name: 'MongoDB',
-    category: 'Backend',
-    level: 'Foundational',
-    description: 'Document-oriented modeling for flexible application prototypes.',
+    name: 'SQL & PostgreSQL',
+    category: 'Technical',
+    description: 'Relational database schemas, integrity constraints, and performance querying.',
   },
   {
-    name: 'UI/UX Design',
-    category: 'Design',
-    level: 'Advanced',
-    description: 'User-centered flows, editorial hierarchy, and responsive interaction design.',
+    name: 'HTML5, CSS3 & Git',
+    category: 'Technical',
+    description: 'Semantic web fundamentals, Tailwind CSS, and team Git branching workflows.',
+  },
+  // Tools
+  {
+    name: 'Notion & Trello',
+    category: 'Tools',
+    description: 'Sprint boards, PRD documentation hubs, and cross-team operational trackers.',
+  },
+  {
+    name: 'Microsoft Excel & Google Workspace',
+    category: 'Tools',
+    description: 'KPI performance dashboards, SLA trackers, and stakeholder reporting suites.',
+  },
+  {
+    name: 'GitHub',
+    category: 'Tools',
+    description: 'Branch governance, pull-request reviews, issue tracking, and release workflows.',
   },
   {
     name: 'Figma',
-    category: 'Design',
-    level: 'Expert',
-    description: 'Wireframing, high-fidelity mockups, interactive prototypes, and design systems.',
+    category: 'Tools',
+    description: 'UI wireframing, interactive prototypes, and collaborative design handoffs.',
   },
 ];
 
-export const mediaAndLeadershipSkills = [
+export const softSkills = [
   {
-    name: 'Photography & Visual Direction',
-    detail: 'Event, corporate, portrait, and cultural storytelling under KHP Photography and campus media.',
+    name: 'Leadership & Governance',
+    detail: 'Guiding executive committees, setting strategic priorities, and mentoring junior officers.',
   },
   {
-    name: 'Content Coordination & Digital Strategy',
-    detail: 'End-to-end editorial planning, brand-aligned campaigns, and social media publishing.',
+    name: 'Stakeholder Management',
+    detail: 'Aligning faculty administration, national bodies, and industry partners on shared outcomes.',
   },
   {
-    name: 'Project & Event Management',
-    detail: 'Scheduling, logistics, stakeholder communication, and timely delivery across multi-team programs.',
+    name: 'Cross-Functional Communication',
+    detail: 'Translating cleanly between business requirements, designers, writers, and engineers.',
   },
   {
-    name: 'Team Leadership & Mentoring',
-    detail: 'Guiding volunteer photographers, student cohorts, and cross-functional committees.',
+    name: 'Problem-Solving & Decision-Making',
+    detail: 'Resolving operational and technical blockers systematically under tight timelines.',
   },
   {
-    name: 'Digital Marketing & Graphic Design',
-    detail: 'Promotional visuals, audience growth, and cohesive campaign messaging.',
+    name: 'Conflict Resolution & Adaptability',
+    detail: 'Maintaining clarity, cohesion, and momentum across fast-moving volunteer and tech teams.',
   },
   {
-    name: 'Effective Communication',
-    detail: 'Public speaking, client consultations, faculty coordination, and mathematics instruction.',
+    name: 'Time & Priority Management',
+    detail: 'Balancing honors coursework, executive leadership, and active software delivery.',
   },
 ];
 
 export const educationHistory: EducationItem[] = [
   {
     institution: 'Sabaragamuwa University of Sri Lanka',
-    credential: 'BSc (Hons) in Computing & Information Systems',
-    period: '2024 — Present',
-    location: 'Faculty of Computing · Belihuloya',
+    credential: 'BSc. (Hons) in Computing and Information Systems',
+    period: '2025 — Present',
+    location: 'Faculty of Computing · Belihuloya, Sri Lanka',
     description:
-      'Pursuing an honors degree focused on software engineering, information systems, database architecture, and human-computer interaction, while actively leading within IEEE SUSL and campus media.',
-    highlight: 'Undergraduate · Current',
+      'Pursuing an honors degree focused on information systems, software engineering, database design, and technology management while serving as IEEE Student Branch Chairperson and Rotaract Director of Membership Development.',
+    highlight: 'Current GPA: 3.5',
     current: true,
   },
   {
     institution: 'Kegalu Vidyalaya',
     credential: 'G.C.E. Advanced Level · Physical Science Stream',
-    period: '2019 — 2022',
+    period: '2018 — 2021',
     location: 'Kegalle, Sri Lanka',
     description:
-      'Completed the Physical Science curriculum in Combined Mathematics, Physics, and Chemistry, building rigorous quantitative reasoning and analytical problem-solving foundations.',
-    highlight: 'G.C.E. A/L Results: B, B, C',
+      'Specialized in Combined Mathematics, Physics, and Chemistry—building the analytical discipline and quantitative problem-solving foundation supporting my computing and business analytics work.',
+    highlight: 'Results: B, B, C',
     logo: '/images/kv-school.jpg',
   },
+];
+
+export const awards: AwardItem[] = [
   {
-    institution: 'Ruwanwella Royal College',
-    credential: 'G.C.E. Ordinary Level',
-    period: 'Class of 2018',
-    location: 'Ruwanwella, Sri Lanka',
-    description:
-      'Completed O/L education while serving as Secretary of the Science Society—organizing the annual science fair and coordinating student teams and faculty.',
-    highlight: 'Secretary, Science Society',
-    logo: '/images/rcc-school.jpg',
+    title: 'Volunteer of the Month',
+    issuer: 'Recognition for Leadership & Service Excellence',
+    period: 'March 2026',
   },
   {
-    institution: 'N.M. Perera Central College',
-    credential: 'Primary & Junior Secondary Education',
-    period: 'Class of 2010',
-    location: 'Yatiyanthota, Sri Lanka',
-    description:
-      'Built early academic fundamentals where first exposure to school media projects and IT coursework sparked a lasting interest in technology and visual creativity.',
-    logo: '/images/nm-school.jpg',
+    title: 'IEEE IEEEXtreme 19th Edition',
+    issuer: 'Global 24-Hour Competitive Programming Challenge · Participant',
+    period: '2025 / 2026',
+  },
+  {
+    title: 'IX’25 Designathon',
+    issuer: 'IEEE Student Branch of IIT · Participant',
+    period: '2025',
   },
 ];
 
@@ -414,8 +491,8 @@ export const visualFrames: VisualFrame[] = [
   {
     id: 'khp-editorial',
     src: '/images/work-khp-bg.jpg',
-    title: 'Woodland Editorial Session',
-    context: 'KHP Photography · Studio Direction',
+    title: 'Woodland Editorial Direction',
+    context: 'Creative Photography & Visual Direction',
     category: 'Editorial',
     aspect: 'wide',
   },
@@ -430,8 +507,8 @@ export const visualFrames: VisualFrame[] = [
   {
     id: 'susl-community',
     src: '/images/about-bg.jpg',
-    title: 'Computing Faculty Batch Gathering',
-    context: 'Sabaragamuwa University of Sri Lanka · ©KHP Photography',
+    title: 'Sabaragamuwa University Cohort Gathering',
+    context: 'Campus Community & Student Leadership',
     category: 'Community',
     aspect: 'wide',
   },
@@ -439,7 +516,7 @@ export const visualFrames: VisualFrame[] = [
     id: 'sb-cultural',
     src: '/images/work-sb-bg.jpg',
     title: 'Campus Cultural Festival Coverage',
-    context: 'Sundara Belihuloya Media Crew · Live Performance',
+    context: 'University Media & Event Documentation',
     category: 'Events',
     aspect: 'standard',
   },
@@ -447,7 +524,7 @@ export const visualFrames: VisualFrame[] = [
     id: 'public-speaking',
     src: '/images/about-photo.jpg',
     title: 'Student Session & Community Facilitation',
-    context: 'Faculty & Volunteer Coordination',
+    context: 'Stakeholder & Cohort Coordination',
     category: 'Leadership',
     aspect: 'portrait',
   },

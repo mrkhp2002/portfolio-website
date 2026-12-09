@@ -1,5 +1,5 @@
-import { GraduationCap } from 'lucide-react';
-import { educationHistory } from '../data/portfolio';
+import { Award, GraduationCap } from 'lucide-react';
+import { awards, educationHistory } from '../data/portfolio';
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
 
@@ -13,10 +13,10 @@ export function Education() {
         <Reveal>
           <SectionHeader
             index="05"
-            eyebrow="Academic Foundation"
+            eyebrow="Academic Foundation & Honors"
             title="Education &"
-            italicWord="scholarly journey."
-            subtitle="From early science and IT foundations to undergraduate honors studies in Computing & Information Systems."
+            italicWord="recognition."
+            subtitle="Honors studies in Computing & Information Systems alongside national competitions and volunteer recognition."
           />
         </Reveal>
 
@@ -47,7 +47,7 @@ export function Education() {
                         className="w-full h-full object-contain rounded-lg"
                       />
                     ) : (
-                      <GraduationCap className="w-8 h-8" />
+                      <GraduationCap className="w-7 h-7 sm:w-8 sm:h-8" />
                     )}
                   </div>
 
@@ -99,6 +99,36 @@ export function Education() {
             ))}
           </div>
         </div>
+
+        {/* Awards & Competitions Row */}
+        <Reveal delay={0.12} className="mt-14 max-w-4xl mx-auto">
+          <div className="flex items-center gap-2.5 mb-5">
+            <Award className="w-5 h-5 text-amber-warm" />
+            <h3 className="font-serif text-2xl sm:text-3xl text-ink">
+              Awards &amp; Competitions
+            </h3>
+          </div>
+          <div className="grid sm:grid-cols-3 gap-4">
+            {awards.map((award) => (
+              <div
+                key={award.title}
+                className="rounded-xl bg-surface border border-hairline p-5 hover:border-amber-warm/45 transition-colors flex flex-col justify-between"
+              >
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-amber-warm">
+                    {award.period}
+                  </span>
+                  <h4 className="font-serif text-xl text-ink mt-1.5 leading-snug">
+                    {award.title}
+                  </h4>
+                </div>
+                <p className="text-xs text-ink-secondary leading-relaxed mt-3">
+                  {award.issuer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

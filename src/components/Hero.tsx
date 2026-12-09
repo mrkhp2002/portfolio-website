@@ -1,4 +1,4 @@
-import { ArrowDownRight, Download, MapPin } from 'lucide-react';
+import { ArrowDownRight, Download, Github, Linkedin, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { profile } from '../data/portfolio';
 
@@ -25,12 +25,34 @@ export function Hero() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-warm" />
             </span>
             <span className="font-mono text-xs tracking-wide text-ink-secondary">
-              {profile.roleLine}
+              {profile.headline}
             </span>
           </div>
-          <div className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted">
-            <MapPin className="w-3.5 h-3.5 text-amber-warm" />
-            <span>Belihuloya, Sri Lanka</span>
+          <div className="inline-flex items-center gap-4">
+            <div className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted">
+              <MapPin className="w-3.5 h-3.5 text-amber-warm" />
+              <span>{profile.shortLocation}</span>
+            </div>
+            <div className="hidden sm:flex items-center gap-2 pl-3 border-l border-hairline">
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="p-1.5 rounded-full text-ink-muted hover:text-navy hover:bg-stone-warm transition-colors"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className="p-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-stone-warm transition-colors"
+              >
+                <Github className="w-4 h-4" />
+              </a>
+            </div>
           </div>
         </motion.div>
 
@@ -42,12 +64,12 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
           >
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-amber-warm mb-5">
-              BSc (Hons) Computing &amp; Information Systems · SUSL
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber-warm mb-5">
+              {profile.eyebrow}
             </p>
             <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.5rem] text-ink leading-[1.03] tracking-tight mb-6">
-              Bridging computing systems{' '}
-              <span className="italic text-navy">and visual storytelling.</span>
+              {profile.heroTitleStart}{' '}
+              <span className="italic text-navy">{profile.heroTitleItalic}</span>
             </h1>
             <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-xl mb-9">
               {profile.heroIntro}
@@ -58,7 +80,7 @@ export function Hero() {
                 href="#projects"
                 className="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3.5 text-sm font-semibold text-paper hover:bg-navy-dark transition-all shadow-sm"
               >
-                <span>Explore Selected Work</span>
+                <span>Explore Projects</span>
                 <ArrowDownRight className="w-4 h-4" />
               </a>
               <a
@@ -70,10 +92,22 @@ export function Hero() {
                 <span>Download CV</span>
               </a>
               <a
-                href="#contact"
-                className="px-3 py-2 text-sm font-semibold text-ink-secondary hover:text-navy transition-colors"
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-ink-secondary hover:text-navy transition-colors"
               >
-                Get in touch →
+                <span>LinkedIn</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-ink-secondary hover:text-ink transition-colors"
+              >
+                <span>GitHub</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
 
@@ -81,26 +115,26 @@ export function Hero() {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-7 border-t border-hairline">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted mb-1">
-                  Focus
+                  Target Role
                 </p>
                 <p className="text-sm font-semibold text-ink">
-                  Full-Stack Web &amp; UI/UX
+                  Project Management &amp; BA Intern
                 </p>
               </div>
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted mb-1">
-                  Studio
+                  Leadership
                 </p>
                 <p className="text-sm font-semibold text-ink">
-                  Founder, KHP Photography
+                  Chair, IEEE SUSL · Rotaract Dir.
                 </p>
               </div>
               <div className="col-span-2 sm:col-span-1">
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted mb-1">
-                  Community
+                  Academic
                 </p>
                 <p className="text-sm font-semibold text-ink">
-                  IEEE SUSL &amp; Sasnaka Sansada
+                  BSc (Hons) Computing &amp; IS
                 </p>
               </div>
             </div>
@@ -114,7 +148,6 @@ export function Hero() {
             className="lg:col-span-5"
           >
             <div className="relative max-w-md mx-auto lg:ml-auto">
-              {/* Subtle warm backdrop card offset */}
               <div
                 className="hidden sm:block absolute -inset-3 translate-x-3 translate-y-3 rounded-2xl bg-stone-warm border border-hairline"
                 aria-hidden="true"
@@ -133,11 +166,11 @@ export function Hero() {
                       Kanchana Piyasekara
                     </p>
                     <p className="font-mono text-[11px] text-ink-muted">
-                      Computing &amp; Media Lead
+                      Project Management &amp; CIS
                     </p>
                   </div>
                   <span className="font-mono text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full bg-amber-soft text-amber-warm font-medium">
-                    SUSL · 22/23
+                    SUSL · CIS
                   </span>
                 </figcaption>
               </figure>

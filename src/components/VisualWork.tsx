@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { visualFrames } from '../data/portfolio';
@@ -6,7 +6,21 @@ import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
 
 export function VisualWork() {
+  const [activeCategory, setActiveCategory] = useState<string>('All');
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  const categories = useMemo(
+    () => ['All', ...Array.from(new Set(visualFrames.map((f) => f.category)))],
+    []
+  );
+
+  const visibleFrames = useMemo(
+    () =>
+      activeCategory === 'All'
+        ? visualFrames
+        : visualFrames.filter((f) => f.category === activeCategory),
+    [activeCategory]
+  );
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -14,14 +28,14 @@ export function VisualWork() {
       if (e.key === 'Escape') setActiveIndex(null);
       if (e.key === 'ArrowRight') {
         setActiveIndex((prev) =>
-          prev === null ? null : (prev + 1) % visualFrames.length
+          prev === null ? null : (prev + 1) % visibleFrames.length
         );
       }
       if (e.key === 'ArrowLeft') {
         setActiveIndex((prev) =>
           prev === null
             ? null
-            : (prev - 1 + visualFrames.length) % visualFrames.length
+            : (prev - 1 + visibleFrames.length) % visibleFrames.length
         );
       }
     };
@@ -31,9 +45,10 @@ export function VisualWork() {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [activeIndex]);
+  }, [activeIndex, visibleFrames.length]);
 
-  const activeFrame = activeIndex !== null ? visualFrames[activeIndex] : null;
+  const activeFrame =
+    activeIndex !== null ? visibleFrames[activeIndex] ?? null : null;
 
   return (
     <section id="gallery" className="py-20 md:py-28">
@@ -44,30 +59,47 @@ export function VisualWork() {
             eyebrow="Through the Lens"
             title="Visual storytelling &"
             italicWord="event archives."
-            subtitle="Selected frames from KHP Photography, Sasnaka Sansada Foundation, and university media productions."
+            subtitle="Selected frames from creative photography, Sasnaka Sansada Foundation, and university media productions."
           />
         </Reveal>
 
-        {/* Editorial Bento Gallery */}
+        {/* Auto-generated category filter bar */}
+        <Reveal className="flex flex-wrap items-center gap-2 mb-8">
+          {categories.map((category) => {
+            const active = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => {
+                  setActiveCategory(category);
+                  setActiveIndex(null);
+                }}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  active
+                    ? 'bg-ink text-paper'
+                    : 'bg-surface border border-hairline text-ink-secondary hover:border-ink hover:text-ink'
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </Reveal>
+
+        {/* Scalable Editorial Bento Gallery (supports any number of photos) */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-          {visualFrames.map((frame, index) => {
-            const spanClass =
-              index === 0
+          {visibleFrames.map((frame, index) => {
+            const isFeaturedPair =
+              activeCategory === 'All' && visibleFrames.length >= 2 && index < 2;
+            const spanClass = isFeaturedPair
+              ? index === 0
                 ? 'md:col-span-7 h-[280px] md:h-[380px]'
-                : index === 1
-                ? 'md:col-span-5 h-[280px] md:h-[380px]'
-                : index === 2
-                ? 'md:col-span-5 h-[260px] md:h-[340px]'
-                : index === 3
-                ? 'md:col-span-4 h-[260px] md:h-[340px]'
-                : 'md:col-span-3 h-[300px] md:h-[340px]';
+                : 'md:col-span-5 h-[280px] md:h-[380px]'
+              : 'md:col-span-4 h-[260px] md:h-[320px]';
 
             return (
-              <Reveal
-                key={frame.id}
-                delay={index * 0.05}
-                className={`${spanClass}`}
-              >
+              <Reveal key={frame.id} delay={(index % 3) * 0.05} className={spanClass}>
                 <button
                   type="button"
                   onClick={() => setActiveIndex(index)}
@@ -133,7 +165,7 @@ export function VisualWork() {
               onClick={(e) => {
                 e.stopPropagation();
                 setActiveIndex(
-                  (activeIndex - 1 + visualFrames.length) % visualFrames.length
+                  (activeIndex - 1 + visibleFrames.length) % visibleFrames.length
                 );
               }}
               aria-label="Previous photograph"
@@ -157,7 +189,7 @@ export function VisualWork() {
                 </p>
                 <p className="font-mono text-xs text-paper/70 mt-1">
                   {activeFrame.context} · {activeIndex + 1} /{' '}
-                  {visualFrames.length}
+                  {visibleFrames.length}
                 </p>
               </div>
             </div>
@@ -166,7 +198,7 @@ export function VisualWork() {
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                setActiveIndex((activeIndex + 1) % visualFrames.length);
+                setActiveIndex((activeIndex + 1) % visibleFrames.length);
               }}
               aria-label="Next photograph"
               className="hidden sm:flex absolute right-5 w-11 h-11 rounded-full bg-paper/10 hover:bg-paper/20 text-paper items-center justify-center transition-colors"

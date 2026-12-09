@@ -14,10 +14,10 @@ import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
 
 const topics = [
-  'Software / Web Project',
-  'Photography & Media',
   'Internship / Role',
-  'Collaboration',
+  'Project Management',
+  'Technical Collaboration',
+  'Media & Events',
 ];
 
 export function Contact() {
@@ -73,8 +73,8 @@ export function Contact() {
           <SectionHeader
             index="07"
             eyebrow="Contact"
-            title="Let’s build or capture"
-            italicWord="something meaningful."
+            title="Let’s collaborate on"
+            italicWord="your next initiative."
             subtitle={profile.availability}
           />
         </Reveal>
@@ -92,7 +92,7 @@ export function Contact() {
                 </h3>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-paper border border-hairline">
                   <div className="flex items-center gap-3 min-w-0">
                     <Mail className="w-4 h-4 text-navy shrink-0" />
@@ -151,21 +151,19 @@ export function Contact() {
                   <span>Download Full CV (PDF)</span>
                 </a>
 
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {profile.socials
-                    .filter((s) => s.kind !== 'email')
-                    .map((social) => (
-                      <a
-                        key={social.label}
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-paper px-3.5 py-1.5 text-xs font-medium text-ink-secondary hover:border-navy hover:text-navy transition-colors"
-                      >
-                        <span>{social.label}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    ))}
+                <div className="grid grid-cols-2 gap-2 pt-2">
+                  {profile.socials.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-between gap-1.5 rounded-xl border border-hairline bg-paper px-3.5 py-2 text-xs font-medium text-ink-secondary hover:border-navy hover:text-navy transition-colors"
+                    >
+                      <span className="truncate">{social.label}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
@@ -258,7 +256,7 @@ export function Contact() {
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share a quick overview of your project, event date, or opportunity..."
+                  placeholder="Share details about an internship role, project scope, or collaboration..."
                   className="w-full rounded-xl bg-paper border border-hairline px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-navy transition-colors resize-none"
                 />
               </div>

@@ -10,10 +10,10 @@ export function Experience() {
         <Reveal>
           <SectionHeader
             index="02"
-            eyebrow="Experience & Leadership"
-            title="Roles across studio,"
-            italicWord="campus & community."
-            subtitle="Hands-on leadership spanning photography production, digital strategy, volunteer coordination, and education."
+            eyebrow="Leadership & Experience"
+            title="Executive governance &"
+            italicWord="team delivery."
+            subtitle="Leading cross-functional student branches, membership strategy boards, and national volunteer media operations."
           />
         </Reveal>
 
