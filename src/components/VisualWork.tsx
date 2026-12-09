@@ -53,14 +53,14 @@ export function VisualWork() {
           {visualFrames.map((frame, index) => {
             const spanClass =
               index === 0
-                ? 'md:col-span-7 md:aspect-[16/10]'
+                ? 'md:col-span-7 h-[280px] md:h-[380px]'
                 : index === 1
-                ? 'md:col-span-5 md:aspect-[11/10]'
+                ? 'md:col-span-5 h-[280px] md:h-[380px]'
                 : index === 2
-                ? 'md:col-span-5 md:aspect-[12/10]'
+                ? 'md:col-span-5 h-[260px] md:h-[340px]'
                 : index === 3
-                ? 'md:col-span-4 md:aspect-[10/10]'
-                : 'md:col-span-3 md:aspect-[7.5/10]';
+                ? 'md:col-span-4 h-[260px] md:h-[340px]'
+                : 'md:col-span-3 h-[300px] md:h-[340px]';
 
             return (
               <Reveal
@@ -71,7 +71,7 @@ export function VisualWork() {
                 <button
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  className="group relative w-full h-full min-h-[240px] rounded-2xl overflow-hidden bg-stone-warm border border-hairline text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+                  className="group relative w-full h-full rounded-2xl overflow-hidden bg-stone-warm border border-hairline text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
                 >
                   <img
                     src={frame.src}

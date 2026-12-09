@@ -33,7 +33,7 @@ export function Education() {
                 <div className="relative sm:pl-24">
                   {/* Crest / Badge */}
                   <div
-                    className={`hidden sm:flex absolute left-0 top-6 w-18 h-18 rounded-2xl items-center justify-center p-2 border shadow-xs ${
+                    className={`mb-3 sm:mb-0 flex sm:absolute sm:left-0 sm:top-6 w-14 h-14 sm:w-18 sm:h-18 rounded-2xl items-center justify-center p-2 border shadow-xs ${
                       item.current
                         ? 'bg-navy text-paper border-navy'
                         : 'bg-surface border-hairline'
@@ -60,34 +60,13 @@ export function Education() {
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
-                      <div className="flex items-center gap-3">
-                        {/* Mobile crest */}
-                        <div
-                          className={`sm:hidden flex w-11 h-11 rounded-xl items-center justify-center p-1.5 border shrink-0 ${
-                            item.current
-                              ? 'bg-navy text-paper border-navy'
-                              : 'bg-paper border-hairline'
-                          }`}
-                        >
-                          {item.logo ? (
-                            <img
-                              src={item.logo}
-                              alt={`${item.institution} crest`}
-                              loading="lazy"
-                              className="w-full h-full object-contain rounded"
-                            />
-                          ) : (
-                            <GraduationCap className="w-5 h-5" />
-                          )}
-                        </div>
-                        <div>
-                          <h3 className="font-serif text-2xl sm:text-[1.7rem] text-ink leading-tight">
-                            {item.institution}
-                          </h3>
-                          <p className="text-sm font-semibold text-navy mt-0.5">
-                            {item.credential}
-                          </p>
-                        </div>
+                      <div>
+                        <h3 className="font-serif text-2xl sm:text-[1.7rem] text-ink leading-tight">
+                          {item.institution}
+                        </h3>
+                        <p className="text-sm font-semibold text-navy mt-0.5">
+                          {item.credential}
+                        </p>
                       </div>
 
                       <div className="flex flex-col sm:items-end gap-1">
