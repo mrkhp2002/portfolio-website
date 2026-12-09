@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import {
   ScrollSmoother,
@@ -6,6 +6,7 @@ import {
   scrollToTarget,
 } from './lib/smoothScroll';
 import { ScrollProgress } from './components/ScrollProgress';
+import { Preloader } from './components/Preloader';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -17,6 +18,13 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
 export default function App() {
+  // Skip the loading sequence entirely for users who prefer reduced motion
+  const [skipIntro] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  const [loading, setLoading] = useState(!skipIntro);
+  const [revealed, setRevealed] = useState(skipIntro);
+
   useLayoutEffect(() => {
     // Always start cleanly at the Hero section on load / refresh (desktop & mobile)
     if ('scrollRestoration' in window.history) {
@@ -95,12 +103,12 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       {/* Fixed elements live OUTSIDE #smooth-wrapper per GSAP ScrollSmoother architecture */}
       <ScrollProgress />
-      <Navbar />
+      <Navbar ready={revealed} />
 
       <div id="smooth-wrapper" className="bg-paper text-ink">
         <div id="smooth-content" className="min-h-screen pt-20">
           <main>
-            <Hero />
+            <Hero ready={revealed} />
             <About />
             <Experience />
             <Projects />
@@ -111,6 +119,14 @@ export default function App() {
           <Footer />
         </div>
       </div>
+
+      {/* Anime.js loading screen — sits above everything until the curtain parts */}
+      {loading && (
+        <Preloader
+          onReveal={() => setRevealed(true)}
+          onFinish={() => setLoading(false)}
+        />
+      )}
     </MotionConfig>
   );
 }

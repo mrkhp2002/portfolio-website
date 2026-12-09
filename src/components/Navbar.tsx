@@ -13,7 +13,7 @@ const navLinks = [
   { id: 'contact', href: '#contact', label: 'Contact' },
 ];
 
-export function Navbar() {
+export function Navbar({ ready = true }: { ready?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -60,8 +60,8 @@ export function Navbar() {
     <header className="fixed top-0 inset-x-0 z-40 pt-3 pb-3 px-4 sm:px-6 pointer-events-none bg-gradient-to-b from-paper/92 via-paper/55 to-transparent">
       <motion.div
         initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
+        transition={{ duration: 0.55, delay: ready ? 0.25 : 0, ease: [0.16, 1, 0.3, 1] }}
         className={`pointer-events-auto max-w-6xl mx-auto rounded-2xl liquid-glass-nav transition-shadow duration-300 ${
           scrolled ? 'shadow-[0_14px_38px_-12px_rgba(37,99,235,0.16)]' : ''
         }`}

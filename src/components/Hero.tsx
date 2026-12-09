@@ -26,7 +26,7 @@ const heroItem = {
   },
 };
 
-export function Hero() {
+export function Hero({ ready = true }: { ready?: boolean }) {
   return (
     <section
       id="home"
@@ -57,7 +57,11 @@ export function Hero() {
           >
             <motion.div
               initial={{ opacity: 0, y: 20, scale: 0.97, filter: 'blur(5px)' }}
-              animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+              animate={
+                ready
+                  ? { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }
+                  : { opacity: 0, y: 20, scale: 0.97, filter: 'blur(5px)' }
+              }
               transition={{ duration: 0.72, delay: 0.08, ease: easeOutExpo }}
               className="relative mx-auto max-w-[235px] sm:max-w-[280px] lg:max-w-[400px] lg:ml-auto"
             >
@@ -86,7 +90,7 @@ export function Hero() {
           <motion.div
             variants={heroStagger}
             initial="hidden"
-            animate="show"
+            animate={ready ? 'show' : 'hidden'}
             className="order-2 lg:order-1 lg:col-span-7 text-center lg:text-left"
           >
             {/* Single clean availability pill */}
