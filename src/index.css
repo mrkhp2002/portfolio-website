@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #FAF8F4;
+  --color-stone-warm: #F2EFE9;
+  --color-surface: #FFFFFF;
+  --color-ink: #161513;
+  --color-ink-secondary: #4E4A43;
+  --color-ink-muted: #7A746A;
+  --color-hairline: #E5DFD5;
+  --color-navy: #1D3557;
+  --color-navy-dark: #142640;
+  --color-amber-warm: #B4692B;
+  --color-amber-soft: #F6ECE1;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Editorial hairline divider utility */
+.editorial-rule {
+  border-color: var(--color-hairline);
+}
+
+/* Subtle dot-grid texture for hero accents */
+.paper-grid {
+  background-image: radial-gradient(rgba(22, 21, 20, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Hide scrollbars where needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
