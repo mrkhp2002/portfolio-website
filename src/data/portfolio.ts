@@ -275,6 +275,8 @@ export const experiences: ExperienceItem[] = [
     id: 'ieee-susl',
     organization: 'IEEE Student Branch — Sabaragamuwa University of Sri Lanka',
     category: 'Executive Governance & Technology Leadership',
+    orgLink: 'https://www.linkedin.com/company/89689555/',
+    orgLinkLabel: 'View on LinkedIn',
     image: '/images/work-ieee-bg.jpg',
     imageAlt: 'IEEE Advancing Technology for Humanity banner',
     roles: [
@@ -294,6 +296,8 @@ export const experiences: ExperienceItem[] = [
     id: 'rotaract-susl',
     organization: 'Rotaract Club of Sabaragamuwa University of Sri Lanka',
     category: 'Executive Committee & Membership Strategy',
+    orgLink: 'https://www.linkedin.com/company/rotaract-club-of-sabaragamuwa-university-of-sri-lanka/posts/',
+    orgLinkLabel: 'View on LinkedIn',
     image: '/images/about-bg.jpg',
     imageAlt: 'University student community gathering at Sabaragamuwa University of Sri Lanka',
     roles: [
@@ -313,8 +317,8 @@ export const experiences: ExperienceItem[] = [
     id: 'sasnaka-sansada',
     organization: 'Sasnaka Sansada Foundation',
     category: 'National Volunteer Operations',
-    orgLink: 'https://www.linkedin.com/company/sasnaka/posts/?feedView=all',
-    orgLinkLabel: 'View Organization',
+    orgLink: 'https://www.linkedin.com/company/66216564/?skipRedirect=true',
+    orgLinkLabel: 'View on LinkedIn',
     image: '/images/work-sasnaka-bg.jpg',
     imageAlt: 'Sasnaka Sansada engraved brass plaque framed with lotus blossoms',
     roles: [
@@ -455,6 +459,7 @@ export const educationHistory: EducationItem[] = [
     description:
       'Pursuing an honors degree focused on information systems, software engineering, database design, and technology management while serving as IEEE Student Branch Chairperson and Rotaract Director of Membership Development.',
     highlight: 'Current GPA: 3.5',
+    logo: '/images/susl-logo.jpg',
     current: true,
   },
   {
@@ -466,6 +471,25 @@ export const educationHistory: EducationItem[] = [
       'Specialized in Combined Mathematics, Physics, and Chemistry—building the analytical discipline and quantitative problem-solving foundation supporting my computing and business analytics work.',
     highlight: 'Results: B, B, C',
     logo: '/images/kv-school.jpg',
+  },
+  {
+    institution: 'Royal College Ruwanwella',
+    credential: 'G.C.E. Ordinary Level',
+    period: '2010 — 2019',
+    location: 'Ruwanwella, Sri Lanka',
+    description:
+      'Completed Ordinary Level education while actively contributing to school leadership and co-curricular life as a Member of the Prefects Board and Member of the Western Band.',
+    highlight: 'Prefects Board · Western Band',
+    logo: '/images/rcc-school.jpg',
+  },
+  {
+    institution: 'N.M. Perera Central College',
+    credential: 'Primary Education',
+    period: '2008 — 2010',
+    location: 'Yatiyanthota, Sri Lanka',
+    description:
+      'Completed early primary education, establishing strong academic fundamentals and curiosity in science, technology, and school activities.',
+    logo: '/images/nm-school.jpg',
   },
 ];
 

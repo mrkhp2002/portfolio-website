@@ -7,7 +7,7 @@ export function Education() {
   return (
     <section
       id="education"
-      className="py-20 md:py-28 bg-stone-warm/60 border-y border-hairline"
+      className="py-20 md:py-28 bg-stone-warm/70 border-y border-hairline"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <Reveal>
@@ -27,16 +27,16 @@ export function Education() {
             aria-hidden="true"
           />
 
-          <div className="space-y-6">
+          <div className="space-y-5">
             {educationHistory.map((item, idx) => (
-              <Reveal key={item.institution} delay={idx * 0.06}>
+              <Reveal key={item.institution} delay={idx * 0.05}>
                 <div className="relative sm:pl-24">
                   {/* Crest / Badge */}
                   <div
-                    className={`mb-3 sm:mb-0 flex sm:absolute sm:left-0 sm:top-6 w-14 h-14 sm:w-18 sm:h-18 rounded-2xl items-center justify-center p-2 border shadow-xs ${
-                      item.current
-                        ? 'bg-navy text-paper border-navy'
-                        : 'bg-surface border-hairline'
+                    className={`mb-3 sm:mb-0 flex sm:absolute sm:left-0 sm:top-6 w-14 h-14 sm:w-18 sm:h-18 rounded-2xl items-center justify-center p-1.5 border shadow-xs ${
+                      item.logo
+                        ? 'bg-surface border-hairline'
+                        : 'bg-slate-deep text-white border-slate-deep'
                     }`}
                   >
                     {item.logo ? (
@@ -52,35 +52,23 @@ export function Education() {
                   </div>
 
                   {/* Card */}
-                  <article
-                    className={`rounded-2xl bg-surface border p-6 sm:p-7 transition-colors ${
-                      item.current
-                        ? 'border-navy/35 shadow-[0_10px_30px_rgba(29,53,87,0.06)]'
-                        : 'border-hairline hover:border-ink/25'
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
+                  <article className="tech-card rounded-2xl p-6 sm:p-7 transition-all duration-200">
+                    <div className="flex flex-wrap items-start justify-between gap-3 mb-2.5">
                       <div>
-                        <h3 className="font-serif text-2xl sm:text-[1.7rem] text-ink leading-tight">
+                        <h3 className="font-display text-xl sm:text-2xl font-bold text-ink tracking-[-0.02em] leading-tight">
                           {item.institution}
                         </h3>
-                        <p className="text-sm font-semibold text-navy mt-0.5">
+                        <p className="text-sm font-semibold text-navy mt-1">
                           {item.credential}
                         </p>
                       </div>
 
-                      <div className="flex flex-col sm:items-end gap-1">
+                      <div className="flex flex-col sm:items-end gap-1.5">
                         <span className="font-mono text-xs text-ink-muted">
                           {item.period}
                         </span>
                         {item.highlight && (
-                          <span
-                            className={`font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full font-medium ${
-                              item.current
-                                ? 'bg-navy/10 text-navy'
-                                : 'bg-amber-soft text-amber-warm'
-                            }`}
-                          >
+                          <span className="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-md font-semibold bg-amber-soft border border-navy/15 text-navy">
                             {item.highlight}
                           </span>
                         )}
@@ -101,10 +89,12 @@ export function Education() {
         </div>
 
         {/* Awards & Competitions Row */}
-        <Reveal delay={0.12} className="mt-14 max-w-4xl mx-auto">
+        <Reveal delay={0.1} className="mt-14 max-w-4xl mx-auto">
           <div className="flex items-center gap-2.5 mb-5">
-            <Award className="w-5 h-5 text-amber-warm" />
-            <h3 className="font-serif text-2xl sm:text-3xl text-ink">
+            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-soft border border-navy/15 text-navy">
+              <Award className="w-4 h-4" />
+            </span>
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-ink tracking-[-0.02em]">
               Awards &amp; Competitions
             </h3>
           </div>
@@ -112,13 +102,13 @@ export function Education() {
             {awards.map((award) => (
               <div
                 key={award.title}
-                className="rounded-xl bg-surface border border-hairline p-5 hover:border-amber-warm/45 transition-colors flex flex-col justify-between"
+                className="tech-card rounded-xl p-5 flex flex-col justify-between transition-all duration-200"
               >
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-amber-warm">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-navy font-semibold">
                     {award.period}
                   </span>
-                  <h4 className="font-serif text-xl text-ink mt-1.5 leading-snug">
+                  <h4 className="font-display text-lg font-bold text-ink tracking-[-0.01em] mt-1.5 leading-snug">
                     {award.title}
                   </h4>
                 </div>

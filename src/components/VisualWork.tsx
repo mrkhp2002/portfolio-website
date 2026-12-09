@@ -63,31 +63,33 @@ export function VisualWork() {
           />
         </Reveal>
 
-        {/* Auto-generated category filter bar */}
-        <Reveal className="flex flex-wrap items-center gap-2 mb-8">
-          {categories.map((category) => {
-            const active = activeCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => {
-                  setActiveCategory(category);
-                  setActiveIndex(null);
-                }}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                  active
-                    ? 'bg-ink text-paper'
-                    : 'bg-surface border border-hairline text-ink-secondary hover:border-ink hover:text-ink'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
+        {/* Segmented category filter bar */}
+        <Reveal className="mb-8">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-stone-warm border border-hairline">
+            {categories.map((category) => {
+              const active = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => {
+                    setActiveCategory(category);
+                    setActiveIndex(null);
+                  }}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                    active
+                      ? 'bg-surface text-ink shadow-2xs border border-hairline/80'
+                      : 'text-ink-secondary hover:text-ink'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
         </Reveal>
 
-        {/* Scalable Editorial Bento Gallery (supports any number of photos) */}
+        {/* Scalable Bento Gallery */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
           {visibleFrames.map((frame, index) => {
             const isFeaturedPair =
@@ -103,7 +105,7 @@ export function VisualWork() {
                 <button
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  className="group relative w-full h-full rounded-2xl overflow-hidden bg-stone-warm border border-hairline text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+                  className="group relative w-full h-full rounded-2xl overflow-hidden bg-slate-deep border border-hairline text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-navy shadow-xs hover:shadow-xl transition-all duration-300"
                 >
                   <img
                     src={frame.src}
@@ -113,21 +115,21 @@ export function VisualWork() {
                       frame.aspect === 'portrait' ? 'object-top' : 'object-center'
                     }`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-deep/85 via-slate-deep/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
 
-                  <span className="absolute top-3.5 left-3.5 font-mono text-[10px] uppercase tracking-[0.16em] bg-paper/90 backdrop-blur-xs text-ink px-2.5 py-1 rounded-full">
+                  <span className="absolute top-3.5 left-3.5 font-mono text-[10px] uppercase tracking-[0.14em] bg-white/92 backdrop-blur-md text-ink px-2.5 py-1 rounded-md font-medium">
                     {frame.category}
                   </span>
 
-                  <span className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-paper/90 backdrop-blur-xs text-ink flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="absolute top-3.5 right-3.5 w-8 h-8 rounded-lg bg-white/92 backdrop-blur-md text-ink flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <Maximize2 className="w-3.5 h-3.5" />
                   </span>
 
                   <div className="absolute bottom-0 inset-x-0 p-5">
-                    <p className="font-serif text-2xl text-paper leading-snug">
+                    <p className="font-display font-bold text-lg sm:text-xl text-white tracking-tight leading-snug">
                       {frame.title}
                     </p>
-                    <p className="font-mono text-[11px] text-paper/80 mt-0.5">
+                    <p className="font-mono text-[11px] text-slate-300 mt-1">
                       {frame.context}
                     </p>
                   </div>
@@ -146,7 +148,7 @@ export function VisualWork() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveIndex(null)}
-            className="fixed inset-0 z-50 bg-ink/92 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-slate-deep/94 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label={activeFrame.title}
@@ -155,7 +157,7 @@ export function VisualWork() {
               type="button"
               onClick={() => setActiveIndex(null)}
               aria-label="Close lightbox"
-              className="absolute top-5 right-5 w-10 h-10 rounded-full bg-paper/10 hover:bg-paper/20 text-paper flex items-center justify-center transition-colors"
+              className="absolute top-5 right-5 w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -169,7 +171,7 @@ export function VisualWork() {
                 );
               }}
               aria-label="Previous photograph"
-              className="hidden sm:flex absolute left-5 w-11 h-11 rounded-full bg-paper/10 hover:bg-paper/20 text-paper items-center justify-center transition-colors"
+              className="hidden sm:flex absolute left-5 w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 text-white items-center justify-center transition-colors"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -184,10 +186,10 @@ export function VisualWork() {
                 className="max-h-[75vh] w-auto rounded-xl shadow-2xl object-contain"
               />
               <div className="mt-5 text-center">
-                <p className="font-serif text-2xl sm:text-3xl text-paper">
+                <p className="font-display font-bold text-xl sm:text-2xl text-white">
                   {activeFrame.title}
                 </p>
-                <p className="font-mono text-xs text-paper/70 mt-1">
+                <p className="font-mono text-xs text-slate-400 mt-1">
                   {activeFrame.context} · {activeIndex + 1} /{' '}
                   {visibleFrames.length}
                 </p>
@@ -201,7 +203,7 @@ export function VisualWork() {
                 setActiveIndex((activeIndex + 1) % visibleFrames.length);
               }}
               aria-label="Next photograph"
-              className="hidden sm:flex absolute right-5 w-11 h-11 rounded-full bg-paper/10 hover:bg-paper/20 text-paper items-center justify-center transition-colors"
+              className="hidden sm:flex absolute right-5 w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 text-white items-center justify-center transition-colors"
             >
               <ChevronRight className="w-5 h-5" />
             </button>

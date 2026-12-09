@@ -14,25 +14,26 @@ export function SectionHeader({
   subtitle,
 }: SectionHeaderProps) {
   return (
-    <div className="mb-12 md:mb-16">
-      <div className="flex items-center gap-3 mb-4">
-        <span className="font-mono text-xs tracking-widest text-amber-warm font-medium">
+    <div className="mb-12 md:mb-14">
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-soft border border-navy/15 mb-4">
+        <span className="font-mono text-[11px] font-semibold text-navy">
           {index}
         </span>
-        <span className="h-px w-8 bg-hairline" aria-hidden="true" />
-        <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
+        <span className="w-1 h-1 rounded-full bg-navy/40" aria-hidden="true" />
+        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-navy font-medium">
           {eyebrow}
         </span>
       </div>
+
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-hairline pb-6">
-        <h2 className="font-serif text-4xl sm:text-5xl text-ink leading-[1.08] tracking-tight">
+        <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-ink leading-[1.1] tracking-[-0.03em]">
           {title}{' '}
           {italicWord && (
-            <span className="italic text-navy">{italicWord}</span>
+            <span className="tech-gradient-text">{italicWord}</span>
           )}
         </h2>
         {subtitle && (
-          <p className="text-sm sm:text-base text-ink-secondary max-w-md leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-ink-secondary max-w-md leading-relaxed">
             {subtitle}
           </p>
         )}

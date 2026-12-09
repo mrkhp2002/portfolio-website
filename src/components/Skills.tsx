@@ -40,28 +40,28 @@ export function Skills() {
           />
         </Reveal>
 
-        <div className="grid lg:grid-cols-12 gap-10 items-start">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Core Disciplines Pillar */}
           <Reveal className="lg:col-span-7">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-              <div className="flex items-center gap-2.5">
-                <Briefcase className="w-5 h-5 text-navy" />
-                <h3 className="font-serif text-2xl sm:text-3xl text-ink">
-                  Core Competencies
-                </h3>
-              </div>
+            <div className="flex items-center gap-2.5 mb-5">
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-soft border border-navy/15 text-navy">
+                <Briefcase className="w-4 h-4" />
+              </span>
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-ink tracking-[-0.02em]">
+                Core Competencies
+              </h3>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 mb-6">
+            <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-stone-warm border border-hairline mb-6">
               {tabs.map((tab) => (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => setActiveTab(tab)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                     activeTab === tab
-                      ? 'bg-navy text-paper'
-                      : 'bg-stone-warm text-ink-secondary hover:text-ink'
+                      ? 'bg-surface text-ink shadow-2xs border border-hairline/80'
+                      : 'text-ink-secondary hover:text-ink'
                   }`}
                 >
                   {tab}
@@ -69,20 +69,18 @@ export function Skills() {
               ))}
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid sm:grid-cols-2 gap-3.5">
               {visibleSkills.map((skill) => (
                 <div
                   key={skill.name}
-                  className="rounded-xl bg-surface border border-hairline p-5 hover:border-navy/40 transition-colors"
+                  className="tech-card rounded-xl p-5 transition-all duration-200"
                 >
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <h4 className="font-semibold text-sm text-ink leading-snug">
-                      {skill.name}
-                    </h4>
-                  </div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-amber-warm mb-2.5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-navy font-semibold mb-1.5">
                     {skill.category}
                   </p>
+                  <h4 className="font-display font-bold text-[15px] text-ink leading-snug mb-2">
+                    {skill.name}
+                  </h4>
                   <p className="text-xs text-ink-secondary leading-relaxed">
                     {skill.description}
                   </p>
@@ -92,33 +90,35 @@ export function Skills() {
           </Reveal>
 
           {/* Leadership, Soft Skills & Languages Pillar */}
-          <Reveal delay={0.1} className="lg:col-span-5">
-            <div className="rounded-2xl bg-stone-warm/80 border border-hairline p-6 sm:p-8">
+          <Reveal delay={0.08} className="lg:col-span-5">
+            <div className="rounded-2xl bg-slate-deep text-white border border-slate-800 p-6 sm:p-7 shadow-[0_20px_45px_-20px_rgba(15,23,42,0.45)]">
               <div className="flex items-center gap-2.5 mb-2">
-                <Compass className="w-5 h-5 text-amber-warm" />
-                <h3 className="font-serif text-2xl sm:text-3xl text-ink">
+                <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/25 text-blue-400">
+                  <Compass className="w-4 h-4" />
+                </span>
+                <h3 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em]">
                   Leadership &amp; Soft Skills
                 </h3>
               </div>
-              <p className="text-sm text-ink-secondary leading-relaxed mb-7 pb-5 border-b border-hairline">
+              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6 pb-5 border-b border-slate-800">
                 People-first execution honed through leading university
                 branches, executive boards, and national volunteer teams.
               </p>
 
-              <div className="space-y-5">
+              <div className="space-y-4">
                 {softSkills.map((item, idx) => (
                   <div
                     key={item.name}
-                    className="flex items-start gap-3.5 pb-4 border-b border-hairline/70 last:border-b-0 last:pb-0"
+                    className="flex items-start gap-3.5 pb-4 border-b border-slate-800/80 last:border-b-0 last:pb-0"
                   >
-                    <span className="font-mono text-xs text-amber-warm mt-0.5 shrink-0">
+                    <span className="font-mono text-[11px] text-blue-400 font-semibold mt-0.5 shrink-0">
                       0{idx + 1}
                     </span>
                     <div>
-                      <h4 className="text-sm font-semibold text-ink mb-1">
+                      <h4 className="text-sm font-semibold text-white mb-0.5">
                         {item.name}
                       </h4>
-                      <p className="text-xs text-ink-secondary leading-relaxed">
+                      <p className="text-xs text-slate-400 leading-relaxed">
                         {item.detail}
                       </p>
                     </div>
@@ -127,18 +127,18 @@ export function Skills() {
               </div>
 
               {/* Languages footer */}
-              <div className="mt-7 pt-5 border-t border-hairline">
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted mb-3">
+              <div className="mt-6 pt-5 border-t border-slate-800">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400 mb-3">
                   Languages
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {profile.languages.map((lang) => (
                     <span
                       key={lang.name}
-                      className="inline-flex items-center gap-2 rounded-full bg-surface border border-hairline px-3.5 py-1.5 text-xs"
+                      className="inline-flex items-center gap-2 rounded-lg bg-slate-900 border border-slate-700/80 px-3 py-1.5 text-xs"
                     >
-                      <span className="font-semibold text-ink">{lang.name}</span>
-                      <span className="font-mono text-[10px] text-amber-warm">
+                      <span className="font-semibold text-white">{lang.name}</span>
+                      <span className="font-mono text-[10px] text-blue-400">
                         {lang.proficiency}
                       </span>
                     </span>

@@ -41,16 +41,14 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
           aria-modal="true"
           aria-labelledby="case-study-title"
         >
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-ink/45 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-slate-deep/55 backdrop-blur-[3px]"
           />
 
-          {/* Slide-over editorial sheet */}
           <motion.div
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
@@ -58,17 +56,16 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
             transition={{ type: 'spring', damping: 32, stiffness: 320 }}
             className="relative z-10 w-full max-w-2xl bg-paper h-full overflow-y-auto border-l border-hairline shadow-2xl flex flex-col"
           >
-            {/* Top bar */}
-            <div className="sticky top-0 z-20 flex items-center justify-between px-6 sm:px-8 h-16 bg-paper/92 backdrop-blur-md border-b border-hairline">
+            <div className="sticky top-0 z-20 flex items-center justify-between px-6 sm:px-8 h-16 bg-white/90 backdrop-blur-xl border-b border-hairline">
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-amber-warm">
-                  CASE STUDY · {project.index}
+                <span className="font-mono text-xs font-semibold text-navy">
+                  CASE STUDY // {project.index}
                 </span>
                 <span
-                  className={`font-mono text-[10px] uppercase tracking-[0.16em] px-2.5 py-0.5 rounded-full font-medium ${
+                  className={`font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-md font-medium ${
                     project.status === 'Completed'
-                      ? 'bg-navy/10 text-navy'
-                      : 'bg-amber-soft text-amber-warm'
+                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      : 'bg-amber-soft text-navy border border-navy/20'
                   }`}
                 >
                   {project.status}
@@ -78,43 +75,41 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close case study"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-hairline text-ink hover:bg-stone-warm transition-colors"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-hairline bg-surface text-ink hover:bg-stone-warm transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Cover media */}
-            <div className="px-6 sm:px-8 pt-7">
-              <div className="overflow-hidden rounded-2xl border border-hairline aspect-[16/9] bg-stone-warm">
+            <div className="px-6 sm:px-8 pt-6">
+              <div className="overflow-hidden rounded-2xl border border-hairline aspect-[16/9] bg-slate-deep">
                 <ProjectVisual projectId={project.id} />
               </div>
             </div>
 
-            {/* Body */}
-            <div className="px-6 sm:px-8 py-8 space-y-8 flex-1">
+            <div className="px-6 sm:px-8 py-7 space-y-7 flex-1">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted mb-2">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted mb-2">
                   {project.category} · {project.period}
                 </p>
                 <h3
                   id="case-study-title"
-                  className="font-serif text-4xl sm:text-5xl text-ink leading-tight mb-4"
+                  className="font-display text-3xl sm:text-4xl font-bold text-ink tracking-[-0.03em] leading-tight mb-3.5"
                 >
                   {project.title}
                 </h3>
-                <p className="text-base text-ink-secondary leading-relaxed">
+                <p className="text-[15px] text-ink-secondary leading-relaxed">
                   {project.summary}
                 </p>
 
                 {(project.githubUrl || project.liveUrl) && (
-                  <div className="flex flex-wrap gap-3 mt-6">
+                  <div className="flex flex-wrap gap-3 mt-5">
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-xs font-semibold text-paper hover:bg-navy-dark transition-colors"
+                        className="inline-flex items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-xs font-semibold text-white hover:bg-navy-dark transition-colors shadow-xs"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>Open Live Demo</span>
@@ -125,7 +120,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full bg-surface border border-hairline px-5 py-2.5 text-xs font-semibold text-ink hover:border-ink transition-colors"
+                        className="inline-flex items-center gap-2 rounded-xl bg-surface border border-hairline px-4 py-2.5 text-xs font-semibold text-ink hover:border-ink/40 transition-colors"
                       >
                         <Github className="w-3.5 h-3.5" />
                         <span>View Source on GitHub</span>
@@ -135,12 +130,11 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 )}
               </div>
 
-              {/* Metadata grid */}
-              <div className="grid sm:grid-cols-2 gap-4 p-5 rounded-xl bg-stone-warm/70 border border-hairline">
+              <div className="grid sm:grid-cols-2 gap-4 p-4 rounded-xl bg-surface border border-hairline">
                 <div className="flex items-start gap-3">
-                  <Building2 className="w-4 h-4 text-amber-warm mt-0.5 shrink-0" />
+                  <Building2 className="w-4 h-4 text-navy mt-0.5 shrink-0" />
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
                       Context
                     </p>
                     <p className="text-sm font-semibold text-ink mt-0.5">
@@ -149,9 +143,9 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <User className="w-4 h-4 text-amber-warm mt-0.5 shrink-0" />
+                  <User className="w-4 h-4 text-navy mt-0.5 shrink-0" />
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
                       Role
                     </p>
                     <p className="text-sm font-semibold text-ink mt-0.5">
@@ -161,35 +155,32 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 </div>
               </div>
 
-              {/* Architecture & Overview */}
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <div className="flex items-center gap-2 text-ink">
                   <Layers className="w-4 h-4 text-navy" />
-                  <h4 className="font-semibold text-sm uppercase tracking-wider">
+                  <h4 className="font-display font-bold text-sm uppercase tracking-wider">
                     Overview &amp; Scope
                   </h4>
                 </div>
-                <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                <p className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
                   {project.description}
                 </p>
               </div>
 
-              {/* Approach */}
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <div className="flex items-center gap-2 text-ink">
-                  <Sparkles className="w-4 h-4 text-amber-warm" />
-                  <h4 className="font-semibold text-sm uppercase tracking-wider">
+                  <Sparkles className="w-4 h-4 text-navy" />
+                  <h4 className="font-display font-bold text-sm uppercase tracking-wider">
                     {project.approachTitle}
                   </h4>
                 </div>
-                <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                <p className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
                   {project.approachBody}
                 </p>
               </div>
 
-              {/* Key Deliverables */}
               <div className="space-y-3">
-                <h4 className="font-semibold text-sm uppercase tracking-wider text-ink">
+                <h4 className="font-display font-bold text-sm uppercase tracking-wider text-ink">
                   Key Deliverables &amp; Outcomes
                 </h4>
                 <ul className="space-y-2.5">
@@ -205,16 +196,15 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 </ul>
               </div>
 
-              {/* Tech Stack */}
               <div className="pt-4 border-t border-hairline">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted mb-3">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-3">
                   Technologies &amp; Methodologies
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono text-xs px-3 py-1.5 rounded-full bg-surface border border-hairline text-ink-secondary"
+                      className="font-mono text-xs px-3 py-1.5 rounded-lg bg-surface border border-hairline text-ink-secondary"
                     >
                       {tech}
                     </span>
