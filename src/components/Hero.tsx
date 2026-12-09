@@ -1,68 +1,128 @@
+import { useRef } from 'react';
 import { ArrowRight, Download, Github, Linkedin, MapPin } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { profile } from '../data/portfolio';
 
+const easeOutExpo = [0.16, 1, 0.3, 1] as const;
+
+const heroStagger = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.05,
+    },
+  },
+};
+
+const heroItem = {
+  hidden: { opacity: 0, y: 18, filter: 'blur(4px)' },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: { duration: 0.65, ease: easeOutExpo },
+  },
+};
+
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    mass: 0.35,
+  });
+
+  const orbRightY = useTransform(smoothProgress, [0, 1], [0, 75]);
+  const orbLeftY = useTransform(smoothProgress, [0, 1], [0, -55]);
+  const portraitY = useTransform(smoothProgress, [0, 1], [0, -34]);
+  const portraitScale = useTransform(smoothProgress, [0, 1], [1, 0.975]);
+
   return (
-    <section id="home" className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28">
-      {/* Precision blueprint grid + soft ambient tech glow */}
+    <section
+      ref={sectionRef}
+      id="home"
+      className="relative overflow-hidden pt-10 pb-20 md:pt-16 md:pb-28"
+    >
+      {/* Precision blueprint grid + scroll-linked parallax light orbs */}
       <div
         className="pointer-events-none absolute inset-0 tech-grid [mask-image:linear-gradient(to_bottom,black_20%,transparent_90%)]"
         aria-hidden="true"
       />
-      <div
-        className="pointer-events-none absolute -top-24 right-1/4 w-[520px] h-[360px] rounded-full bg-blue-600/[0.06] blur-3xl"
+      <motion.div
+        style={{ y: orbRightY }}
+        className="pointer-events-none absolute -top-24 right-1/4 w-[560px] h-[380px] rounded-full bg-sky-400/15 blur-3xl will-change-transform"
         aria-hidden="true"
       />
-      <div
-        className="pointer-events-none absolute top-32 -left-24 w-[400px] h-[320px] rounded-full bg-indigo-600/[0.05] blur-3xl"
+      <motion.div
+        style={{ y: orbLeftY }}
+        className="pointer-events-none absolute top-28 -left-24 w-[420px] h-[340px] rounded-full bg-indigo-400/12 blur-3xl will-change-transform"
         aria-hidden="true"
       />
 
       <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
-        {/* Main split grid */}
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            variants={heroStagger}
+            initial="hidden"
+            animate="show"
             className="lg:col-span-7"
           >
-            {/* Live status & location pill row */}
-            <div className="flex flex-wrap items-center gap-2.5 mb-7">
-              <span className="inline-flex items-center gap-2 rounded-full bg-surface border border-hairline px-3.5 py-1.5 text-xs font-medium text-ink shadow-2xs">
+            {/* Liquid glass status & location pills */}
+            <motion.div
+              variants={heroItem}
+              className="flex flex-wrap items-center gap-2.5 mb-7"
+            >
+              <span className="inline-flex items-center gap-2 rounded-full liquid-glass-pill px-3.5 py-1.5 text-xs font-medium text-ink">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-live opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-live" />
                 </span>
                 <span>Open to PM &amp; BA Internships</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-warm border border-hairline px-3 py-1.5 font-mono text-[11px] text-ink-secondary">
+              <span className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill px-3 py-1.5 font-mono text-[11px] text-ink-secondary">
                 <MapPin className="w-3 h-3 text-navy" />
                 <span>{profile.shortLocation}</span>
               </span>
-            </div>
+            </motion.div>
 
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-navy font-medium mb-4">
+            <motion.p
+              variants={heroItem}
+              className="font-mono text-xs uppercase tracking-[0.16em] text-navy font-semibold mb-4"
+            >
               {profile.eyebrow}
-            </p>
+            </motion.p>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold text-ink leading-[1.06] tracking-[-0.035em] mb-6">
+            <motion.h1
+              variants={heroItem}
+              className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold text-ink leading-[1.06] tracking-[-0.035em] mb-6"
+            >
               {profile.heroTitleStart}{' '}
               <span className="tech-gradient-text">
                 {profile.heroTitleItalic}
               </span>
-            </h1>
+            </motion.h1>
 
-            <p className="text-base sm:text-[17px] text-ink-secondary leading-relaxed max-w-xl mb-8">
+            <motion.p
+              variants={heroItem}
+              className="text-base sm:text-[17px] text-ink-secondary leading-relaxed max-w-xl mb-8"
+            >
               {profile.heroIntro}
-            </p>
+            </motion.p>
 
-            {/* Action bar */}
-            <div className="flex flex-wrap items-center gap-3 mb-10">
+            {/* Liquid Glass Action Bar */}
+            <motion.div
+              variants={heroItem}
+              className="flex flex-wrap items-center gap-3 mb-10"
+            >
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white hover:bg-navy-dark transition-all shadow-[0_4px_14px_rgba(37,99,235,0.28)]"
+                className="inline-flex items-center gap-2 rounded-xl liquid-glass-btn-primary px-5 py-3 text-sm font-semibold"
               >
                 <span>Explore Projects</span>
                 <ArrowRight className="w-4 h-4" />
@@ -70,9 +130,9 @@ export function Hero() {
               <a
                 href={profile.cvPath}
                 download={profile.cvDownloadName}
-                className="inline-flex items-center gap-2 rounded-xl bg-surface border border-hairline px-5 py-3 text-sm font-semibold text-ink hover:border-ink/30 hover:bg-stone-warm/60 transition-colors shadow-2xs"
+                className="inline-flex items-center gap-2 rounded-xl liquid-glass-btn px-5 py-3 text-sm font-semibold text-ink hover:text-navy"
               >
-                <Download className="w-4 h-4 text-ink-secondary" />
+                <Download className="w-4 h-4 text-navy" />
                 <span>Download CV</span>
               </a>
               <div className="flex items-center gap-2 sm:ml-1">
@@ -81,7 +141,7 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-surface border border-hairline px-3.5 py-3 text-xs font-semibold text-ink-secondary hover:text-navy hover:border-navy/35 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl liquid-glass-btn px-3.5 py-3 text-xs font-semibold text-ink-secondary hover:text-navy"
                 >
                   <Linkedin className="w-4 h-4" />
                   <span>LinkedIn</span>
@@ -91,17 +151,20 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-surface border border-hairline px-3.5 py-3 text-xs font-semibold text-ink-secondary hover:text-ink hover:border-ink/35 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl liquid-glass-btn px-3.5 py-3 text-xs font-semibold text-ink-secondary hover:text-ink"
                 >
                   <Github className="w-4 h-4" />
                   <span>GitHub</span>
                 </a>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Precision KPI / Quick-facts strip */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-7 border-t border-hairline">
-              <div className="rounded-xl bg-surface border border-hairline px-4 py-3 shadow-2xs">
+            {/* Liquid Glass Quick-Facts Strip */}
+            <motion.div
+              variants={heroItem}
+              className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-7 border-t border-hairline/90"
+            >
+              <div className="tech-card rounded-xl px-4 py-3.5 hover:-translate-y-0.5">
                 <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-1">
                   Target Role
                 </p>
@@ -109,7 +172,7 @@ export function Hero() {
                   Project Management &amp; BA
                 </p>
               </div>
-              <div className="rounded-xl bg-surface border border-hairline px-4 py-3 shadow-2xs">
+              <div className="tech-card rounded-xl px-4 py-3.5 hover:-translate-y-0.5">
                 <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-1">
                   Leadership
                 </p>
@@ -117,7 +180,7 @@ export function Hero() {
                   Chair, IEEE SUSL · Rotaract
                 </p>
               </div>
-              <div className="rounded-xl bg-surface border border-hairline px-4 py-3 shadow-2xs">
+              <div className="tech-card rounded-xl px-4 py-3.5 hover:-translate-y-0.5">
                 <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-1">
                   Degree
                 </p>
@@ -125,28 +188,27 @@ export function Hero() {
                   BSc (Hons) Computing &amp; IS
                 </p>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
 
-          {/* Precision Tech Portrait Frame */}
+          {/* Scroll-Parallax Liquid Glass Portrait Frame */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
+            initial={{ opacity: 0, y: 24, scale: 0.97, filter: 'blur(5px)' }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+            transition={{ duration: 0.78, delay: 0.16, ease: easeOutExpo }}
+            style={{ y: portraitY, scale: portraitScale }}
+            className="lg:col-span-5 will-change-transform"
           >
             <div className="relative max-w-md mx-auto lg:ml-auto">
-              {/* Subtle corner glow behind frame */}
               <div
-                className="hidden sm:block absolute -inset-2 rounded-3xl bg-gradient-to-br from-blue-600/12 via-transparent to-indigo-600/12 blur-xl"
+                className="hidden sm:block absolute -inset-3 rounded-3xl bg-gradient-to-br from-sky-300/25 via-blue-400/15 to-indigo-300/25 blur-2xl"
                 aria-hidden="true"
               />
-              <figure className="relative rounded-2xl bg-surface p-2.5 border border-hairline shadow-[0_20px_50px_-15px_rgba(15,23,42,0.12)]">
-                {/* Subtle window header bar */}
-                <div className="flex items-center justify-between px-2.5 pb-2.5 pt-1">
+              <figure className="relative rounded-3xl liquid-glass-nav p-3">
+                <div className="flex items-center justify-between px-2.5 pb-2.5 pt-0.5">
                   <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-slate-200" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-slate-200" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-slate-300/80" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-slate-300/80" />
                     <span className="w-2.5 h-2.5 rounded-full bg-blue-500/80" />
                   </div>
                   <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
@@ -154,7 +216,7 @@ export function Hero() {
                   </span>
                 </div>
 
-                <div className="overflow-hidden rounded-xl aspect-[4/4.3] bg-stone-warm border border-hairline/70">
+                <div className="overflow-hidden rounded-2xl aspect-[4/4.3] bg-stone-warm border border-white/80 shadow-inner">
                   <img
                     src={profile.profilePhoto}
                     alt="Portrait of Kanchana Piyasekara"
@@ -162,7 +224,7 @@ export function Hero() {
                   />
                 </div>
 
-                <figcaption className="flex items-center justify-between px-2.5 pt-3 pb-1">
+                <figcaption className="flex items-center justify-between px-2.5 pt-3.5 pb-1">
                   <div>
                     <p className="text-sm font-semibold text-ink tracking-tight">
                       Kanchana Piyasekara
@@ -171,7 +233,7 @@ export function Hero() {
                       Project Management &amp; CIS
                     </p>
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-md bg-amber-soft border border-navy/15 text-navy font-semibold">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-lg bg-amber-soft border border-navy/15 text-navy font-semibold">
                     SUSL · CIS
                   </span>
                 </figcaption>

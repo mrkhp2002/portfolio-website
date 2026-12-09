@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Check,
@@ -145,7 +146,7 @@ export function Contact() {
                 <a
                   href={profile.cvPath}
                   download={profile.cvDownloadName}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-deep px-5 py-3 text-sm font-semibold text-white hover:bg-navy transition-colors shadow-xs"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl liquid-glass-btn-primary px-5 py-3 text-sm font-semibold"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download Full CV (PDF)</span>
@@ -158,7 +159,7 @@ export function Contact() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-between gap-1.5 rounded-xl border border-hairline bg-paper px-3.5 py-2 text-xs font-semibold text-ink-secondary hover:border-navy/40 hover:text-navy transition-colors"
+                      className="inline-flex items-center justify-between gap-1.5 rounded-xl liquid-glass-btn px-3.5 py-2 text-xs font-semibold text-ink-secondary hover:text-navy"
                     >
                       <span className="truncate">{social.label}</span>
                       <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
@@ -189,20 +190,34 @@ export function Contact() {
                   Topic
                 </label>
                 <div className="flex flex-wrap gap-2">
-                  {topics.map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      onClick={() => setTopic(item)}
-                      className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                        topic === item
-                          ? 'bg-navy text-white shadow-2xs'
-                          : 'bg-paper border border-hairline text-ink-secondary hover:border-ink/35 hover:text-ink'
-                      }`}
-                    >
-                      {item}
-                    </button>
-                  ))}
+                  {topics.map((item) => {
+                    const active = topic === item;
+                    return (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => setTopic(item)}
+                        className={`relative rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                          active
+                            ? 'text-white'
+                            : 'liquid-glass-btn text-ink-secondary hover:text-navy'
+                        }`}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="contactTopicPill"
+                            transition={{
+                              type: 'spring',
+                              stiffness: 380,
+                              damping: 30,
+                            }}
+                            className="absolute inset-0 rounded-xl liquid-glass-btn-primary -z-0"
+                          />
+                        )}
+                        <span className="relative z-10">{item}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -264,7 +279,7 @@ export function Contact() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-xl bg-navy px-6 py-3 text-sm font-semibold text-white hover:bg-navy-dark transition-colors shadow-[0_4px_14px_rgba(37,99,235,0.25)]"
+                  className="inline-flex items-center gap-2 rounded-xl liquid-glass-btn-primary px-6 py-3 text-sm font-semibold"
                 >
                   <Send className="w-4 h-4" />
                   <span>Open in Email App</span>
@@ -273,7 +288,7 @@ export function Contact() {
                   type="button"
                   onClick={handleCopyDraft}
                   disabled={!message.trim()}
-                  className="inline-flex items-center gap-2 rounded-xl border border-hairline bg-paper px-5 py-3 text-sm font-semibold text-ink-secondary hover:border-ink/40 hover:text-ink transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-2 rounded-xl liquid-glass-btn px-5 py-3 text-sm font-semibold text-ink-secondary hover:text-ink disabled:opacity-45 disabled:cursor-not-allowed"
                 >
                   {copiedDraft ? (
                     <>

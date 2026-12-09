@@ -46,14 +46,14 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-deep/55 backdrop-blur-[3px]"
+            className="fixed inset-0 bg-slate-900/35 backdrop-blur-sm"
           />
 
           <motion.div
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 32, stiffness: 320 }}
+            transition={{ type: 'spring', damping: 34, stiffness: 280, mass: 0.9 }}
             className="relative z-10 w-full max-w-2xl bg-paper h-full overflow-y-auto border-l border-hairline shadow-2xl flex flex-col"
           >
             <div className="sticky top-0 z-20 flex items-center justify-between px-6 sm:px-8 h-16 bg-white/90 backdrop-blur-xl border-b border-hairline">
@@ -82,7 +82,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
             </div>
 
             <div className="px-6 sm:px-8 pt-6">
-              <div className="overflow-hidden rounded-2xl border border-hairline aspect-[16/9] bg-slate-deep">
+              <div className="overflow-hidden rounded-2xl border border-hairline aspect-[16/9] bg-stone-warm">
                 <ProjectVisual projectId={project.id} />
               </div>
             </div>
@@ -109,7 +109,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-xs font-semibold text-white hover:bg-navy-dark transition-colors shadow-xs"
+                        className="inline-flex items-center gap-2 rounded-xl liquid-glass-btn-primary px-4 py-2.5 text-xs font-semibold"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>Open Live Demo</span>
@@ -120,7 +120,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-xl bg-surface border border-hairline px-4 py-2.5 text-xs font-semibold text-ink hover:border-ink/40 transition-colors"
+                        className="inline-flex items-center gap-2 rounded-xl liquid-glass-btn px-4 py-2.5 text-xs font-semibold text-ink"
                       >
                         <Github className="w-3.5 h-3.5" />
                         <span>View Source on GitHub</span>

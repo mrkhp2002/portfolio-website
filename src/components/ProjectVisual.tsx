@@ -5,38 +5,41 @@ interface ProjectVisualProps {
 export function ProjectVisual({ projectId }: ProjectVisualProps) {
   if (projectId === 'internship-application-tracker') {
     return (
-      <div className="w-full h-full bg-[#0B1120] p-5 sm:p-6 flex flex-col justify-end relative overflow-hidden">
+      <div className="w-full h-full bg-gradient-to-br from-[#EAF2FF] via-[#F6F9FF] to-[#E6ECFF] p-5 sm:p-6 flex flex-col justify-end relative overflow-hidden">
         <div
-          className="absolute inset-0 opacity-25"
+          className="absolute inset-0 opacity-45"
           style={{
             backgroundImage:
-              'radial-gradient(rgba(148,163,184,0.35) 1px, transparent 1px)',
+              'radial-gradient(rgba(37,99,235,0.18) 1px, transparent 1px)',
             backgroundSize: '18px 18px',
           }}
         />
-        <div className="absolute -right-8 -top-10 w-44 h-44 rounded-full bg-blue-500/20 blur-2xl" />
+        <div className="absolute -right-8 -top-10 w-44 h-44 rounded-full bg-sky-300/35 blur-2xl" />
+        <div className="absolute -left-10 bottom-0 w-36 h-36 rounded-full bg-indigo-300/25 blur-2xl" />
         <div className="relative z-10 grid grid-cols-3 gap-2.5 mt-9">
           {[
-            { col: 'Applied', count: '14', tone: 'bg-slate-800/80 border-slate-700/80', accent: 'bg-slate-400' },
-            { col: 'Interview', count: '05', tone: 'bg-blue-500/15 border-blue-400/35', accent: 'bg-blue-400' },
-            { col: 'AI ATS', count: '94%', tone: 'bg-emerald-500/15 border-emerald-400/35', accent: 'bg-emerald-400' },
+            { col: 'Applied', count: '14', accent: 'bg-slate-400', numClass: 'text-ink' },
+            { col: 'Interview', count: '05', accent: 'bg-blue-500', numClass: 'text-navy' },
+            { col: 'AI ATS', count: '94%', accent: 'bg-emerald-500', numClass: 'text-emerald-600' },
           ].map((item) => (
             <div
               key={item.col}
-              className={`rounded-xl border ${item.tone} backdrop-blur-sm p-3 text-white`}
+              className="rounded-xl bg-white/80 backdrop-blur-md border border-white/95 ring-1 ring-blue-200/50 shadow-[0_6px_18px_-6px_rgba(37,99,235,0.12)] p-3"
             >
               <div className="flex items-center gap-1.5">
                 <span className={`w-1.5 h-1.5 rounded-full ${item.accent}`} />
-                <p className="font-mono text-[9px] uppercase tracking-wider text-slate-300">
+                <p className="font-mono text-[9px] uppercase tracking-wider text-ink-muted font-medium">
                   {item.col}
                 </p>
               </div>
-              <p className="font-display text-2xl font-bold tabular-nums mt-1.5 leading-none">
+              <p
+                className={`font-display text-2xl font-bold tabular-nums mt-1.5 leading-none ${item.numClass}`}
+              >
                 {item.count}
               </p>
               <div className="mt-2.5 space-y-1.5">
-                <div className="h-1.5 w-full rounded-full bg-white/15" />
-                <div className="h-1.5 w-2/3 rounded-full bg-white/10" />
+                <div className="h-1.5 w-full rounded-full bg-slate-200/90" />
+                <div className="h-1.5 w-2/3 rounded-full bg-blue-100" />
               </div>
             </div>
           ))}
@@ -48,14 +51,15 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
   if (projectId === 'volleyreel') {
     const bars = [26, 44, 34, 72, 92, 52, 38, 86, 60, 30, 78, 96, 48, 36, 68, 42];
     return (
-      <div className="w-full h-full bg-[#0B1120] p-5 sm:p-6 flex flex-col justify-end relative overflow-hidden">
-        <div className="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-indigo-500/20 blur-2xl" />
-        <div className="relative z-10 rounded-xl border border-slate-700/80 bg-slate-900/80 backdrop-blur-sm p-4 mt-9">
+      <div className="w-full h-full bg-gradient-to-br from-[#EEF2FF] via-[#F7FAFF] to-[#E6F0FF] p-5 sm:p-6 flex flex-col justify-end relative overflow-hidden">
+        <div className="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-indigo-300/35 blur-2xl" />
+        <div className="absolute -left-8 bottom-0 w-40 h-40 rounded-full bg-sky-300/25 blur-2xl" />
+        <div className="relative z-10 rounded-xl bg-white/82 backdrop-blur-md border border-white/95 ring-1 ring-indigo-200/55 shadow-[0_8px_22px_-8px_rgba(79,70,229,0.15)] p-4 mt-9">
           <div className="flex items-center justify-between mb-3">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-slate-300">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-ink-secondary font-semibold">
               AI Audio Peak · Event Detection
             </span>
-            <span className="font-mono text-[10px] text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 rounded-md">
+            <span className="font-mono text-[10px] text-navy bg-blue-50 border border-blue-200/80 px-2 py-0.5 rounded-md font-medium">
               FastAPI + Librosa
             </span>
           </div>
@@ -64,10 +68,10 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
               <div
                 key={idx}
                 style={{ height: `${height}%` }}
-                className={`flex-1 rounded-t-xs ${
+                className={`flex-1 rounded-t-sm ${
                   height > 80
-                    ? 'bg-gradient-to-t from-blue-500 to-indigo-400'
-                    : 'bg-slate-600/70'
+                    ? 'bg-gradient-to-t from-blue-600 to-indigo-500'
+                    : 'bg-blue-200/85'
                 }`}
               />
             ))}
@@ -79,16 +83,16 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
 
   if (projectId === 'social-media-hub') {
     return (
-      <div className="w-full h-full bg-[#0B1120] p-5 sm:p-6 flex flex-col justify-end relative overflow-hidden">
+      <div className="w-full h-full bg-gradient-to-br from-[#ECF4FF] via-[#F8FAFF] to-[#EEF0FF] p-5 sm:p-6 flex flex-col justify-end relative overflow-hidden">
         <div
-          className="absolute inset-0 opacity-20"
+          className="absolute inset-0 opacity-45"
           style={{
             backgroundImage:
-              'linear-gradient(to right, rgba(148,163,184,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.22) 1px, transparent 1px)',
+              'linear-gradient(to right, rgba(37,99,235,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(37,99,235,0.08) 1px, transparent 1px)',
             backgroundSize: '24px 24px',
           }}
         />
-        <div className="absolute -left-8 -bottom-10 w-44 h-44 rounded-full bg-blue-600/20 blur-2xl" />
+        <div className="absolute -left-8 -bottom-10 w-44 h-44 rounded-full bg-blue-300/30 blur-2xl" />
         <div className="relative z-10 grid grid-cols-4 gap-2 mt-9">
           {[
             { step: '01', label: 'Writer', sub: 'Draft PRD', active: false },
@@ -98,15 +102,21 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
           ].map((node) => (
             <div
               key={node.step}
-              className={`rounded-xl border p-2.5 text-white backdrop-blur-sm ${
+              className={`rounded-xl p-2.5 backdrop-blur-md border shadow-xs ${
                 node.active
-                  ? 'border-blue-400/40 bg-blue-500/15'
-                  : 'border-slate-700/80 bg-slate-800/75'
+                  ? 'bg-blue-50/90 border-white ring-1 ring-blue-300/70'
+                  : 'bg-white/82 border-white ring-1 ring-slate-200/70'
               }`}
             >
-              <span className="font-mono text-[9px] text-blue-300">{node.step}</span>
-              <p className="text-xs font-semibold mt-0.5 truncate">{node.label}</p>
-              <p className="font-mono text-[9px] text-slate-300 truncate">{node.sub}</p>
+              <span className="font-mono text-[9px] text-navy font-semibold">
+                {node.step}
+              </span>
+              <p className="text-xs font-semibold text-ink mt-0.5 truncate">
+                {node.label}
+              </p>
+              <p className="font-mono text-[9px] text-ink-muted truncate">
+                {node.sub}
+              </p>
             </div>
           ))}
         </div>
@@ -115,29 +125,29 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
   }
 
   return (
-    <div className="w-full h-full bg-[#0B1120] p-5 sm:p-6 flex flex-col justify-end relative overflow-hidden">
-      <div className="absolute right-0 top-0 w-48 h-48 rounded-full bg-blue-500/15 blur-2xl" />
+    <div className="w-full h-full bg-gradient-to-br from-[#EBF5FF] via-[#F6F9FF] to-[#E8F1FE] p-5 sm:p-6 flex flex-col justify-end relative overflow-hidden">
+      <div className="absolute right-0 top-0 w-48 h-48 rounded-full bg-sky-300/30 blur-2xl" />
       <div className="relative z-10 grid grid-cols-12 gap-2.5 mt-9">
-        <div className="col-span-5 rounded-xl border border-blue-400/35 bg-blue-500/15 p-3 text-white">
-          <p className="font-mono text-[9px] uppercase tracking-wider text-blue-200">
+        <div className="col-span-5 rounded-xl bg-white/85 backdrop-blur-md border border-white ring-1 ring-blue-200/65 shadow-xs p-3">
+          <p className="font-mono text-[9px] uppercase tracking-wider text-ink-muted font-medium">
             SLA Compliance
           </p>
-          <p className="font-display text-3xl font-bold tabular-nums mt-1 leading-none">
+          <p className="font-display text-3xl font-bold tabular-nums text-navy mt-1 leading-none">
             96.4%
           </p>
-          <p className="font-mono text-[9px] text-emerald-300 mt-1.5">
+          <p className="font-mono text-[9px] text-emerald-600 font-semibold mt-1.5">
             IEEE Elevate
           </p>
         </div>
-        <div className="col-span-7 rounded-xl border border-slate-700/80 bg-slate-900/80 p-3 text-white flex flex-col justify-between">
-          <p className="font-mono text-[9px] uppercase tracking-wider text-slate-300 mb-2">
+        <div className="col-span-7 rounded-xl bg-white/82 backdrop-blur-md border border-white ring-1 ring-slate-200/70 shadow-xs p-3 flex flex-col justify-between">
+          <p className="font-mono text-[9px] uppercase tracking-wider text-ink-muted font-medium mb-2">
             ITSM Governance Suite
           </p>
           <div className="flex flex-wrap gap-1.5">
             {['Charter', 'Stakeholders', 'Process Map', 'KPIs'].map((tag) => (
               <span
                 key={tag}
-                className="font-mono text-[9px] px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-200"
+                className="font-mono text-[9px] px-2 py-0.5 rounded-md bg-blue-50/90 border border-blue-200/70 text-ink-secondary font-medium"
               >
                 {tag}
               </span>

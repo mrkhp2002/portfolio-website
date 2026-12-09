@@ -1,9 +1,22 @@
+import { useRef } from 'react';
 import { Award, GraduationCap } from 'lucide-react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { awards, educationHistory } from '../data/portfolio';
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
 
 export function Education() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 78%', 'end 62%'],
+  });
+  const lineScaleY = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
   return (
     <section
       id="education"
@@ -20,20 +33,25 @@ export function Education() {
           />
         </Reveal>
 
-        <div className="max-w-4xl mx-auto relative">
-          {/* Vertical hairline rail */}
+        <div ref={timelineRef} className="max-w-4xl mx-auto relative">
+          {/* Base hairline rail + scroll-drawn luminous cobalt rail */}
           <div
-            className="hidden sm:block absolute left-9 top-6 bottom-6 w-px bg-hairline"
+            className="hidden sm:block absolute left-9 top-6 bottom-6 w-[2px] rounded-full bg-hairline overflow-hidden"
             aria-hidden="true"
-          />
+          >
+            <motion.div
+              style={{ scaleY: lineScaleY }}
+              className="w-full h-full origin-top bg-gradient-to-b from-sky-400 via-blue-600 to-indigo-600"
+            />
+          </div>
 
           <div className="space-y-5">
             {educationHistory.map((item, idx) => (
-              <Reveal key={item.institution} delay={idx * 0.05}>
+              <Reveal key={item.institution} delay={idx * 0.06}>
                 <div className="relative sm:pl-24">
                   {/* Crest / Badge */}
                   <div
-                    className={`mb-3 sm:mb-0 flex sm:absolute sm:left-0 sm:top-6 w-14 h-14 sm:w-18 sm:h-18 rounded-2xl items-center justify-center p-1.5 border shadow-xs ${
+                    className={`mb-3 sm:mb-0 flex sm:absolute sm:left-0 sm:top-6 w-14 h-14 sm:w-18 sm:h-18 rounded-2xl items-center justify-center p-1.5 border shadow-xs transition-transform duration-300 hover:scale-105 ${
                       item.logo
                         ? 'bg-surface border-hairline'
                         : 'bg-slate-deep text-white border-slate-deep'
@@ -52,7 +70,7 @@ export function Education() {
                   </div>
 
                   {/* Card */}
-                  <article className="tech-card rounded-2xl p-6 sm:p-7 transition-all duration-200">
+                  <article className="tech-card rounded-2xl p-6 sm:p-7 hover:-translate-y-0.5">
                     <div className="flex flex-wrap items-start justify-between gap-3 mb-2.5">
                       <div>
                         <h3 className="font-display text-xl sm:text-2xl font-bold text-ink tracking-[-0.02em] leading-tight">
@@ -91,7 +109,7 @@ export function Education() {
         {/* Awards & Competitions Row */}
         <Reveal delay={0.1} className="mt-14 max-w-4xl mx-auto">
           <div className="flex items-center gap-2.5 mb-5">
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-soft border border-navy/15 text-navy">
+            <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl liquid-glass-pill text-navy">
               <Award className="w-4 h-4" />
             </span>
             <h3 className="font-display text-xl sm:text-2xl font-bold text-ink tracking-[-0.02em]">
@@ -102,7 +120,7 @@ export function Education() {
             {awards.map((award) => (
               <div
                 key={award.title}
-                className="tech-card rounded-xl p-5 flex flex-col justify-between transition-all duration-200"
+                className="tech-card rounded-xl p-5 flex flex-col justify-between hover:-translate-y-0.5"
               >
                 <div>
                   <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-navy font-semibold">

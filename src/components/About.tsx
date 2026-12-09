@@ -21,8 +21,8 @@ export function About() {
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <Reveal className="lg:col-span-5">
-            <figure className="rounded-2xl bg-surface p-2.5 border border-hairline shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)]">
-              <div className="overflow-hidden rounded-xl aspect-[4/4.5] bg-stone-warm border border-hairline/70">
+            <figure className="rounded-3xl liquid-glass-nav p-2.5">
+              <div className="overflow-hidden rounded-2xl aspect-[4/4.5] bg-stone-warm border border-white/80">
                 <img
                   src={profile.aboutPhoto}
                   alt="Kanchana Piyasekara speaking at a student and community event"

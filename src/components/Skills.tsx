@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Briefcase, Compass } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   profile,
   skillsList,
@@ -44,7 +45,7 @@ export function Skills() {
           {/* Core Disciplines Pillar */}
           <Reveal className="lg:col-span-7">
             <div className="flex items-center gap-2.5 mb-5">
-              <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-soft border border-navy/15 text-navy">
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl liquid-glass-pill text-navy">
                 <Briefcase className="w-4 h-4" />
               </span>
               <h3 className="font-display text-xl sm:text-2xl font-bold text-ink tracking-[-0.02em]">
@@ -52,55 +53,80 @@ export function Skills() {
               </h3>
             </div>
 
-            <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-stone-warm border border-hairline mb-6">
-              {tabs.map((tab) => (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => setActiveTab(tab)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
-                    activeTab === tab
-                      ? 'bg-surface text-ink shadow-2xs border border-hairline/80'
-                      : 'text-ink-secondary hover:text-ink'
-                  }`}
-                >
-                  {tab}
-                </button>
-              ))}
+            <div className="inline-flex flex-wrap gap-1 p-1 rounded-2xl liquid-glass-pill mb-6">
+              {tabs.map((tab) => {
+                const active = activeTab === tab;
+                return (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setActiveTab(tab)}
+                    className={`relative rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                      active
+                        ? 'text-white'
+                        : 'text-ink-secondary hover:text-navy'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="skillsFilterPill"
+                        transition={{
+                          type: 'spring',
+                          stiffness: 380,
+                          damping: 30,
+                        }}
+                        className="absolute inset-0 rounded-xl liquid-glass-btn-primary -z-0"
+                      />
+                    )}
+                    <span className="relative z-10">{tab}</span>
+                  </button>
+                );
+              })}
             </div>
 
             <div className="grid sm:grid-cols-2 gap-3.5">
-              {visibleSkills.map((skill) => (
-                <div
-                  key={skill.name}
-                  className="tech-card rounded-xl p-5 transition-all duration-200"
-                >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-navy font-semibold mb-1.5">
-                    {skill.category}
-                  </p>
-                  <h4 className="font-display font-bold text-[15px] text-ink leading-snug mb-2">
-                    {skill.name}
-                  </h4>
-                  <p className="text-xs text-ink-secondary leading-relaxed">
-                    {skill.description}
-                  </p>
-                </div>
-              ))}
+              <AnimatePresence mode="popLayout">
+                {visibleSkills.map((skill) => (
+                  <motion.div
+                    key={skill.name}
+                    layout="position"
+                    initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{
+                      duration: 0.32,
+                      ease: [0.16, 1, 0.3, 1],
+                      layout: { duration: 0.32, ease: [0.16, 1, 0.3, 1] },
+                    }}
+                    className="tech-card rounded-xl p-5 hover:-translate-y-0.5"
+                  >
+                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-navy font-semibold mb-1.5">
+                      {skill.category}
+                    </p>
+                    <h4 className="font-display font-bold text-[15px] text-ink leading-snug mb-2">
+                      {skill.name}
+                    </h4>
+                    <p className="text-xs text-ink-secondary leading-relaxed">
+                      {skill.description}
+                    </p>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
             </div>
           </Reveal>
 
-          {/* Leadership, Soft Skills & Languages Pillar */}
+          {/* Luminous Ice Liquid-Glass Leadership & Soft Skills Panel */}
           <Reveal delay={0.08} className="lg:col-span-5">
-            <div className="rounded-2xl bg-slate-deep text-white border border-slate-800 p-6 sm:p-7 shadow-[0_20px_45px_-20px_rgba(15,23,42,0.45)]">
+            <div className="rounded-3xl liquid-glass-ice p-6 sm:p-7">
               <div className="flex items-center gap-2.5 mb-2">
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/25 text-blue-400">
+                <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl liquid-glass-btn-primary">
                   <Compass className="w-4 h-4" />
                 </span>
-                <h3 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em]">
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-ink tracking-[-0.02em]">
                   Leadership &amp; Soft Skills
                 </h3>
               </div>
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6 pb-5 border-b border-slate-800">
+              <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed mb-6 pb-5 border-b border-blue-200/60">
                 People-first execution honed through leading university
                 branches, executive boards, and national volunteer teams.
               </p>
@@ -109,16 +135,16 @@ export function Skills() {
                 {softSkills.map((item, idx) => (
                   <div
                     key={item.name}
-                    className="flex items-start gap-3.5 pb-4 border-b border-slate-800/80 last:border-b-0 last:pb-0"
+                    className="flex items-start gap-3.5 pb-4 border-b border-blue-200/45 last:border-b-0 last:pb-0"
                   >
-                    <span className="font-mono text-[11px] text-blue-400 font-semibold mt-0.5 shrink-0">
+                    <span className="font-mono text-[11px] text-navy font-semibold mt-0.5 shrink-0">
                       0{idx + 1}
                     </span>
                     <div>
-                      <h4 className="text-sm font-semibold text-white mb-0.5">
+                      <h4 className="text-sm font-semibold text-ink mb-0.5">
                         {item.name}
                       </h4>
-                      <p className="text-xs text-slate-400 leading-relaxed">
+                      <p className="text-xs text-ink-secondary leading-relaxed">
                         {item.detail}
                       </p>
                     </div>
@@ -127,18 +153,18 @@ export function Skills() {
               </div>
 
               {/* Languages footer */}
-              <div className="mt-6 pt-5 border-t border-slate-800">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400 mb-3">
+              <div className="mt-6 pt-5 border-t border-blue-200/60">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-3">
                   Languages
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {profile.languages.map((lang) => (
                     <span
                       key={lang.name}
-                      className="inline-flex items-center gap-2 rounded-lg bg-slate-900 border border-slate-700/80 px-3 py-1.5 text-xs"
+                      className="inline-flex items-center gap-2 rounded-xl liquid-glass-pill px-3.5 py-1.5 text-xs"
                     >
-                      <span className="font-semibold text-white">{lang.name}</span>
-                      <span className="font-mono text-[10px] text-blue-400">
+                      <span className="font-semibold text-ink">{lang.name}</span>
+                      <span className="font-mono text-[10px] text-navy font-semibold">
                         {lang.proficiency}
                       </span>
                     </span>

@@ -96,15 +96,15 @@
     0 1px 1px rgba(255, 255, 255, 0.42) inset,
     0 8px 20px -6px rgba(37, 99, 235, 0.42);
   color: #FFFFFF;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
 }
 
 .liquid-glass-btn-primary:hover {
-  transform: translateY(-1px);
+  transform: translateY(-1.5px);
   filter: brightness(1.05);
   box-shadow:
     0 1px 1px rgba(255, 255, 255, 0.5) inset,
-    0 12px 26px -6px rgba(37, 99, 235, 0.52);
+    0 12px 28px -6px rgba(37, 99, 235, 0.5);
 }
 
 /* Secondary frosted liquid glass button */
@@ -121,19 +121,19 @@
     0 1px 0 rgba(255, 255, 255, 0.95) inset,
     0 2px 10px -3px rgba(15, 23, 42, 0.06),
     0 0 0 1px rgba(203, 213, 225, 0.65);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, color 0.25s ease;
 }
 
 .liquid-glass-btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-1.5px);
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.95) 0%,
-    rgba(239, 246, 255, 0.8) 100%
+    rgba(239, 246, 255, 0.82) 100%
   );
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 1) inset,
-    0 8px 20px -6px rgba(37, 99, 235, 0.14),
+    0 8px 22px -6px rgba(37, 99, 235, 0.14),
     0 0 0 1px rgba(37, 99, 235, 0.32);
 }
 
@@ -151,13 +151,14 @@
     0 1px 0 rgba(255, 255, 255, 0.95) inset,
     0 0 0 1px rgba(226, 232, 240, 0.85),
     0 6px 22px -8px rgba(15, 23, 42, 0.06);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .tech-card:hover {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 1) inset,
     0 0 0 1px rgba(37, 99, 235, 0.3),
-    0 16px 36px -12px rgba(37, 99, 235, 0.14);
+    0 18px 38px -12px rgba(37, 99, 235, 0.15);
 }
 
 /* Frosted glass pill & segmented container */

@@ -15,7 +15,7 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <div className="mb-12 md:mb-14">
-      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-soft border border-navy/15 mb-4">
+      <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-glass-pill mb-4">
         <span className="font-mono text-[11px] font-semibold text-navy">
           {index}
         </span>
@@ -25,7 +25,7 @@ export function SectionHeader({
         </span>
       </div>
 
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-hairline pb-6">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-hairline/90 pb-6">
         <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-ink leading-[1.1] tracking-[-0.03em]">
           {title}{' '}
           {italicWord && (

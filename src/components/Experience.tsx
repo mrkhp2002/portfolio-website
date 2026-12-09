@@ -23,15 +23,15 @@ export function Experience() {
               <article className="group tech-card rounded-2xl overflow-hidden transition-all duration-300">
                 <div className="grid lg:grid-cols-12">
                   {/* Media column */}
-                  <div className="lg:col-span-5 relative overflow-hidden bg-slate-deep min-h-[230px] lg:min-h-full">
+                  <div className="lg:col-span-5 relative overflow-hidden bg-stone-warm min-h-[230px] lg:min-h-full">
                     <img
                       src={exp.image}
                       alt={exp.imageAlt}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-deep/65 via-slate-deep/10 to-transparent" />
-                    <span className="absolute top-4 left-4 font-mono text-[10px] uppercase tracking-[0.14em] bg-white/92 backdrop-blur-md text-ink px-3 py-1 rounded-md border border-hairline/80 font-medium">
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 via-transparent to-transparent" />
+                    <span className="absolute top-4 left-4 font-mono text-[10px] uppercase tracking-[0.14em] liquid-glass-pill text-ink px-3 py-1 rounded-lg font-semibold">
                       {exp.category}
                     </span>
                   </div>
@@ -53,7 +53,7 @@ export function Experience() {
                             href={exp.orgLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-paper px-3 py-1.5 text-xs font-semibold text-ink-secondary hover:border-navy/40 hover:text-navy transition-colors"
+                            className="inline-flex items-center gap-1.5 rounded-xl liquid-glass-btn px-3.5 py-1.5 text-xs font-semibold text-ink-secondary hover:text-navy"
                           >
                             <span>{exp.orgLinkLabel ?? 'Visit Organization'}</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />

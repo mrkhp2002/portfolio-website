@@ -63,9 +63,9 @@ export function VisualWork() {
           />
         </Reveal>
 
-        {/* Segmented category filter bar */}
+        {/* Liquid glass category filter bar with sliding active pill */}
         <Reveal className="mb-8">
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-stone-warm border border-hairline">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl liquid-glass-pill">
             {categories.map((category) => {
               const active = activeCategory === category;
               return (
@@ -76,79 +76,106 @@ export function VisualWork() {
                     setActiveCategory(category);
                     setActiveIndex(null);
                   }}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                  className={`relative rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     active
-                      ? 'bg-surface text-ink shadow-2xs border border-hairline/80'
-                      : 'text-ink-secondary hover:text-ink'
+                      ? 'text-white'
+                      : 'text-ink-secondary hover:text-navy'
                   }`}
                 >
-                  {category}
+                  {active && (
+                    <motion.span
+                      layoutId="galleryFilterPill"
+                      transition={{
+                        type: 'spring',
+                        stiffness: 380,
+                        damping: 30,
+                      }}
+                      className="absolute inset-0 rounded-xl liquid-glass-btn-primary -z-0"
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
                 </button>
               );
             })}
           </div>
         </Reveal>
 
-        {/* Scalable Bento Gallery */}
+        {/* Smoothly animated Bento Gallery */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-          {visibleFrames.map((frame, index) => {
-            const isFeaturedPair =
-              activeCategory === 'All' && visibleFrames.length >= 2 && index < 2;
-            const spanClass = isFeaturedPair
-              ? index === 0
-                ? 'md:col-span-7 h-[280px] md:h-[380px]'
-                : 'md:col-span-5 h-[280px] md:h-[380px]'
-              : 'md:col-span-4 h-[260px] md:h-[320px]';
+          <AnimatePresence mode="popLayout">
+            {visibleFrames.map((frame, index) => {
+              const isFeaturedPair =
+                activeCategory === 'All' && visibleFrames.length >= 2 && index < 2;
+              const spanClass = isFeaturedPair
+                ? index === 0
+                  ? 'md:col-span-7 h-[280px] md:h-[380px]'
+                  : 'md:col-span-5 h-[280px] md:h-[380px]'
+                : 'md:col-span-4 h-[260px] md:h-[320px]';
 
-            return (
-              <Reveal key={frame.id} delay={(index % 3) * 0.05} className={spanClass}>
-                <button
-                  type="button"
-                  onClick={() => setActiveIndex(index)}
-                  className="group relative w-full h-full rounded-2xl overflow-hidden bg-slate-deep border border-hairline text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-navy shadow-xs hover:shadow-xl transition-all duration-300"
+              return (
+                <motion.div
+                  key={frame.id}
+                  layout="position"
+                  initial={{ opacity: 0, y: 18, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{
+                    duration: 0.42,
+                    delay: (index % 3) * 0.04,
+                    ease: [0.16, 1, 0.3, 1],
+                    layout: { duration: 0.36, ease: [0.16, 1, 0.3, 1] },
+                  }}
+                  className={spanClass}
                 >
-                  <img
-                    src={frame.src}
-                    alt={frame.title}
-                    loading="lazy"
-                    className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-                      frame.aspect === 'portrait' ? 'object-top' : 'object-center'
-                    }`}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-deep/85 via-slate-deep/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex(index)}
+                    className="group relative w-full h-full rounded-2xl overflow-hidden bg-stone-warm border border-white/90 ring-1 ring-slate-200/80 text-left block focus:outline-none focus-visible:ring-2 focus-visible:ring-navy shadow-[0_8px_24px_-10px_rgba(15,23,42,0.1)] hover:shadow-[0_18px_38px_-12px_rgba(37,99,235,0.18)] transition-all duration-300"
+                  >
+                    <img
+                      src={frame.src}
+                      alt={frame.title}
+                      loading="lazy"
+                      className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
+                        frame.aspect === 'portrait' ? 'object-top' : 'object-center'
+                      }`}
+                    />
 
-                  <span className="absolute top-3.5 left-3.5 font-mono text-[10px] uppercase tracking-[0.14em] bg-white/92 backdrop-blur-md text-ink px-2.5 py-1 rounded-md font-medium">
-                    {frame.category}
-                  </span>
+                    <span className="absolute top-3.5 left-3.5 font-mono text-[10px] uppercase tracking-[0.14em] liquid-glass-pill text-ink px-2.5 py-1 rounded-lg font-semibold">
+                      {frame.category}
+                    </span>
 
-                  <span className="absolute top-3.5 right-3.5 w-8 h-8 rounded-lg bg-white/92 backdrop-blur-md text-ink flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Maximize2 className="w-3.5 h-3.5" />
-                  </span>
+                    <span className="absolute top-3.5 right-3.5 w-8 h-8 rounded-xl liquid-glass-pill text-ink flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
+                      <Maximize2 className="w-3.5 h-3.5" />
+                    </span>
 
-                  <div className="absolute bottom-0 inset-x-0 p-5">
-                    <p className="font-display font-bold text-lg sm:text-xl text-white tracking-tight leading-snug">
-                      {frame.title}
-                    </p>
-                    <p className="font-mono text-[11px] text-slate-300 mt-1">
-                      {frame.context}
-                    </p>
-                  </div>
-                </button>
-              </Reveal>
-            );
-          })}
+                    {/* Floating liquid glass caption bar */}
+                    <div className="absolute bottom-3 inset-x-3 rounded-xl bg-white/82 backdrop-blur-md border border-white/90 px-4 py-3 shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5">
+                      <p className="font-display font-bold text-sm sm:text-base text-ink tracking-tight leading-snug truncate">
+                        {frame.title}
+                      </p>
+                      <p className="font-mono text-[10px] text-ink-secondary mt-0.5 truncate">
+                        {frame.context}
+                      </p>
+                    </div>
+                  </button>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
         </div>
       </div>
 
-      {/* Fullscreen Lightbox */}
+      {/* Smooth zoom & crossfade frosted glass Lightbox */}
       <AnimatePresence>
         {activeFrame && activeIndex !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
             onClick={() => setActiveIndex(null)}
-            className="fixed inset-0 z-50 bg-slate-deep/94 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label={activeFrame.title}
@@ -157,7 +184,7 @@ export function VisualWork() {
               type="button"
               onClick={() => setActiveIndex(null)}
               aria-label="Close lightbox"
-              className="absolute top-5 right-5 w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+              className="absolute top-5 right-5 w-10 h-10 rounded-xl liquid-glass-pill text-ink flex items-center justify-center hover:scale-105 transition-transform"
             >
               <X className="w-5 h-5" />
             </button>
@@ -171,30 +198,37 @@ export function VisualWork() {
                 );
               }}
               aria-label="Previous photograph"
-              className="hidden sm:flex absolute left-5 w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 text-white items-center justify-center transition-colors"
+              className="hidden sm:flex absolute left-5 w-11 h-11 rounded-xl liquid-glass-pill text-ink items-center justify-center hover:scale-105 transition-transform"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
 
-            <div
+            <motion.div
+              key={activeFrame.id}
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
               className="max-w-5xl w-full flex flex-col items-center"
             >
-              <img
-                src={activeFrame.src}
-                alt={activeFrame.title}
-                className="max-h-[75vh] w-auto rounded-xl shadow-2xl object-contain"
-              />
-              <div className="mt-5 text-center">
-                <p className="font-display font-bold text-xl sm:text-2xl text-white">
+              <div className="p-2.5 rounded-2xl liquid-glass-nav">
+                <img
+                  src={activeFrame.src}
+                  alt={activeFrame.title}
+                  className="max-h-[72vh] w-auto rounded-xl object-contain"
+                />
+              </div>
+              <div className="mt-4 px-5 py-2.5 rounded-xl liquid-glass-pill text-center">
+                <p className="font-display font-bold text-base sm:text-lg text-ink">
                   {activeFrame.title}
                 </p>
-                <p className="font-mono text-xs text-slate-400 mt-1">
+                <p className="font-mono text-[11px] text-ink-secondary mt-0.5">
                   {activeFrame.context} · {activeIndex + 1} /{' '}
                   {visibleFrames.length}
                 </p>
               </div>
-            </div>
+            </motion.div>
 
             <button
               type="button"
@@ -203,7 +237,7 @@ export function VisualWork() {
                 setActiveIndex((activeIndex + 1) % visibleFrames.length);
               }}
               aria-label="Next photograph"
-              className="hidden sm:flex absolute right-5 w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 text-white items-center justify-center transition-colors"
+              className="hidden sm:flex absolute right-5 w-11 h-11 rounded-xl liquid-glass-pill text-ink items-center justify-center hover:scale-105 transition-transform"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
