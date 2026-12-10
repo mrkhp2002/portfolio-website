@@ -2,6 +2,7 @@ import { ArrowUp } from 'lucide-react';
 import { profile } from '../data/portfolio';
 import { LiquidGlassButton } from '@/components/lightswind/liquid-glass-button';
 import { EmailBrandIcon, socialBrandIcons } from './BrandIcons';
+import { KanchanaLogo } from './KanchanaLogo';
 
 const hoverRingByKind = {
   linkedin: 'hover:ring-[#0A66C2]/45',
@@ -24,12 +25,11 @@ export function Footer() {
           <a
             href="#home"
             aria-label="Kanchana Piyasekara — Back to top"
-            className="inline-flex items-center transition-opacity duration-200 hover:opacity-80"
+            className="inline-flex items-center pr-2 transition-opacity duration-200 hover:opacity-80"
           >
-            <img
-              src="/images/kanchana-logo.png"
-              alt="Kanchana"
-              className="h-[19px] sm:h-[21px] w-auto object-contain select-none"
+            <KanchanaLogo
+              sizeClass="h-[19px] sm:h-[21px]"
+              hatClass="w-[17px] sm:w-[19px] -top-[1px] sm:-top-[2px] -right-[5px] sm:-right-[5px]"
             />
           </a>
           <p className="font-mono text-[11px] text-ink-muted">

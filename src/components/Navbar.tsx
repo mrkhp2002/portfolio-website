@@ -3,6 +3,7 @@ import { Download, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { profile } from '../data/portfolio';
 import { LiquidGlassButton } from '@/components/lightswind/liquid-glass-button';
+import { KanchanaLogo } from './KanchanaLogo';
 
 const navLinks = [
   { id: 'about', href: '#about', label: 'About' },
@@ -143,12 +144,12 @@ export function Navbar({ ready = true }: { ready?: boolean }) {
               <a
                 href="#home"
                 aria-label="Kanchana Piyasekara — Back to top"
-                className="group flex items-center min-w-0 py-1"
+                className="group flex items-center min-w-0 py-1 pr-2"
               >
-                <img
-                  src="/images/kanchana-logo.png"
-                  alt="Kanchana"
-                  className="h-[20px] sm:h-[23px] w-auto object-contain select-none transition-transform duration-300 group-hover:scale-[1.03]"
+                <KanchanaLogo
+                  sizeClass="h-[20px] sm:h-[23px]"
+                  hatClass="w-[18px] sm:w-[20px] -top-[1px] sm:-top-[2px] -right-[5px] sm:-right-[6px]"
+                  className="transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </a>
 

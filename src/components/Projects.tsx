@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, FolderOpen, Github } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { profile, projects, type ProjectItem } from '../data/portfolio';
 import { refreshScrollSmoother } from '../lib/smoothScroll';
@@ -192,6 +192,19 @@ export function Projects() {
                           className="font-mono text-[11px] px-3 py-1"
                         >
                           Live Demo
+                        </LiquidGlassButton>
+                      )}
+                      {project.filesUrl && (
+                        <LiquidGlassButton
+                          variant="primary"
+                          size="sm"
+                          href={project.filesUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          icon={<FolderOpen className="w-3.5 h-3.5" />}
+                          className="font-mono text-[11px] px-3 py-1"
+                        >
+                          Project Files
                         </LiquidGlassButton>
                       )}
                     </div>

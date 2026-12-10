@@ -10,6 +10,8 @@ export function ProjectVisual({
   title,
 }: ProjectVisualProps) {
   if (previewImage) {
+    const positionClass =
+      projectId === 'volleyreel' ? 'object-left-top' : 'object-top';
     return (
       <div className="w-full h-full theme-visual-canvas px-4 pt-13 pb-0 flex flex-col justify-end relative overflow-hidden">
         <div
@@ -25,7 +27,7 @@ export function ProjectVisual({
             src={previewImage}
             alt={title ? `${title} live preview` : 'Project live preview'}
             loading="lazy"
-            className="w-full h-full object-cover object-top"
+            className={`w-full h-full object-cover ${positionClass}`}
           />
         </div>
       </div>
@@ -71,6 +73,71 @@ export function ProjectVisual({
               </div>
             </div>
           ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (projectId === 'it-help-desk') {
+    return (
+      <div className="w-full h-full theme-visual-canvas p-5 sm:p-6 flex flex-col justify-end relative overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-45"
+          style={{
+            backgroundImage:
+              'radial-gradient(rgba(var(--t-accent-rgb), 0.14) 1px, transparent 1px)',
+            backgroundSize: '18px 18px',
+          }}
+        />
+        <div className="absolute -right-8 -top-10 w-44 h-44 rounded-full theme-orb-1 blur-2xl" />
+        <div className="absolute -left-10 bottom-0 w-36 h-36 rounded-full theme-orb-2 blur-2xl" />
+
+        <div className="relative z-10 space-y-2 mt-9">
+          {/* Active ticket workflow card */}
+          <div className="rounded-xl bg-white/88 backdrop-blur-md border border-white ring-1 ring-slate-200/75 shadow-xs p-3">
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <span className="font-mono text-[9px] uppercase tracking-wider text-ink-muted font-semibold truncate">
+                #HD-104 · VPN Drops in Meetings
+              </span>
+              <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-rose-50 border border-rose-200/80 text-rose-700 font-semibold shrink-0">
+                HIGH · 4h SLA
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 font-mono text-[9px]">
+              <span className="px-2 py-0.5 rounded-md bg-stone-warm text-ink-muted">
+                Open
+              </span>
+              <span className="text-ink-muted">→</span>
+              <span className="px-2 py-0.5 rounded-md bg-navy text-white font-semibold">
+                In Progress
+              </span>
+              <span className="text-ink-muted">→</span>
+              <span className="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200/70 text-emerald-700 font-medium">
+                Resolved
+              </span>
+            </div>
+          </div>
+
+          {/* Live queue metrics strip */}
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { label: 'Active', val: '08', tone: 'text-ink' },
+              { label: 'Overdue', val: '01', tone: 'text-rose-600' },
+              { label: 'Avg Res', val: '2.4h', tone: 'text-emerald-600' },
+            ].map((m) => (
+              <div
+                key={m.label}
+                className="rounded-lg bg-white/82 backdrop-blur-md border border-white ring-1 ring-slate-200/70 px-2.5 py-1.5 flex items-baseline justify-between gap-1"
+              >
+                <span className="font-mono text-[8.5px] uppercase tracking-wider text-ink-muted">
+                  {m.label}
+                </span>
+                <span className={`font-display text-sm font-bold tabular-nums ${m.tone}`}>
+                  {m.val}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     );

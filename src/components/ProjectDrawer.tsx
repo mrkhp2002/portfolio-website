@@ -9,6 +9,7 @@ import {
   Building2,
   Github,
   ExternalLink,
+  FolderOpen,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { ProjectItem } from '../data/portfolio';
@@ -94,7 +95,11 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                   <img
                     src={project.previewImage}
                     alt={`${project.title} live preview`}
-                    className="w-full h-full object-cover object-top"
+                    className={`w-full h-full object-cover ${
+                      project.id === 'volleyreel'
+                        ? 'object-left-top'
+                        : 'object-top'
+                    }`}
                   />
                 ) : (
                   <ProjectVisual projectId={project.id} />
@@ -117,7 +122,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                   {project.summary}
                 </p>
 
-                {(project.githubUrl || project.liveUrl) && (
+                {(project.githubUrl || project.liveUrl || project.filesUrl) && (
                   <div className="flex flex-wrap gap-3 mt-5">
                     {project.liveUrl && (
                       <LiquidGlassButton
@@ -129,6 +134,18 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                         icon={<ExternalLink className="w-3.5 h-3.5" />}
                       >
                         Open Live Demo
+                      </LiquidGlassButton>
+                    )}
+                    {project.filesUrl && (
+                      <LiquidGlassButton
+                        variant="primary"
+                        size="sm"
+                        href={project.filesUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        icon={<FolderOpen className="w-3.5 h-3.5" />}
+                      >
+                        Project Files
                       </LiquidGlassButton>
                     )}
                     {project.githubUrl && (

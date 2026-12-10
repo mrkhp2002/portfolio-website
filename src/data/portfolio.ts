@@ -17,6 +17,7 @@ export interface ProjectItem {
   previewImage?: string;
   githubUrl?: string;
   liveUrl?: string;
+  filesUrl?: string;
 }
 
 export interface ExperienceRole {
@@ -142,7 +143,7 @@ export const profile = {
 
 export const impactMetrics = [
   { value: '20+', label: 'Events & Programs Coordinated' },
-  { value: '04', label: 'Flagship Software & Analytics Projects' },
+  { value: '05', label: 'Flagship Software & Analytics Projects' },
   { value: '03', label: 'Executive & National Leadership Roles' },
   { value: '03', label: 'Awards, Hackathons & Designathons' },
 ];
@@ -184,8 +185,41 @@ export const projects: ProjectItem[] = [
     liveUrl: 'https://internship-application-tracker-steel.vercel.app',
   },
   {
-    id: 'volleyreel',
+    id: 'it-help-desk',
     index: '02',
+    title: 'IT Help Desk — Support & SLA Platform',
+    period: 'Dec 2026',
+    status: 'Completed',
+    client: 'Full-Stack ITSM Application · GitHub',
+    role: 'Creator & Full-Stack Engineer',
+    category: 'ITSM Ticketing & Live SLA Analytics',
+    summary:
+      'Full-stack IT support ticketing system evolving the IEEE Elevate KPI framework into a live workflow—featuring server-enforced RBAC, priority SLA deadlines (4h/24h/48h), race-safe claiming, and transactional activity timelines.',
+    description:
+      'Built a full-stack web application with Next.js, React, TypeScript, Server Actions, and PostgreSQL (backed by disk-persistent PGlite locally) enabling requesters to log issues and technicians to claim, progress (Open → In Progress → Resolved), filter overdue queues, and measure live resolution metrics directly from ticket records.',
+    approachTitle: 'Transactional Integrity & Concurrency',
+    approachBody:
+      'Server-side permission checks separate requester self-service from technician queue operations, while PostgreSQL row-level locking prevents race conditions when two technicians claim the same unassigned ticket simultaneously. Status transitions and activity history entries commit together inside one database transaction, with an AI ticket classifier planned next.',
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Server Actions',
+      'PostgreSQL',
+      'PGlite',
+      'SQL',
+    ],
+    highlights: [
+      'Server-enforced role-based access separating requester ticket submissions from technician queue claiming and resolution',
+      'Race-safe PostgreSQL row locking on ticket claiming with atomic transactional activity history timelines',
+      'Priority elapsed-time SLA deadlines (4h High / 24h Normal / 48h Low), multi-filter overdue triage, and live KPI dashboard',
+    ],
+    image: '/images/about-bg.jpg',
+    githubUrl: 'https://github.com/mrkhp2002/it-help-desk',
+  },
+  {
+    id: 'volleyreel',
+    index: '03',
     title: 'VolleyReel — AI Volleyball Analytics',
     period: 'Feb 2026 – Aug 2026',
     status: 'Completed',
@@ -214,13 +248,14 @@ export const projects: ProjectItem[] = [
       'Authored team Git workflow, sprint cadence, and initial repository/API architecture',
     ],
     image: '/images/work-sb-bg.jpg',
+    previewImage: '/images/projects/volleyreel-live.jpg',
     githubUrl: 'https://github.com/mrkhp2002/volleyreel',
     liveUrl: 'https://vollyreels.vercel.app',
   },
   {
     id: 'social-media-hub',
-    index: '03',
-    title: 'Social Media Post Share Hub',
+    index: '04',
+    title: 'Chorus',
     period: 'Oct 2026 – Ongoing',
     status: 'In Progress',
     client: 'Independent Portfolio Project · Cloud Deployment',
@@ -247,11 +282,13 @@ export const projects: ProjectItem[] = [
       'Provisioned cloud infrastructure for automated multi-platform publishing pipelines',
     ],
     image: '/images/work-khp-bg.jpg',
+    previewImage: '/images/projects/chorus-live.png',
     githubUrl: 'https://github.com/mrkhp2002/social-media-hub',
+    liveUrl: 'https://social-media-hub-livid.vercel.app/',
   },
   {
     id: 'itsm-performance-dashboard',
-    index: '04',
+    index: '05',
     title: 'IT Service Ticket Management & KPI Dashboard',
     period: 'Jul 2026 – Sep 2026',
     status: 'Completed',
@@ -279,6 +316,8 @@ export const projects: ProjectItem[] = [
       'Built standardized ticket tracking template powering recurring issue analysis',
     ],
     image: '/images/about-bg.jpg',
+    filesUrl:
+      'https://drive.google.com/drive/folders/1iXP6IIoS01redGAKGFCjXVbsmRHZUKx6?usp=sharing',
   },
 ];
 

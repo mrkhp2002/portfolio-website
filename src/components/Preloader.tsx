@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
-import { createTimeline, stagger } from 'animejs';
+import { createTimeline } from 'animejs';
 import { profile } from '../data/portfolio';
 import { setScrollPaused } from '../lib/smoothScroll';
 
@@ -10,20 +10,7 @@ interface PreloaderProps {
   onFinish: () => void;
 }
 
-const NAME_LINES = ['Kanchana', 'Piyasekara.'] as const;
-const INTRO_MS = 1900;
-
-// Per-letter colour ramp (graphite -> silver) that matches the Hero's gradient name.
-// background-clip:text can't paint through inline-block letters, so we interpolate instead.
-function letterColor(index: number, total: number): string {
-  const t = total <= 1 ? 0 : index / (total - 1);
-  const from = [0x18, 0x18, 0x1b];
-  const to = [0x52, 0x52, 0x5b];
-  const [r, g, b] = from.map((start, i) =>
-    Math.round(start + (to[i] - start) * t)
-  );
-  return `rgb(${r}, ${g}, ${b})`;
-}
+const INTRO_MS = 1800;
 
 function waitForAssets(): Promise<void> {
   const fonts: Promise<unknown> =
@@ -76,7 +63,6 @@ export function Preloader({ onReveal, onFinish }: PreloaderProps) {
     document.body.style.overflow = 'hidden';
     setScrollPaused(true);
 
-    const letters = root.querySelectorAll<HTMLElement>('[data-loader-letter]');
     const counterState = { value: 0 };
 
     const writeCounter = () => {
@@ -150,37 +136,24 @@ export function Preloader({ onReveal, onFinish }: PreloaderProps) {
       );
     }
 
-    // One-time glass shine sweeps across the monogram
+    // One-time glass shine sweeps across the logo badge
     if (shineRef.current) {
       intro.add(
         shineRef.current,
         {
           translateX: ['-120%', '420%'],
-          duration: 900,
+          duration: 920,
           ease: 'inOutQuad',
         },
-        900
+        740
       );
     }
-
-    // Name rises letter-by-letter from behind a mask
-    intro.add(
-      letters,
-      {
-        translateY: ['115%', '0%'],
-        opacity: [0, 1],
-        duration: 900,
-        delay: stagger(34),
-        ease: 'outExpo',
-      },
-      420
-    );
 
     if (roleRef.current) {
       intro.add(
         roleRef.current,
         { opacity: [0, 1], translateY: [10, 0], duration: 750 },
-        1050
+        560
       );
     }
 
@@ -327,8 +300,8 @@ export function Preloader({ onReveal, onFinish }: PreloaderProps) {
           <span>{new Date().getFullYear()}</span>
         </div>
 
-        {/* Monogram inside a self-drawing progress ring */}
-        <div className="relative w-[116px] h-[116px] sm:w-[132px] sm:h-[132px] mb-9 sm:mb-10">
+        {/* Larger centered logo badge inside a self-drawing progress ring */}
+        <div className="relative w-[156px] h-[156px] sm:w-[184px] sm:h-[184px]">
           <svg
             viewBox="0 0 120 120"
             className="absolute inset-0 w-full h-full -rotate-90"
@@ -346,7 +319,7 @@ export function Preloader({ onReveal, onFinish }: PreloaderProps) {
               r="54"
               fill="none"
               stroke="rgba(24,24,27,0.09)"
-              strokeWidth="1.5"
+              strokeWidth="1.4"
             />
             <circle
               ref={ringRef}
@@ -355,7 +328,7 @@ export function Preloader({ onReveal, onFinish }: PreloaderProps) {
               r="54"
               fill="none"
               stroke={`url(#${gradientId})`}
-              strokeWidth="2"
+              strokeWidth="1.9"
               strokeLinecap="round"
               pathLength={1}
               style={{ strokeDasharray: 1, strokeDashoffset: 1 }}
@@ -365,13 +338,12 @@ export function Preloader({ onReveal, onFinish }: PreloaderProps) {
           <div
             ref={monogramRef}
             style={{ opacity: 0 }}
-            className="absolute inset-[22px] sm:inset-[26px] rounded-[1.35rem] liquid-glass-btn-primary overflow-hidden flex items-center justify-center"
+            className="absolute inset-[28px] sm:inset-[34px] rounded-[1.85rem] sm:rounded-[2.15rem] liquid-glass-btn-primary overflow-hidden flex items-center justify-center"
           >
             <img
               src="/images/kanchana-mark-white.png"
-              alt=""
-              aria-hidden="true"
-              className="relative z-10 h-8 sm:h-9 w-auto object-contain select-none translate-x-[1px]"
+              alt="Kanchana"
+              className="relative z-10 h-12 sm:h-14 w-auto object-contain select-none translate-x-[1.5px]"
             />
             <span
               ref={shineRef}
@@ -382,38 +354,10 @@ export function Preloader({ onReveal, onFinish }: PreloaderProps) {
           </div>
         </div>
 
-        {/* Name — masked per-letter rise */}
-        <div className="font-display font-bold text-ink text-center leading-[0.98] tracking-[-0.04em] text-[2.6rem] sm:text-6xl">
-          {NAME_LINES.map((line) => (
-            <span
-              key={line}
-              className="block overflow-hidden pb-[0.12em] -mb-[0.12em]"
-            >
-              {line.split('').map((char, charIdx, chars) => (
-                <span
-                  key={`${line}-${charIdx}`}
-                  data-loader-letter
-                  style={{
-                    transform: 'translateY(115%)',
-                    opacity: 0,
-                    color:
-                      line === NAME_LINES[1]
-                        ? letterColor(charIdx, chars.length)
-                        : undefined,
-                  }}
-                  className="inline-block will-change-transform"
-                >
-                  {char}
-                </span>
-              ))}
-            </span>
-          ))}
-        </div>
-
         <p
           ref={roleRef}
           style={{ opacity: 0 }}
-          className="mt-5 sm:mt-6 font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-ink-secondary text-center"
+          className="mt-7 sm:mt-8 font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-ink-secondary text-center"
         >
           Project Management <span className="text-ink-muted">·</span> Business Analysis
         </p>

@@ -8,6 +8,7 @@ import {
 } from './lib/smoothScroll';
 import { ScrollProgress } from './components/ScrollProgress';
 import { TopScrollDragEdge } from './components/TopScrollDragEdge';
+import { ChristmasSnow } from './components/ChristmasSnow';
 import { Preloader } from './components/Preloader';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -109,6 +110,7 @@ export default function App() {
       <ScrollProgress />
       <TopScrollDragEdge />
       <Navbar ready={revealed} />
+      <ChristmasSnow />
 
       <div id="smooth-wrapper" className="bg-paper text-ink">
         <div id="smooth-content" className="min-h-screen pt-20">
