@@ -140,13 +140,16 @@ export function Navbar({ ready = true }: { ready?: boolean }) {
           {/* Foreground navbar content */}
           <div className="relative z-10">
             <div className="px-4 sm:px-5 h-15 flex items-center justify-between">
-              <a href="#home" className="group flex items-center gap-2.5 text-ink min-w-0">
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-zinc-800 to-zinc-950 text-white border border-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.32),0_6px_16px_-6px_rgba(24,24,27,0.45)] font-mono text-xs font-semibold tracking-tight shrink-0 transition-transform duration-300 group-hover:scale-[1.04]">
-                  KP
-                </span>
-                <span className="font-display font-bold text-[15px] sm:text-[17px] tracking-[-0.02em] leading-tight truncate text-zinc-950">
-                  Kanchana Piyasekara
-                </span>
+              <a
+                href="#home"
+                aria-label="Kanchana Piyasekara — Back to top"
+                className="group flex items-center min-w-0 py-1"
+              >
+                <img
+                  src="/images/kanchana-logo.png"
+                  alt="Kanchana"
+                  className="h-[20px] sm:h-[23px] w-auto object-contain select-none transition-transform duration-300 group-hover:scale-[1.03]"
+                />
               </a>
 
               <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary">

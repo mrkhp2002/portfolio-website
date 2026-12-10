@@ -20,18 +20,21 @@ export function Footer() {
         data-lag="0.08"
         className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6"
       >
-        <div className="flex items-center gap-3 text-center md:text-left">
-          <span className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-full liquid-glass-btn-primary font-mono text-xs font-semibold">
-            KP
-          </span>
-          <div>
-            <p className="font-display font-bold text-base text-ink tracking-tight">
-              {profile.name}
-            </p>
-            <p className="font-mono text-[11px] text-ink-muted mt-0.5">
-              © {year} · Project Management, Business Analysis &amp; Computing · Colombo, Sri Lanka
-            </p>
-          </div>
+        <div className="flex flex-col items-center md:items-start text-center md:text-left gap-1.5">
+          <a
+            href="#home"
+            aria-label="Kanchana Piyasekara — Back to top"
+            className="inline-flex items-center transition-opacity duration-200 hover:opacity-80"
+          >
+            <img
+              src="/images/kanchana-logo.png"
+              alt="Kanchana"
+              className="h-[19px] sm:h-[21px] w-auto object-contain select-none"
+            />
+          </a>
+          <p className="font-mono text-[11px] text-ink-muted">
+            © {year} · Project Management, Business Analysis &amp; Computing · Colombo, Sri Lanka
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-2">

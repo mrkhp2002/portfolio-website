@@ -367,9 +367,12 @@ export function Preloader({ onReveal, onFinish }: PreloaderProps) {
             style={{ opacity: 0 }}
             className="absolute inset-[22px] sm:inset-[26px] rounded-[1.35rem] liquid-glass-btn-primary overflow-hidden flex items-center justify-center"
           >
-            <span className="relative z-10 font-mono text-2xl sm:text-[1.7rem] font-semibold tracking-tight text-white">
-              KP
-            </span>
+            <img
+              src="/images/kanchana-mark-white.png"
+              alt=""
+              aria-hidden="true"
+              className="relative z-10 h-8 sm:h-9 w-auto object-contain select-none translate-x-[1px]"
+            />
             <span
               ref={shineRef}
               aria-hidden="true"
