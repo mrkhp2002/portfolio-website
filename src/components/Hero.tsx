@@ -211,18 +211,6 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             animate={ready ? 'show' : 'hidden'}
             className="order-2 lg:order-1 lg:col-span-7 text-center lg:text-left"
           >
-            {/* Single clean availability pill */}
-            <motion.div
-              variants={heroItem}
-              className="inline-flex items-center gap-2 rounded-full liquid-glass-pill px-3.5 py-1.5 text-xs font-medium text-ink mb-5 lg:mb-7"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-live opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-live" />
-              </span>
-              <span>Open to PM &amp; BA Internships</span>
-            </motion.div>
-
             {/* Sculptural, kinetic Anime.js animated name */}
             <h1
               ref={nameRef}
