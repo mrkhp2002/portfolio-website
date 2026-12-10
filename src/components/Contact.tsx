@@ -214,7 +214,7 @@ export function Contact() {
                     download={profile.cvDownloadName}
                     icon={<Download className="w-4 h-4" />}
                   >
-                    Download Full CV (PDF)
+                    Download Full Résumé (PDF)
                   </LiquidGlassButton>
                 </div>
               </div>

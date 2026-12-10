@@ -191,7 +191,7 @@ export function Navbar({ ready = true }: { ready?: boolean }) {
                   icon={<Download className="w-3.5 h-3.5" />}
                   className="ml-2.5"
                 >
-                  Resume
+                  Résumé
                 </LiquidGlassButton>
               </nav>
 
@@ -244,7 +244,7 @@ export function Navbar({ ready = true }: { ready?: boolean }) {
                       icon={<Download className="w-4 h-4" />}
                       className="mt-2.5"
                     >
-                      Download Resume (PDF)
+                      Download Résumé (PDF)
                     </LiquidGlassButton>
                   </nav>
                 </motion.div>

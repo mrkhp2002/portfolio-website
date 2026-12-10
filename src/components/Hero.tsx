@@ -329,7 +329,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
                 download={profile.cvDownloadName}
                 icon={<Download className="w-4 h-4" />}
               >
-                Resume
+                Résumé
               </LiquidGlassButton>
               <div className="flex items-center gap-2">
                 <LiquidGlassButton

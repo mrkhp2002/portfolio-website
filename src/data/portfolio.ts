@@ -94,7 +94,7 @@ export const profile = {
   availability:
     'Seeking a Project Management or Business Analysis internship — open to structured delivery roles, product collaborations, and technology leadership opportunities.',
   cvPath: '/CV.pdf',
-  cvDownloadName: 'Kanchana_Piyasekara_CV.pdf',
+  cvDownloadName: 'Kanchana_Piyasekara_Resume.pdf',
   websiteUrl: 'https://kanchana-piyasekara.vercel.app',
   githubUrl: 'https://github.com/mrkhp2002',
   githubHandle: 'mrkhp2002',
@@ -161,7 +161,7 @@ export const projects: ProjectItem[] = [
     summary:
       'Operationalizes candidate pipeline tracking into an automated relational system—replacing loose spreadsheets with deterministic structures, Kanban workflows, and AI-driven ATS optimization.',
     description:
-      'Designed and built an end-to-end application management platform powered by React 19, TypeScript, Express, and Firebase. Integrates Gemini AI and server-side PDF parsing to evaluate resume-to-role ATS fit while tracking application lifecycles, deadlines, and conversion analytics.',
+      'Designed and built an end-to-end application management platform powered by React 19, TypeScript, Express, and Firebase. Integrates Gemini AI and server-side PDF parsing to evaluate résumé-to-role ATS fit while tracking application lifecycles, deadlines, and conversion analytics.',
     approachTitle: 'System & Product Architecture',
     approachBody:
       'Replaces error-prone spreadsheets with strict Zod-validated schemas, drag-and-drop Kanban pipelines (@dnd-kit), TanStack relational tables, Firebase security rules, and visual pipeline analytics (Recharts).',
@@ -176,7 +176,7 @@ export const projects: ProjectItem[] = [
     ],
     highlights: [
       'Automated candidate pipeline with drag-and-drop Kanban stages and sortable relational tables',
-      'AI-driven ATS optimization with PDF resume ingestion (unpdf) and Google GenAI feedback',
+      'AI-driven ATS optimization with PDF résumé ingestion (unpdf) and Google GenAI feedback',
       'Deterministic Zod schema validation, Firebase security specification, and Vercel deployment',
     ],
     image: '/images/work-ieee-bg.jpg',
