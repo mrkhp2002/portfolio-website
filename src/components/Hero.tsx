@@ -148,21 +148,51 @@ export function Hero({ ready = true }: { ready?: boolean }) {
   return (
     <section
       id="home"
-      className="relative overflow-hidden min-h-[calc(100svh-5rem)] flex items-center py-8 sm:py-12 lg:py-16"
+      className="relative overflow-hidden -mt-20 pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-32 lg:pb-16 min-h-[100svh] flex items-center hero-light-studio"
     >
-      {/* Subtle architectural grid + soft ambient orbs */}
+      {/* Precision radial-masked studio dot matrix */}
       <div
-        className="pointer-events-none absolute inset-0 tech-grid [mask-image:linear-gradient(to_bottom,black_18%,transparent_88%)]"
+        className="pointer-events-none absolute inset-0 hero-dot-matrix"
         aria-hidden="true"
       />
+
+      {/* Soft diagonal studio light sheen */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(124deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 34%, rgba(255,255,255,0.52) 52%, rgba(255,255,255,0) 70%)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Parallax luminous silver-slate ambient glow orbs */}
       <div
         data-speed="clamp(0.86)"
-        className="pointer-events-none absolute -top-24 right-1/4 w-[520px] h-[360px] rounded-full theme-orb-1 blur-3xl will-change-transform"
+        className="pointer-events-none absolute -top-24 right-[8%] w-[540px] h-[420px] rounded-full bg-gradient-to-br from-sky-200/35 via-slate-200/35 to-transparent blur-3xl will-change-transform"
         aria-hidden="true"
       />
       <div
         data-speed="clamp(1.14)"
-        className="pointer-events-none absolute top-32 -left-24 w-[400px] h-[320px] rounded-full theme-orb-2 blur-3xl will-change-transform"
+        className="pointer-events-none absolute -bottom-24 -left-24 w-[460px] h-[360px] rounded-full bg-gradient-to-tr from-zinc-300/35 via-slate-200/25 to-transparent blur-3xl will-change-transform"
+        aria-hidden="true"
+      />
+
+      {/* Delicate architectural concentric orbital rings framing the portrait side */}
+      <div
+        data-speed="clamp(0.92)"
+        className="pointer-events-none hidden lg:block absolute top-1/2 right-[-6%] -translate-y-1/2 w-[620px] h-[620px] rounded-full border border-zinc-900/[0.055] will-change-transform"
+        aria-hidden="true"
+      />
+      <div
+        data-speed="clamp(1.06)"
+        className="pointer-events-none hidden lg:block absolute top-1/2 right-[1%] -translate-y-1/2 w-[450px] h-[450px] rounded-full border border-dashed border-zinc-900/[0.06] will-change-transform"
+        aria-hidden="true"
+      />
+
+      {/* Soft bottom edge fade into the About section */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-stone-warm/65"
         aria-hidden="true"
       />
 
